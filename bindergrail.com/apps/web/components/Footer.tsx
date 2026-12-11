@@ -1,5 +1,4 @@
-import Image from "next/image";
-import Link from "next/link";
+import Wordmark from "@/components/ui/Wordmark";
 import SmartLink from "@/components/ui/SmartLink";
 import SectionNumber from "@/components/ui/SectionNumber";
 import { NEWSLETTER_NAME, NEWSLETTER_URL } from "@/lib/site-config";
@@ -51,16 +50,7 @@ export default function Footer() {
       <div className="mx-auto w-full max-w-wide px-(--gutter) py-(--section-y-tight)">
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <Link href="/" prefetch={false} className="inline-flex min-h-11 items-center" aria-label="Binder Grail home">
-              <Image
-                src="/images/binder_grail_logo.png"
-                alt=""
-                width={511}
-                height={234}
-                sizes="80px"
-                className="h-9 w-auto object-contain object-left"
-              />
-            </Link>
+            <Wordmark />
             <p className="mt-4 max-w-measure-lead text-ui text-pretty text-fg-muted">
               Budget the hobby. Keep the grail.
             </p>

@@ -19,7 +19,7 @@ export default function BlogIndex({ entries }: { entries: IndexEntry[] }) {
       <Container width="wide">
         <header className="mb-(--space-8) max-w-measure">
           <p className="mb-(--space-4) font-mono text-caps uppercase text-fg-muted">
-            Pokémon TCG · Guides
+            Pokémon TCG · Analysis
           </p>
           <h1 className="text-title-l text-balance text-fg">Guides</h1>
           <p className="mt-(--space-5) text-lead text-pretty text-fg-muted">

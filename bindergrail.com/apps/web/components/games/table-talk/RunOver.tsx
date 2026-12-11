@@ -6,7 +6,7 @@ import StatRows, { money, type Stat } from "./StatRows";
 // Head max 20, body 160, note 60, buttons 20.
 const L = {
   head: "Run over",
-  body: "The vendor waves you off. “Okay, that's enough.” Security saw the whole thing, and you've been asked to leave the convention.",
+  body: "The vendor waves you off. “Okay, that's enough.” Security saw the whole thing, and you've been asked to leave the show.",
   leaderboard: "Leaderboards open soon.",
   again: "Play again",
   allGames: "All games",

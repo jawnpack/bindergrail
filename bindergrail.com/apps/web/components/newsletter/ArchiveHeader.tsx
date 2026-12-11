@@ -34,12 +34,17 @@ export default function ArchiveHeader({
     <RailLayout
       railBelowLg="stack"
       rail={
-        <Kicker className="lg:pt-(--space-2)">Common Rare · Issue archive</Kicker>
+        <Kicker className="lg:pt-(--space-2)">
+          {/* In the 8rem rail the two parts stack instead of wrapping at the dot. */}
+          <span className="lg:block">Common Rare</span>
+          <span aria-hidden="true" className="lg:hidden"> · </span>
+          <span className="lg:block">Issue archive</span>
+        </Kicker>
       }
     >
       <h1 className="text-title-l text-balance text-fg">Every issue, one place.</h1>
       <p className="mt-(--space-5) max-w-measure-lead text-lead text-pretty text-fg-muted">
-        Market moves and a plain read on every new Pokémon TCG product. Every issue is free to
+        Market moves and a plain take on every new Pokémon TCG product. Every issue is free to
         read with an account.
       </p>
       <MetaRow items={meta} className="mt-(--space-6)" />

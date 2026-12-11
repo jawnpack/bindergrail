@@ -32,37 +32,37 @@
 
     /* ---- Surface hue ramps: 50 ground, 100 raised/tint, 200 selection,
             600 accent fill + focus ring, 700 accent text + hover ---- */
-    --cobalt-50:  oklch(0.985 0.006 255);
+    --cobalt-50:  oklch(0.985 0.007 255);
     --cobalt-100: oklch(0.955 0.018 255);
     --cobalt-200: oklch(0.9 0.04 255);
     --cobalt-600: oklch(0.5 0.16 255);
     --cobalt-700: oklch(0.43 0.135 255);
 
-    --vermilion-50:  oklch(0.985 0.006 40);
+    --vermilion-50:  oklch(0.985 0.007 40);
     --vermilion-100: oklch(0.955 0.018 40);
     --vermilion-200: oklch(0.9 0.04 40);
     --vermilion-600: oklch(0.5 0.15 40);
     --vermilion-700: oklch(0.43 0.13 40);
 
-    --violet-50:  oklch(0.985 0.006 315);
+    --violet-50:  oklch(0.985 0.01 315);
     --violet-100: oklch(0.955 0.018 315);
     --violet-200: oklch(0.9 0.04 315);
     --violet-600: oklch(0.5 0.17 315);
     --violet-700: oklch(0.43 0.15 315);
 
-    --emerald-50:  oklch(0.985 0.006 160);
+    --emerald-50:  oklch(0.985 0.01 160);
     --emerald-100: oklch(0.955 0.018 160);
     --emerald-200: oklch(0.9 0.04 160);
     --emerald-600: oklch(0.5 0.11 160);
     --emerald-700: oklch(0.43 0.095 160);
 
-    --ochre-50:  oklch(0.985 0.006 80);
+    --ochre-50:  oklch(0.985 0.01 80);
     --ochre-100: oklch(0.955 0.018 80);
     --ochre-200: oklch(0.9 0.04 80);
     --ochre-600: oklch(0.5 0.1 80);
     --ochre-700: oklch(0.43 0.085 80);
 
-    --rose-50:  oklch(0.985 0.006 15);
+    --rose-50:  oklch(0.985 0.007 15);
     --rose-100: oklch(0.955 0.018 15);
     --rose-200: oklch(0.9 0.04 15);
     --rose-600: oklch(0.5 0.16 15);

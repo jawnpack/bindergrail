@@ -46,7 +46,7 @@ Canonical source for tokens, templates and contrast proofs. Code lives in `binde
 
 ### Surface hue ramps
 
-Every ramp has the same lightness steps, so one proof shape covers all: `-50` L 0.985 C 0.006 (ground), `-100` L 0.955 C 0.018 (raised, tint), `-200` L 0.9 C 0.04 (selection), `-600` L 0.5 (accent fill, focus ring), `-700` L 0.43 (accent text, hover fill). Chroma is set just inside sRGB for each hue (script checks gamut).
+Every ramp has the same lightness steps, so one proof shape covers all: `-50` L 0.985 C 0.01 (ground; cobalt, vermilion and rose 0.007, the sRGB edge at that lightness), `-100` L 0.955 C 0.018 (raised, tint), `-200` L 0.9 C 0.04 (selection), `-600` L 0.5 (accent fill, focus ring), `-700` L 0.43 (accent text, hover fill). Chroma is set just inside sRGB for each hue (script checks gamut).
 
 | ramp | hue | C 600 / 700 | surfaces |
 |---|---|---|---|
@@ -66,7 +66,7 @@ Hue separation among the five tinted surfaces (cobalt, violet, rose, ochre, emer
 ### Space, layout, radius, elevation
 
 - `--space-1..11`: 4, 8, 12, 16, 24, 32, 48, 64, 96, 128, 160 px. `--section-y` clamp(64px to 160px), `--section-y-tight` clamp(40px to 80px).
-- Grid: `--grid-cols` 12, `--grid-gap` clamp(16px to 24px). Containers and measure reuse `--w-content` (64rem), `--w-wide` (78rem), `--gutter`, `--measure` (34.5rem). Re-check `--measure` against Inter at 17px during the journal migration (target 66 to 72 characters).
+- Grid: `--grid-cols` 12, `--grid-gap` clamp(16px to 24px). Containers and measure reuse `--w-content` (64rem), `--w-wide` (78rem), `--w-rail` (8rem, `max-w-rail`), `--w-frame` (26rem, `max-w-frame`: app-frame screenshots), `--gutter`, `--measure` (34.5rem). Re-check `--measure` against Inter at 17px during the journal migration (target 66 to 72 characters).
 - `--round-1/2/3`: 2, 4, 6 px (utilities `rounded-1/2/3`). The almanac `--r-lg` 8px retires.
 - `--elevation-overlay`: menus and dialogs only. Nothing else gets a shadow.
 
@@ -79,7 +79,7 @@ Hue separation among the five tinted surfaces (cobalt, violet, rose, ochre, emer
 
 | token | size | lh | tracking | weight | use |
 |---|---|---|---|---|---|
-| `--fs-display` | clamp(40 to 68px) | 1.08 | -0.025em | 400 | one per page, hub and product heroes |
+| `--fs-display` | clamp(40 to 68px) | 1.08 | -0.025em at 40px to -0.035em at 68px (clamped with the size) | 400 | one per page, hub and product heroes |
 | `--fs-title-l` | clamp(32 to 46px) | 1.12 | -0.015em | 400 | page h1 |
 | `--fs-title-m` | clamp(24 to 30px) | 1.25 | -0.015em | 500 | section h2 |
 | `--fs-title-s` | 20px | 1.35 | 0 | 500 | h3, row titles |
@@ -140,9 +140,9 @@ All share: 12-col grid, hairline rules, mono labels, white space as structure, n
 
 ## 6. Contrast proof
 
-WCAG 2.x ratios, oklch to sRGB via the CSS Color 4 OKLab matrices, computed by `bindergrail.com/scripts/contrast.mjs` (node 24, no deps). Text >= 4.5, UI boundaries and focus >= 3. **140 pairs (20 per surface x 7) pass**; all primitives are inside sRGB; tinted grounds are >= 60 degrees apart (enforced). `--line` (`--neutral-200`) is decorative and not held to 3:1; anything that must be perceived as a boundary uses `--line-strong`. Tightest pair: `--fg-muted` on `--bg-selected` (4.57); prefer `--fg` on selected rows.
+WCAG 2.x ratios, oklch to sRGB via the CSS Color 4 OKLab matrices, computed by `bindergrail.com/scripts/contrast.mjs` (node 24, no deps). Text >= 4.5, UI boundaries and focus >= 3. **140 pairs (20 per surface x 7) pass** (re-run in review pass 1 after the ground chroma change); all primitives are inside sRGB; tinted grounds are >= 60 degrees apart (enforced). `--line` (`--neutral-200`) is decorative and not held to 3:1; anything that must be perceived as a boundary uses `--line-strong`. Tightest pair: `--fg-muted` on `--bg-selected` (4.57); prefer `--fg` on selected rows.
 
-### Script output (2026-12-11, phase 2)
+### Script output (2026-12-11, review pass 1)
 
 ```text
 gamut: all primitives inside sRGB
@@ -189,42 +189,42 @@ gamut: all primitives inside sRGB
 | journal | fg-muted / bg-selected | 4.59 | 4.5 | pass |
 | journal | status-ok / bg-raised | 5.45 | 4.5 | pass |
 | journal | line-strong / bg-raised (UI boundary) | 3.75 | 3 | pass |
-| newsletter | fg / bg | 17.30 | 4.5 | pass |
+| newsletter | fg / bg | 17.28 | 4.5 | pass |
 | newsletter | fg / bg-raised | 15.79 | 4.5 | pass |
 | newsletter | fg-muted / bg | 5.98 | 4.5 | pass |
 | newsletter | fg-muted / bg-raised | 5.46 | 4.5 | pass |
 | newsletter | line-strong / bg (UI boundary) | 4.09 | 3 | pass |
-| newsletter | accent-text / bg | 8.39 | 4.5 | pass |
+| newsletter | accent-text / bg | 8.38 | 4.5 | pass |
 | newsletter | accent-text / bg-raised | 7.66 | 4.5 | pass |
 | newsletter | accent-text / accent-tint | 7.66 | 4.5 | pass |
 | newsletter | accent-fg / accent | 6.57 | 4.5 | pass |
 | newsletter | accent-fg / accent-hover | 8.78 | 4.5 | pass |
-| newsletter | accent / bg (UI boundary) | 6.28 | 3 | pass |
-| newsletter | focus-ring / bg | 6.28 | 3 | pass |
+| newsletter | accent / bg (UI boundary) | 6.27 | 3 | pass |
+| newsletter | focus-ring / bg | 6.27 | 3 | pass |
 | newsletter | focus-ring / bg-raised | 5.73 | 3 | pass |
-| newsletter | status-ok / bg | 5.94 | 4.5 | pass |
+| newsletter | status-ok / bg | 5.93 | 4.5 | pass |
 | newsletter | status-warn / bg | 5.93 | 4.5 | pass |
-| newsletter | status-error / bg | 6.27 | 4.5 | pass |
+| newsletter | status-error / bg | 6.26 | 4.5 | pass |
 | newsletter | fg / bg-selected | 13.26 | 4.5 | pass |
 | newsletter | fg-muted / bg-selected | 4.58 | 4.5 | pass |
 | newsletter | status-ok / bg-raised | 5.42 | 4.5 | pass |
 | newsletter | line-strong / bg-raised (UI boundary) | 3.73 | 3 | pass |
-| pocket-money | fg / bg | 17.37 | 4.5 | pass |
+| pocket-money | fg / bg | 17.40 | 4.5 | pass |
 | pocket-money | fg / bg-raised | 15.98 | 4.5 | pass |
 | pocket-money | fg-muted / bg | 6.01 | 4.5 | pass |
 | pocket-money | fg-muted / bg-raised | 5.52 | 4.5 | pass |
 | pocket-money | line-strong / bg (UI boundary) | 4.11 | 3 | pass |
-| pocket-money | accent-text / bg | 7.41 | 4.5 | pass |
+| pocket-money | accent-text / bg | 7.42 | 4.5 | pass |
 | pocket-money | accent-text / bg-raised | 6.82 | 4.5 | pass |
 | pocket-money | accent-text / accent-tint | 6.82 | 4.5 | pass |
 | pocket-money | accent-fg / accent | 5.67 | 4.5 | pass |
 | pocket-money | accent-fg / accent-hover | 7.72 | 4.5 | pass |
-| pocket-money | accent / bg (UI boundary) | 5.44 | 3 | pass |
-| pocket-money | focus-ring / bg | 5.44 | 3 | pass |
+| pocket-money | accent / bg (UI boundary) | 5.45 | 3 | pass |
+| pocket-money | focus-ring / bg | 5.45 | 3 | pass |
 | pocket-money | focus-ring / bg-raised | 5.01 | 3 | pass |
-| pocket-money | status-ok / bg | 5.96 | 4.5 | pass |
-| pocket-money | status-warn / bg | 5.96 | 4.5 | pass |
-| pocket-money | status-error / bg | 6.29 | 4.5 | pass |
+| pocket-money | status-ok / bg | 5.97 | 4.5 | pass |
+| pocket-money | status-warn / bg | 5.97 | 4.5 | pass |
+| pocket-money | status-error / bg | 6.30 | 4.5 | pass |
 | pocket-money | fg / bg-selected | 13.63 | 4.5 | pass |
 | pocket-money | fg-muted / bg-selected | 4.71 | 4.5 | pass |
 | pocket-money | status-ok / bg-raised | 5.48 | 4.5 | pass |
@@ -249,12 +249,12 @@ gamut: all primitives inside sRGB
 | origins | fg-muted / bg-selected | 4.63 | 4.5 | pass |
 | origins | status-ok / bg-raised | 5.44 | 4.5 | pass |
 | origins | line-strong / bg-raised (UI boundary) | 3.75 | 3 | pass |
-| arcade | fg / bg | 17.30 | 4.5 | pass |
+| arcade | fg / bg | 17.29 | 4.5 | pass |
 | arcade | fg / bg-raised | 15.77 | 4.5 | pass |
 | arcade | fg-muted / bg | 5.98 | 4.5 | pass |
 | arcade | fg-muted / bg-raised | 5.45 | 4.5 | pass |
 | arcade | line-strong / bg (UI boundary) | 4.09 | 3 | pass |
-| arcade | accent-text / bg | 8.36 | 4.5 | pass |
+| arcade | accent-text / bg | 8.35 | 4.5 | pass |
 | arcade | accent-text / bg-raised | 7.62 | 4.5 | pass |
 | arcade | accent-text / accent-tint | 7.62 | 4.5 | pass |
 | arcade | accent-fg / accent | 6.54 | 4.5 | pass |
@@ -307,6 +307,8 @@ hue separation (degrees, oklch h; enforced between tinted grounds):
   emerald-rose: 145
   ochre-rose: 65
 
+
+
 failures: 0
 ```
 
@@ -316,11 +318,14 @@ failures: 0
 
 - `node scripts/contrast.mjs`: gamut check, the 20 pairs above for every surface, hue separation. Exit 1 on any failing pair, any primitive outside sRGB, a missing surface block (all seven are required), two tinted grounds closer than 60 degrees, or a block it cannot parse.
 - `node scripts/contrast.mjs --emit-og`: also writes `apps/web/lib/brand/og-tokens.ts` (generated header, hex per primitive and per surface semantic token). `--emit-og=PATH` writes elsewhere.
+- `node scripts/contrast.mjs --emit-flip`: also writes `apps/web/public/games/thecardboardflip/css/tokens.css`, the static game's variables resolved on the `arcade` surface (map in `FLIP_MAP`: `--bg` bg, `--ink` fg, `--muted` fg-muted, `--line` line, `--panel` bg-raised, `--accent` accent, `--accent-ink` accent-fg, `--soft` bg-selected, plus line-strong, accent-hover, accent-text, focus-ring, status-ok, status-error) and the two font stacks. Like `og-tokens.ts`, it is a generated token file allowed to hold hex.
 
 Pass 2 run (2026-12-11): 112 pairs, 0 failures, identical ratios to the table above. Failure path tested (fg lightness pushed to 0.8 in a scratch copy: exit 1).
 
 ## Changelog
 
+- **2026-12-11, review pass 1 (fine-toothed comb).** Findings and fixes: `specs/2026-12-11-revamp-review-pass-1.design-spec.md`. System changes: (1) **Typeset wordmark** `components/ui/Wordmark.tsx` (server): 2x2 hairline "binder page" mark with the grail slot filled in `--accent`, "Binder Grail" in Inter 500 at `text-ui` with title tracking, optional section tag (accent slash + mono caps section name, aria-hidden; link name "Binder Grail home"). Used by `SiteHeader` (section = current nav label, none on hub pages), `Footer` (bare) and `WordmarkHeader` (auth and settings, "Account"). The serif PNG is no longer rendered; `public/images/binder_grail_logo.png` stays because JSON-LD `logo` points at it (seo owns that). (2) **Tinted grounds** `-50` chroma 0.006 to 0.01 (cobalt and rose 0.007, the sRGB edge at L 0.985; vermilion-50 0.007 but unused as a ground): grounds read as a family of distinct papers side by side. Proof re-run, 140 pairs, 0 failures; `og-tokens.ts` and the Flip `tokens.css` re-emitted. (3) `Container` gains `column` (a narrower, left-aligned column inside the wide frame) so newsletter, 404 and game notes share the header's left edge. (4) `DataTable` `hideBelow` accepts `lg`. (5) Mobile menu opens with a 200ms fade + 4px drop via `@starting-style`; closing is instant; reduced motion zeroes it. (6) Run-in heads: the sentence after a label starts its own line, so its first letter is capitalized on screen (`first-letter:uppercase`); a label with no text (above a list) sits 16px from its list.
+- **2026-12-11, phase 4 (frontend cleanup).** Kit fixes the lanes queued: `IndexBlock` label row is `min-h-6` and its status wrapper is `flex` (every label row is exactly 24px, titles in a grid row align; the hub's empty `BlockFigure` spacer can go). `IndexGrid` no longer paints `--line` through gaps: the list draws top and left rules, each cell its right and bottom rule, ground is `--bg`, so an unfilled last row shows ground. `DataTable` column gains `cellClassName` (body cells only); `className` is documented as layout-only and still lands on `th` and `td`. Tokens: `--tracking-display` is `clamp(-0.035em, -0.018rem - 0.187vw, -0.025em)` (measured -2.38px at 68px); `--w-frame` 26rem + `max-w-frame`. `.prose`: `img` height auto and max-width 100%, `table` scrolls in its own block, `blockquote` upright with no curly marks; the four arbitrary variants in `IssueBody` are gone. `theme-reset.css` comment no longer names `legacy.css`; root `layout.tsx` drops `suppressHydrationWarning` (nothing writes to `<html>` before hydration since `RevealObserver` went). There was no `.rail` CSS class left to remove; `--w-rail` stays (newsletter `RailLayout`, `IssueLedger`). Cardboard Flip static game restyled on the games palette: `contrast.mjs --emit-flip` writes `public/games/thecardboardflip/css/tokens.css` (generated hex, arcade surface, every pair already in the arcade proof); Inter + JetBrains Mono self-hosted there, Press Start 2P deleted. Note for the tcgscalper port: `specs/2026-12-11-cardboard-flip-restyle.note.md`. No new color tokens; contrast re-run, 140 pairs, 0 failures.
 - **2026-12-11, lane D (games).** `app/arcade` on `SiteFrame surface="arcade"` + `systemFontClass`; pixel faces, CRT, marquee, bevels and the in-page chrome removed. Lobby is the Index table (`DataTable` of games, `SpecList` rules); game screens use `components/games/GameScreen` (raised hairline panel + mono rules side column). All of `components/arcade/` deleted; replacements in `components/games/`. `app/legacy.css` and its import deleted. Arcade preloads 3 to 1. No new tokens; contrast unchanged. Spec: `specs/2026-12-11-revamp-d-games.design-spec.md`.
 - **2026-12-11, phase 2 (tokens, shell, kit).** Legacy almanac and arcade tokens moved to `app/legacy.css` (weights capped at 500 there); `theme-reset.css` holds `--text-*: initial`; `.prose` rewritten on semantic tokens in `app/prose.css` (weights capped at 500 over the typography plugin). v2 now defines `text-lead/body/ui/meta` at 400 and `text-label` (deprecated alias of `text-caps`) at 500, the layout tokens (`--measure*`, `--w-*`, `--gutter`, `--w-rail`, `--header-h`), `.figures`, `.link-underline`, `.fade-out`, `shadow-overlay`, and the global focus rule. Paper grain, scroll reveal, `.link-grow` and the almanac focus overrides are gone. Account surface moved to a graphite ground with the cobalt accent. `contrast.mjs`: 4 new pairs per surface (selection and hover states), required-surface check, enforced hue separation for tinted grounds. Shell: route groups and section layouts, `SiteFrame` with `data-surface`, server `SiteHeader` + `MenuToggle` island, kit `Footer`, hub 404. Kit: `surface.ts` retired; new `SmartLink`, `SectionNumber`, `IndexGrid`, `IndexBlock`, `DataTable`, `SpecList`, `MetaRow`, `Sparkline`; `Button` variants are `primary|secondary|quiet`. Preloads 1 on every public and account route. Spec: `specs/2026-12-11-revamp-shell-and-kit.design-spec.md`.
 - **2026-12-11, pass 3 (account settings).** `(dashboard)` layout drops `SiteFrame` (almanac nav, footer, paper grain) for `data-surface="account"` + `systemFontClass` + `WordmarkHeader`; robots noindex kept. `/account` split by job: `page.tsx` (auth + profile fetch, composition), `AccountSection` (hairline + mono h2 block, used 3x), `AccountDetails`, `NewsletterPreferences`, `PlanSummary`, `AccountActions`, `format.ts` (`formatMemberSince`). `NewsletterToggle` split into `useNewsletterToggle` (request state) and the switch (render only); switch is now square-cornered (`rounded-2` track, `rounded-1` thumb) on proven pairs: off `--line-strong` boundary on `--bg` (4.10) with `--fg-muted` thumb (6.00), on `--accent` track (5.83 vs ground) with `--accent-fg` thumb (6.08); error uses `fieldErrorClass` and is wired with `aria-describedby`. Amber border plan card, serif display, parchment cards and the almanac quiet link are gone; plan h2 is now the "Your plan" label (the "Free" title is a `p`), so all three blocks share one heading shape. Kit, additive: `components/ui/WordmarkHeader.tsx` (same markup as the `(auth)` header, which should switch to it: one-line change, outside this pass's scope), `components/ui/link.ts` (`quietLinkClass`, `inlineLinkClass`; `transition-[color]` only, so the focus ring does not fade in from the text color). No new tokens; contrast re-run, 112 pairs, 0 failures. Checked `/account/delete` at 375, 768, 1440: no horizontal scroll, 14px smallest text, Inter 400 h1, 44px back link, cobalt 2px focus ring. `/account` returns 500 locally (Supabase client needs env keys): layout, toggle states and error line need a preview deploy.

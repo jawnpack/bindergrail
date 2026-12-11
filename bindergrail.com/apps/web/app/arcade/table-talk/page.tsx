@@ -45,7 +45,7 @@ export default function TableTalkPage() {
         id="table-talk"
         kicker="Table Talk · Quick play"
         title="Haggle at the card show"
-        lead="Talk a card-show vendor down before you get thrown out. Free, unlimited runs."
+        lead="Talk a card-show vendor down from the asking price. Free, unlimited runs."
         howToPlay={HOW_TO_PLAY}
         keys={KEYS}
       >
@@ -54,34 +54,36 @@ export default function TableTalkPage() {
 
       {/* Crawlable content. h2 max 40, paragraphs max 420. */}
       <Band labelledBy="table-talk-about">
-        <Container width="measure" className="flex flex-col gap-10">
-          <section>
-            <h2 id="table-talk-about" className="text-title-m text-fg">
-              About Table Talk
-            </h2>
-            <p className="mt-4 text-body text-pretty text-fg">
-              Table Talk is a card-show bargaining game. Each vendor offers a card at a marked-up
-              price, and it&apos;s on you to talk them down. Read their mood, pick the right
-              tactic, and know when to take the deal or walk. Push too hard and they&apos;ll have
-              you thrown out of the convention.
-            </p>
-          </section>
-          <section aria-labelledby="table-talk-vendors">
-            <h2 id="table-talk-vendors" className="mb-3 font-mono text-caps uppercase text-fg-muted">
-              The vendors
-            </h2>
-            <SpecList items={VENDOR_NOTES} />
-          </section>
-          <section aria-labelledby="table-talk-scoring">
-            <h2 id="table-talk-scoring" className="font-mono text-caps uppercase text-fg-muted">
-              Scoring
-            </h2>
-            <p className="mt-3 text-body text-pretty text-fg">
-              Your score is the total saved off the asking price across every deal in a run.
-              Modern cards are the safe warm-up, Vintage the big swings. Walking away is free;
-              only an angry vendor ends the run.
-            </p>
-          </section>
+        <Container width="wide" column="measure">
+          <div className="flex flex-col gap-10">
+            <section>
+              <h2 id="table-talk-about" className="text-title-m text-fg">
+                About Table Talk
+              </h2>
+              <p className="mt-4 text-body text-pretty text-fg">
+                Table Talk is a card-show bargaining game. Each vendor offers a card at a marked-up
+                price, and it&apos;s on you to talk them down. Read their mood, pick the right
+                tactic, and know when to take the deal or walk. Push too hard and they&apos;ll have
+                you thrown out of the show.
+              </p>
+            </section>
+            <section aria-labelledby="table-talk-vendors">
+              <h2 id="table-talk-vendors" className="mb-3 font-mono text-caps uppercase text-fg-muted">
+                The vendors
+              </h2>
+              <SpecList items={VENDOR_NOTES} />
+            </section>
+            <section aria-labelledby="table-talk-scoring">
+              <h2 id="table-talk-scoring" className="font-mono text-caps uppercase text-fg-muted">
+                Scoring
+              </h2>
+              <p className="mt-3 text-body text-pretty text-fg">
+                Your score is the total saved off the asking price across every deal in a run.
+                Modern cards are the safe warm-up, Vintage the big swings. Walking away is free;
+                only an angry vendor ends the run.
+              </p>
+            </section>
+          </div>
         </Container>
       </Band>
 

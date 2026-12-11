@@ -42,16 +42,16 @@ export default function GameScreen({
         <span className="link-underline">{L.back}</span>
       </Link>
 
-      <header className="mt-6 mb-10 max-w-measure-lead">
+      <header className="mt-6 mb-10 max-w-prose">
         <Kicker className="mb-3">{kicker}</Kicker>
         <h1 className="text-title-l text-balance text-fg">{title}</h1>
-        {lead ? <p className="mt-4 text-lead text-pretty text-fg-muted">{lead}</p> : null}
+        {lead ? <p className="mt-4 max-w-measure-lead text-lead text-pretty text-fg-muted">{lead}</p> : null}
       </header>
 
       <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
         <section
           aria-label={`${kicker} game`}
-          className="flex min-h-96 flex-col rounded-3 border border-line bg-bg-raised lg:col-span-8"
+          className="flex min-h-96 flex-col rounded-3 border border-line bg-bg-raised lg:col-span-8 lg:self-start"
         >
           {children}
         </section>

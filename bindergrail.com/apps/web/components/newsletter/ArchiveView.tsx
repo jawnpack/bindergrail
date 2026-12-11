@@ -16,12 +16,12 @@ export default function ArchiveView({
   return (
     <>
       <Band rule={false} rhythm="tight">
-        <Container width="content">
+        <Container width="wide" column="content">
           <ArchiveHeader issueCount={issues.length} latestDate={issues[0]?.date} />
         </Container>
       </Band>
       <Band rule={false} rhythm="none" className="flex-1 pb-(--section-y)">
-        <Container width="content">
+        <Container width="wide" column="content">
           {issues.length === 0 ? (
             <ArchiveEmpty />
           ) : (

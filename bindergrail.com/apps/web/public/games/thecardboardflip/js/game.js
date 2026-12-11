@@ -1,4 +1,4 @@
-// game.js — day loop, buying/selling, listings, shop shelves, and all UI.
+// game.js: day loop, buying/selling, listings, shop shelves, and all UI.
 // Market + rumors: js/market.js · rent, debt, shop, rips, Grail: js/progress.js + js/rules.js
 
 // ---------------------------------------------------------------------------
@@ -213,7 +213,7 @@ function processListings(kind) {
       if (l.quantity <= 0) list.splice(i, 1);
     }
   }
-  if (sales.length) showNotification(`${kind === "shop" ? "🏪 Shop sold" : "💻 Online sold"}: ${sales.join(", ")}`);
+  if (sales.length) showNotification(`${kind === "shop" ? "Shop sold" : "Online sold"}: ${sales.join(", ")}`);
 }
 
 // ---------------------------------------------------------------------------
@@ -233,7 +233,7 @@ function nextDay() {
     if (d.arrivalDay <= state.day) { state.inventory[d.product] += d.quantity; arrived.push(d.product); return false; }
     return true;
   });
-  if (arrived.length) showNotification(`📦 Delivered: ${arrived.length} box${arrived.length > 1 ? "es" : ""}.`);
+  if (arrived.length) showNotification(`Delivered: ${arrived.length} box${arrived.length > 1 ? "es" : ""}.`);
 
   economyTick().forEach(msg => showNotification(msg, msg.includes("short") ? "error" : "info"));
   if (checkRunEnd()) return;
@@ -266,7 +266,7 @@ function render() {
   const bits = [`${totalBoxes()} BOX${totalBoxes() === 1 ? "" : "ES"}`];
   if (state.debt > 0) bits.push(`OWE ${money(state.debt)}`);
   if (state.shopOpen) {
-    bits.push(state.grailBox ? "🏆 GRAIL" : `GRAIL HUNT: ${state.boxesRipped} RIPPED`);
+    bits.push(state.grailBox ? "GRAIL PULLED" : `GRAIL HUNT: ${state.boxesRipped} RIPPED`);
   } else {
     const r = TCGRules.nextRent(state.day);
     const due = TCGRules.rentDue(state.day);
@@ -287,7 +287,7 @@ function renderPlaces() {
     const locked = p.kind === "shop" && !state.shopOpen;
     const extra = locked ? "Locked" : closed ? "Closed today" : p.kind === "online" && state.onlineListings.length ? `${state.onlineListings.length} listed`
       : p.kind === "shop" && state.shopShelf.length ? `${state.shopShelf.reduce((a, l) => a + l.quantity, 0)} on shelves`
-      : market.mysteryBox && p.kind === "buy" && market.mysteryBox(p.id) ? "📦 Mystery box" : "";
+      : market.mysteryBox && p.kind === "buy" && market.mysteryBox(p.id) ? "Mystery box" : "";
     return `<button type="button" class="place${p.id === state.location ? " here" : ""}${locked ? " locked" : ""}" data-place="${p.slug}" onclick="travel(${jsArg(p.id)})">${esc(p.short)}${extra ? `<small>${extra}</small>` : ""}</button>`;
   }).join("")}</div>`;
   $("places").innerHTML = group("BUY", ["buy"]) + group("SELL", ["sell", "online", "shop"]);
@@ -320,7 +320,7 @@ function renderCounter() {
     let mystery = "";
     if (pl.kind === "buy") {
       const mp = market.mysteryBox(pl.id);
-      if (mp) mystery = `<tr class="mystery"><td class="nm">📦 Mystery Box<small>Unlabeled. Could be anything.</small></td><td class="pr">${money(mp)}<small>1 left</small></td><td class="act"><button type="button" class="btn tiny primary" onclick="buyMystery()">OPEN</button></td></tr>`;
+      if (mp) mystery = `<tr class="mystery"><td class="nm">Mystery box<small>Unlabeled. Could be anything.</small></td><td class="pr">${money(mp)}<small>1 left</small></td><td class="act"><button type="button" class="btn tiny primary" onclick="buyMystery()">OPEN</button></td></tr>`;
     }
     body.innerHTML = `<table class="mk">${rows}${mystery}</table>`;
     return;
@@ -366,12 +366,12 @@ function openStuffSheet() {
   const R = TCGRules.RULES;
   const onTheWay = p => state.deliveryQueue.filter(d => d.product === p).reduce((a, d) => a + d.quantity, 0);
   const listed = (list, p) => list.filter(l => l.product === p).reduce((a, l) => a + l.quantity, 0);
-  const avg = p => { const c = state.costBasis && state.costBasis[p]; return c && c.qty > 0 ? money(c.total / c.qty) : "—"; };
+  const avg = p => { const c = state.costBasis && state.costBasis[p]; return c && c.qty > 0 ? money(c.total / c.qty) : "None"; };
 
   let goal;
   if (state.shopOpen) {
-    goal = `<p>🏪 Shop opened Day ${state.shopDay}. No more rent.</p>
-      <p>${state.grailBox ? `🏆 You pulled ${R.grailName} on box #${state.grailBox}.` : `🏆 Grail hunt: ${state.boxesRipped} boxes ripped, ${state.godPacks} god pack${state.godPacks === 1 ? "" : "s"}.`}</p>`;
+    goal = `<p>Shop opened Day ${state.shopDay}. No more rent.</p>
+      <p>${state.grailBox ? `You pulled ${R.grailName} on box #${state.grailBox}.` : `Grail hunt: ${state.boxesRipped} boxes ripped, ${state.godPacks} god pack${state.godPacks === 1 ? "" : "s"}.`}</p>`;
   } else {
     const r = TCGRules.nextRent(state.day);
     const ready = state.money >= R.lease && !state.debt;
@@ -458,8 +458,8 @@ function openOddsSheet() {
   const pct = x => (x * 100).toFixed(x < 0.01 ? 1 : 0) + "%";
   openSheet("ODDS & RULES", `
     <div class="sheet-section"><h3>RIPPING A BOX</h3>
-      ${R.rip.map(([c, lo, hi], i) => `<div class="kv"><span>${["Bricked", "Decent", "Nice hits", "Monster box"][i]}</span><span>${pct(c)} · ${lo}–${hi}× paid</span></div>`).join("")}
-      <div class="kv"><span>God pack</span><span>1 in ${Math.round(1 / R.godPackChance)} · ${R.godPackCashBack[0]}–${R.godPackCashBack[1]}×</span></div>
+      ${R.rip.map(([c, lo, hi], i) => `<div class="kv"><span>${["Bricked", "Decent", "Nice hits", "Monster box"][i]}</span><span>${pct(c)} · ${lo} to ${hi}× paid</span></div>`).join("")}
+      <div class="kv"><span>God pack</span><span>1 in ${Math.round(1 / R.godPackChance)} · ${R.godPackCashBack[0]} to ${R.godPackCashBack[1]}×</span></div>
       <div class="kv"><span>${R.grailName}</span><span>1 in ${Math.round(R.grailDollarsPerPercent * 100 / 200)} per $200 box</span></div>
       <p class="hint">Pricier boxes give better Grail odds. A god pack multiplies that box's Grail odds by ${R.godPackGrailBoost}.</p></div>
     <div class="sheet-section"><h3>MYSTERY BOX</h3>

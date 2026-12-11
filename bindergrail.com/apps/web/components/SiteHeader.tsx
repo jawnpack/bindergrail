@@ -1,6 +1,6 @@
-import Image from "next/image";
 import Link from "next/link";
 import Button from "@/components/ui/Button";
+import Wordmark from "@/components/ui/Wordmark";
 import MenuToggle from "@/components/MenuToggle";
 import { NAV_ITEMS, SIGNUP, type NavKey } from "@/components/nav-items";
 
@@ -13,6 +13,8 @@ const linkTone = (on: boolean) =>
   on ? "bg-accent-tint text-accent-text" : "text-fg-muted hover:text-fg";
 
 export default function SiteHeader({ current }: { current?: NavKey }) {
+  // The wordmark names the section beside it; the hub (about) stays bare.
+  const section = current && current !== "about" ? NAV_ITEMS.find((i) => i.key === current)?.label : undefined;
   return (
     <header className="relative border-b border-line bg-bg">
       <a
@@ -22,17 +24,7 @@ export default function SiteHeader({ current }: { current?: NavKey }) {
         Skip to content
       </a>
       <div className="mx-auto flex h-(--header-h) w-full max-w-wide items-center justify-between gap-6 px-(--gutter)">
-        <Link href="/" className="inline-flex min-h-11 shrink-0 items-center" aria-label="Binder Grail home">
-          <Image
-            src="/images/binder_grail_logo.png"
-            alt=""
-            width={511}
-            height={234}
-            sizes="88px"
-            priority
-            className="h-10 w-auto object-contain object-left"
-          />
-        </Link>
+        <Wordmark section={section} prefetch />
 
         <nav aria-label="Main" className="hidden lg:block">
           <ul className="flex items-center gap-1">

@@ -6,7 +6,7 @@ import Container from "@/components/ui/Container";
 // the chrome is never doubled. Strings are copy slots.
 export default function NotFoundContent() {
   return (
-    <Container width="content" className="flex flex-1 flex-col justify-center py-(--section-y)">
+    <Container width="wide" column="content" className="flex flex-1 flex-col justify-center py-(--section-y)">
       <p className="figures mb-6 font-mono text-caps uppercase text-fg-muted">Error 404 · Not found</p>
       <h1 className="max-w-measure text-title-l text-balance text-fg">
         This card&apos;s not in the binder.

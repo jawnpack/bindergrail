@@ -31,7 +31,7 @@
 }
 
 :root {
-  --sitebar-h: 40px;
+  --sitebar-h: 44px;
   --topbar-h: 84px;
   --actionbar-h: 68px;
   --fs-label: 12px;   /* floor: mono caps labels */
@@ -87,7 +87,7 @@ a { color: var(--accent-text); }
   border-bottom: 1px solid var(--line);
 }
 #sitebar a {
-  display: inline-flex; align-items: center; min-height: 40px;
+  display: inline-flex; align-items: center; min-height: 44px;
   color: var(--ink); text-decoration: none;
 }
 #sitebar .sb-home { font-size: var(--fs-ui); font-weight: 500; }

@@ -39,3 +39,11 @@ Oldest first: append new rows at the bottom of the table. Append a row when you 
 | 2026-12-11 | 2026-12-11-revamp-c1-hub.design-spec | design-spec + code (hub index: home, about, upgrade) | frontend-design → copywriter | ready (tsc 0, eslint 0 on lane files, 375/768/1024/1440 checked; not committed) |
 | 2026-12-11 | 2026-12-11-revamp-c3-newsletter.design-spec | design-spec | frontend-design → copywriter | ready |
 | 2026-12-11 | 2026-12-11-revamp-d-games.design-spec | design-spec | frontend-design → main-session | ready |
+| 2026-12-11 | 2026-12-11-revamp-copy-a.copy-deck | copy-deck + strings (hub, shell, account, root metadata, llms.txt) | copywriter → seo | ready (check-copy 0 FAIL in page files, 2 llms.txt FAIL are article titles; tsc 0; not committed) |
+| 2026-12-11 | 2026-12-11-revamp-copy-b.copy-deck | copy-deck | copywriter → seo | ready |
+| 2026-12-11 | 2026-12-11-revamp-copy-c.copy-deck | copy-deck | copywriter → seo | ready |
+| 2026-12-11 | design-system (phase 4 cleanup) + 2026-12-11-cardboard-flip-restyle.note | design-spec + note | frontend-design → main-session | ready (contrast 140/0 fail, tsc 0, lint 0 errors; flip checked at 375 and 1440; not committed) |
+| 2026-12-11 | 2026-12-11-revamp-seo-pass-1.audit | audit | seo → main-session | ready (build + local curl verified, not committed) |
+| 2026-12-11 | 2026-12-11-revamp-review-pass-1.seo-review | seo-review | seo → main-session | REVISE (Cardboard Flip head only; crawl 0 broken, dev server, tsc 0, not committed) |
+| 2026-12-11 | 2026-12-11-revamp-review-pass-1.copy-review | copy-review | copywriter → main-session | ready (23 string fixes incl. Cardboard Flip dashes/emoji, check-copy 5 FAIL/9 WARN before and after (known), changed files PASS, not committed) |
+| 2026-12-11 | 2026-12-11-revamp-review-pass-1.design-spec | design-spec + code (review pass 1: wordmark, grounds, alignment, games, run-ins) | frontend-design → main-session | ready (tsc 0, lint 0 errors, contrast 140/0 fail; 375/768/1024/1440 swept; not committed) |

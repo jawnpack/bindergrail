@@ -49,7 +49,9 @@ export default function MenuToggle({ children }: { children: ReactNode }) {
         onClick={(e) => {
           if ((e.target as HTMLElement).closest("a")) setOpen(false);
         }}
-        className="absolute inset-x-0 top-full z-40 border-b border-line bg-bg shadow-overlay lg:hidden"
+        // Opens with a 200ms fade and 4px drop (@starting-style); closing is
+        // instant. The global reduced-motion block zeroes the transition.
+        className="absolute inset-x-0 top-full z-40 border-b border-line bg-bg shadow-overlay transition-[opacity,translate] duration-(--motion-slow) ease-system starting:-translate-y-1 starting:opacity-0 lg:hidden"
       >
         {children}
       </div>

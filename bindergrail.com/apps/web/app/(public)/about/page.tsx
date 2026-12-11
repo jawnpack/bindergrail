@@ -41,7 +41,7 @@ const BIO = [
   "I spent over a decade in supply chain and ERP: inventory cycles, demand signals, and the gap between what systems say and what markets do. That lens fits the Pokémon TCG. Print cycles are supply problems. Secondary prices are demand signals. Reading the market is applied logistics.",
   "I grew up with Pokémon, drifted away like a lot of people my age, and came back. A sneakerhead background helped: limited releases, restock hunts, and resale markets work almost the same way. By the time I took sealed product seriously, I already knew how to think about it.",
   "I started Binder Grail because most Pokémon content tells you what's hot, not how to think. There is no shortage of hype. There is a shortage of frameworks: the thinking that lets you make your own call when the next set releases and nobody has covered it yet.",
-  "What I publish: market analysis, sealed product strategy, grading guidance, and a frugal approach that assumes a real budget and a real life. No hype, no filler, no shopping lists.",
+  "Everything here assumes a real budget and a real life. I show the data and the tradeoffs, and the call stays yours.",
 ];
 
 export default function AboutPage() {
@@ -73,7 +73,7 @@ export default function AboutPage() {
         n={2}
         label="What's here"
         titleId="whats-here"
-        title={<TwoTone claim="What's here." rest="Free, and honest about status." />}
+        title={<TwoTone claim="Read, track, play." rest="Free, honest about status." />}
         full={
           <IndexGrid cols={4} label="What's here">
             <IndexBlock
@@ -81,7 +81,7 @@ export default function AboutPage() {
               headingLevel="h3"
               label="Read"
               title="Common Rare"
-              description={`Market moves and collecting strategy, free and ${NEWSLETTER_CADENCE}. No spam, no hype.`}
+              description={`Market moves and a plain take on every new Pokémon TCG product. No spam, no hype.`}
               href={NEWSLETTER_URL}
               status={<StatusBadge status="live" label={cadence} />}
             />

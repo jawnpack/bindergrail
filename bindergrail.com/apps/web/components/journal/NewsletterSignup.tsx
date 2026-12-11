@@ -13,7 +13,7 @@ export default function NewsletterSignup() {
         The newsletter behind these guides.
       </h2>
       <p className="mt-(--space-4) text-ui text-pretty text-fg-muted">
-        {NEWSLETTER_NAME}, free and {NEWSLETTER_CADENCE}: market moves and a plain read on every new
+        {NEWSLETTER_NAME}, free and {NEWSLETTER_CADENCE}: market moves and a plain take on every new
         Pokémon TCG product. Unsubscribe anytime.
       </p>
       <div className="mt-(--space-6)">

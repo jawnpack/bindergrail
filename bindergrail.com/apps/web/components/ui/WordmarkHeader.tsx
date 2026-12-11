@@ -1,23 +1,13 @@
-import Link from "next/link";
-import Image from "next/image";
+import Wordmark from "./Wordmark";
 
 // v2 Form template header: the wordmark, linked home, over one hairline.
-// Only inside a [data-surface] layout (reads --line).
-export default function WordmarkHeader() {
+// Only inside a [data-surface] layout (reads --line). `section` names the
+// surface beside the wordmark ("Account" on auth and settings pages).
+export default function WordmarkHeader({ section = "Account" }: { section?: string }) {
   return (
     <header className="border-b border-line">
-      <div className="mx-auto w-full max-w-wide px-(--gutter) py-(--space-4)">
-        <Link href="/" prefetch={false} className="inline-flex min-h-11 items-center" aria-label="Binder Grail home">
-          <Image
-            src="/images/binder_grail_logo.png"
-            alt="Binder Grail"
-            width={511}
-            height={234}
-            sizes="96px"
-            priority
-            className="h-11 w-auto object-contain object-left"
-          />
-        </Link>
+      <div className="mx-auto flex h-(--header-h) w-full max-w-wide items-center px-(--gutter)">
+        <Wordmark section={section} />
       </div>
     </header>
   );

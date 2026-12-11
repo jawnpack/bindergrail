@@ -10,14 +10,14 @@ export type Column<Row> = {
   cell: (row: Row) => ReactNode;
   align?: "start" | "end";
   numeric?: boolean;
-  hideBelow?: "sm" | "md";
+  hideBelow?: "sm" | "md" | "lg";
   /** Layout only (width, wrapping): lands on the header cell and every body cell. */
   className?: string;
   /** Body cells only (type, color): never touches the mono caps header. */
   cellClassName?: string;
 };
 
-const HIDE = { sm: "hidden sm:table-cell", md: "hidden md:table-cell" } as const;
+const HIDE = { sm: "hidden sm:table-cell", md: "hidden md:table-cell", lg: "hidden lg:table-cell" } as const;
 
 export default function DataTable<Row>({
   caption,

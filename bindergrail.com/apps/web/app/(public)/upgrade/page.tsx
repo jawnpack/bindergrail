@@ -1,10 +1,11 @@
 import Link from "next/link";
-import { inlineLinkClass } from "@/components/ui/link";
+import { quietLinkClass } from "@/components/ui/link";
 import HubHero from "@/components/hub/HubHero";
 import HubSection from "@/components/hub/HubSection";
 import NumberedList from "@/components/hub/NumberedList";
 import Qualifier from "@/components/hub/Qualifier";
 import StatusLine from "@/components/hub/StatusLine";
+import TwoTone from "@/components/hub/TwoTone";
 import WaitlistPanel from "@/components/hub/WaitlistPanel";
 import PremiumWaitlistForm from "./PremiumWaitlistForm";
 
@@ -32,8 +33,8 @@ export default function UpgradePage() {
   return (
     <>
       <HubHero
-        kicker="Common Rare · Premium"
-        title="Common Rare Premium"
+        kicker="Pokémon TCG · Premium data"
+        title={<TwoTone claim="Common Rare" rest="Premium" stacked />}
         status={<StatusLine term="Status" value="Not on sale yet" />}
         lead="A deeper data layer on top of the free newsletter: the full Sleeper List, PSA population and price history, and market alerts."
         aside={
@@ -41,12 +42,13 @@ export default function UpgradePage() {
             label="Waitlist"
             intro="Join the free waitlist. It also adds you to the Common Rare newsletter."
             footer={
-              <Qualifier>
-                Already have an account?{" "}
-                <Link href="/account" prefetch={false} className={inlineLinkClass}>
-                  Go to your account
+              <>
+                <Qualifier>Already have an account?</Qualifier>
+                <Link href="/account" prefetch={false} className={`${quietLinkClass} font-mono`}>
+                  <span className="link-underline">Go to your account</span>
+                  <span aria-hidden="true">→</span>
                 </Link>
-              </Qualifier>
+              </>
             }
           >
             <PremiumWaitlistForm />

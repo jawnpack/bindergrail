@@ -67,7 +67,10 @@ export default async function BlogPostPage({
 
   const postUrl = `https://bindergrail.com/blog/${slug}`;
   const firstBodyImage = content.match(/\/images\/blog\/[\w.-]+/)?.[0];
-  const articleImage = meta.image ?? firstBodyImage;
+  const articleImage =
+    meta.image ??
+    firstBodyImage ??
+    ogImagePath({ variant: "journal", title: meta.title, tag: meta.tag });
 
   const jsonLd = [
     {

@@ -17,32 +17,32 @@ export const primitives = {
   "neutral-800": "#282C30",
   "neutral-900": "#14161A",
   "neutral-950": "#090B0E",
-  "cobalt-50": "#F7FAFE",
+  "cobalt-50": "#F7FAFF",
   "cobalt-100": "#E8F1FC",
   "cobalt-200": "#CDE0F9",
   "cobalt-600": "#0961BB",
   "cobalt-700": "#094E97",
-  "vermilion-50": "#FEF9F7",
+  "vermilion-50": "#FFF9F7",
   "vermilion-100": "#FCECE7",
   "vermilion-200": "#F7D6CA",
   "vermilion-600": "#A63C0C",
   "vermilion-700": "#882F07",
-  "violet-50": "#FCF9FD",
+  "violet-50": "#FDF8FF",
   "violet-100": "#F5EDF9",
   "violet-200": "#E8D7F1",
   "violet-600": "#863CA4",
   "violet-700": "#6E2E87",
-  "emerald-50": "#F7FBF9",
+  "emerald-50": "#F5FCF8",
   "emerald-100": "#E6F4EC",
   "emerald-200": "#C8E7D5",
   "emerald-600": "#0B764D",
   "emerald-700": "#065F3D",
-  "ochre-50": "#FCFAF6",
+  "ochre-50": "#FEFAF3",
   "ochre-100": "#F7EFE3",
   "ochre-200": "#ECDCC1",
   "ochre-600": "#815C0A",
   "ochre-700": "#684A09",
-  "rose-50": "#FEF9F9",
+  "rose-50": "#FFF8F8",
   "rose-100": "#FCECEC",
   "rose-200": "#F8D4D5",
   "rose-600": "#AB2E45",
@@ -54,7 +54,7 @@ export const primitives = {
 
 export const surfaces = {
   "hub": {
-    "bg": "#F7FAFE",
+    "bg": "#F7FAFF",
     "bg-raised": "#E8F1FC",
     "bg-selected": "#CDE0F9",
     "fg": "#14161A",
@@ -90,7 +90,7 @@ export const surfaces = {
     "status-error": "#B02A2D"
   },
   "newsletter": {
-    "bg": "#FCF9FD",
+    "bg": "#FDF8FF",
     "bg-raised": "#F5EDF9",
     "bg-selected": "#E8D7F1",
     "fg": "#14161A",
@@ -108,7 +108,7 @@ export const surfaces = {
     "status-error": "#B02A2D"
   },
   "pocket-money": {
-    "bg": "#F7FBF9",
+    "bg": "#F5FCF8",
     "bg-raised": "#E6F4EC",
     "bg-selected": "#C8E7D5",
     "fg": "#14161A",
@@ -126,7 +126,7 @@ export const surfaces = {
     "status-error": "#B02A2D"
   },
   "origins": {
-    "bg": "#FCFAF6",
+    "bg": "#FEFAF3",
     "bg-raised": "#F7EFE3",
     "bg-selected": "#ECDCC1",
     "fg": "#14161A",
@@ -144,7 +144,7 @@ export const surfaces = {
     "status-error": "#B02A2D"
   },
   "arcade": {
-    "bg": "#FEF9F9",
+    "bg": "#FFF8F8",
     "bg-raised": "#FCECEC",
     "bg-selected": "#F8D4D5",
     "fg": "#14161A",

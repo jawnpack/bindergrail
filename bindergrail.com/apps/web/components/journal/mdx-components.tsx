@@ -37,14 +37,19 @@ function isRunIn(children: ReactNode) {
 function Paragraph({ children }: Kids) {
   if (isRunIn(children)) {
     const [first, ...rest] = Children.toArray(children);
+    // A label alone ("**The inputs:**" over a list) sits close to its list.
+    const labelOnly = textOf(rest).trim() === "";
     return (
-      <p className="mb-6 border-t border-line pt-4 text-body text-pretty text-fg">
+      <p className={`${labelOnly ? "-mb-2" : "mb-6"} border-t border-line pt-4 text-body text-pretty text-fg`}>
         {isValidElement<Kids>(first) ? (
           <strong className="mb-1 block font-mono text-caps font-medium uppercase text-fg">
             {textOf(first.props.children).trim().replace(/[.:]$/, "")}
           </strong>
         ) : null}
-        {rest}
+        {/* The label is set on its own line, so the sentence after a
+            "Label: lower-case text" run-in starts its own line too: capitalize
+            its first letter on screen (the source text is unchanged). */}
+        {!labelOnly ? <span className="block first-letter:uppercase">{rest}</span> : null}
       </p>
     );
   }

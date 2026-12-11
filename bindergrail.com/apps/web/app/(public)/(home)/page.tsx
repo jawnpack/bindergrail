@@ -143,7 +143,7 @@ export default function HomePage() {
               headingLevel="h3"
               label="Read"
               title="Common Rare"
-              description={`The ${NEWSLETTER_CADENCE} newsletter: market moves and a plain take on every new product.`}
+              description={`The ${NEWSLETTER_CADENCE} newsletter from the author of these guides. Free.`}
               href="/newsletter"
               prefetch={false}
               status={<StatusBadge status="live" label={cadence} />}
@@ -271,7 +271,7 @@ export default function HomePage() {
         label="Common Rare"
         titleId="cr-title"
         title={<TwoTone claim={`The ${NEWSLETTER_CADENCE} read`} rest="for frugal collectors." />}
-        lead="Market moves and a plain take on every new Pokémon TCG product, written by the author of these guides."
+        lead="Market moves and a plain take on every new Pokémon TCG product. No hype, no shopping lists."
       >
         <div className="flex flex-wrap items-center gap-x-(--space-6) gap-y-(--space-3)">
           <Button href={NEWSLETTER_URL} variant="primary">

@@ -20,7 +20,7 @@ export default function IssueView({
   return (
     <>
       <Band rule={false} rhythm="tight" className="pb-0!">
-        <Container width="content">
+        <Container width="wide" column="content">
           <IssueHeader
             title={issue.title}
             date={issue.date}
@@ -30,21 +30,21 @@ export default function IssueView({
         </Container>
       </Band>
       <div className="flex-1 py-(--section-y-tight)">
-        <Container width="content">
+        <Container width="wide" column="content">
           <RailLayout>
             <IssueBody html={issue.content} />
           </RailLayout>
         </Container>
       </div>
       <Band rhythm="tight">
-        <Container width="content">
+        <Container width="wide" column="content">
           <RailLayout>
             <IssuePager older={neighbors.older} newer={neighbors.newer} />
           </RailLayout>
         </Container>
       </Band>
       <Band rhythm="tight">
-        <Container width="content">
+        <Container width="wide" column="content">
           <IssueSubscribe />
         </Container>
       </Band>

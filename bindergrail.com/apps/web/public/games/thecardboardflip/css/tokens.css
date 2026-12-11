@@ -3,7 +3,7 @@
    oklch converted to sRGB hex. Regenerate from bindergrail.com/:
      node scripts/contrast.mjs --emit-flip */
 :root {
-  --bg: #FEF9F9; /* --bg */
+  --bg: #FFF8F8; /* --bg */
   --ink: #14161A; /* --fg */
   --muted: #5C6167; /* --fg-muted */
   --line: #DFE1E5; /* --line */

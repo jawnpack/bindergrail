@@ -33,7 +33,7 @@
 - [Common Rare](https://commonrare.bindergrail.com): Free weekly Pokémon TCG
   newsletter covering market moves and a plain take on each new product. Issue archive at https://bindergrail.com/newsletter
 
-## Evergreen guides
+## Guides (evergreen)
 
 - [How to Build a Pokémon Collection on a Budget](https://bindergrail.com/blog/how-to-build-a-pokemon-collection-on-a-budget):
   A framework for setting a monthly limit, building around one set, and using

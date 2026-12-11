@@ -75,7 +75,9 @@ export default function GamesTable({ number, dateET }: { number: number; dateET:
     {
       key: "type",
       header: L.type,
-      hideBelow: "md",
+      // Type and Best are the least-needed columns: from 640 to 1023px they
+      // drop so the game name and one-liner keep a readable width.
+      hideBelow: "lg",
       className: "whitespace-nowrap",
       cell: (g) => <span className="font-mono text-meta text-fg-muted">{TYPE_LABEL[g.type]}</span>,
     },
@@ -100,7 +102,7 @@ export default function GamesTable({ number, dateET }: { number: number; dateET:
       key: "best",
       header: L.best,
       numeric: true,
-      hideBelow: "sm",
+      hideBelow: "lg",
       className: "whitespace-nowrap",
       cell: (g) => (
         <span className="text-meta">

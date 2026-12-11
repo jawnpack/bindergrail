@@ -41,7 +41,7 @@ export default async function GutCheckPracticePage() {
     <GameScreen
       id="gut-check"
       kicker="Gut Check · Practice"
-      title="Gut Check practice"
+      title="Practice calling grades"
       lead={
         cards.length > 0
           ? "Unlimited rounds on real graded cards."

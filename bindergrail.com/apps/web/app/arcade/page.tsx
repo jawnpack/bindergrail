@@ -107,7 +107,7 @@ export default function ArcadeLobby() {
               Between games
             </h2>
             <p className="mt-2 max-w-measure-lead text-ui text-pretty text-fg-muted">
-              {NEWSLETTER_NAME} is our free newsletter: market moves and a plain read on every new
+              {NEWSLETTER_NAME} is our free newsletter: market moves and a plain take on every new
               Pokémon TCG product.
             </p>
           </div>
