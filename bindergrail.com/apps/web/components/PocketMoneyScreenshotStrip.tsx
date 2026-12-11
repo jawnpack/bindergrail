@@ -52,11 +52,10 @@ export default function PocketMoneyScreenshotStrip() {
   if (available.length === 0) return null;
 
   return (
-    <Band surface="forest" labelledBy="pm-shots">
+    <Band labelledBy="pm-shots">
       <Container width="content">
         <SectionHeader
           id="pm-shots"
-          surface="forest"
           size="m"
           title="See it in action"
           lead="Real screenshots, no mockups. This is the app you get."
@@ -72,7 +71,7 @@ export default function PocketMoneyScreenshotStrip() {
         {available.map((shot) => (
           <li key={shot.file} className={`shrink-0 snap-start ${shot.wide ? "w-[min(42rem,85vw)]" : "w-[min(18.75rem,70vw)]"}`}>
             <figure>
-              <div className="rounded-lg border border-forest-hairline bg-forest-raised p-2">
+              <div className="rounded-3 border border-line bg-bg-raised p-2">
                 <Image
                   src={`/images/pocket-money/${shot.file}`}
                   alt="" // the figcaption describes it
@@ -84,10 +83,10 @@ export default function PocketMoneyScreenshotStrip() {
                       ? "(max-width: 800px) calc(85vw - 18px), 662px"
                       : "(max-width: 428px) calc(70vw - 18px), 282px"
                   }
-                  className="block h-auto w-full rounded-md"
+                  className="block h-auto w-full rounded-2"
                 />
               </div>
-              <figcaption className="mt-2.5 text-meta text-on-forest-muted">{shot.caption}</figcaption>
+              <figcaption className="mt-2.5 text-meta text-fg-muted">{shot.caption}</figcaption>
             </figure>
           </li>
         ))}

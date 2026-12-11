@@ -34,16 +34,8 @@ export const metadata: Metadata = {
   },
 };
 
-function Tag({ tag, surface = "cream" }: { tag: string; surface?: "cream" | "ink" }) {
-  const market = tag === "Market";
-  const tone = market
-    ? surface === "ink"
-      ? "text-amber-bright"
-      : "text-amber-deep"
-    : surface === "ink"
-      ? "text-on-ink-muted"
-      : "text-on-cream-muted";
-  return <span className={`text-label uppercase ${tone}`}>{tag}</span>;
+function Tag({ tag }: { tag: string }) {
+  return <span className="font-mono text-caps uppercase text-fg-muted">{tag}</span>;
 }
 
 function formatDate(d: string) {
@@ -114,20 +106,20 @@ export default function HomePage() {
       />
 
       {/* ── Hero: copy in cols 1–7, three entry cards in cols 9–12. No motion. */}
-      <Band surface="ink" rule={false} reveal={false} rhythm="none" className="py-(--band-y-tight) lg:py-(--band-y)">
+      <Band rule={false} rhythm="none" className="py-(--section-y-tight) lg:py-(--section-y)">
         <Container width="wide" className="grid gap-10 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-7">
-            <Kicker surface="ink" className="mb-5">
+            <Kicker className="mb-5">
               Pokémon TCG · For frugal collectors
             </Kicker>
-            <h1 className="font-serif text-display-xl text-on-ink">
-              Collect <em className="text-amber-bright">smarter.</em>
+            <h1 className="text-display text-fg">
+              Collect <em className="not-italic text-accent-text">smarter.</em>
               <br />
               Spend less.
               <br />
               Chase your grail.
             </h1>
-            <p className="mt-6 max-w-measure-lead text-lead text-pretty text-on-ink-muted">
+            <p className="mt-6 max-w-measure-lead text-lead text-pretty text-fg-muted">
               Binder Grail is the home for budget-conscious Pokémon TCG collectors. Market
               analysis, collecting tools, and a weekly newsletter — built to help you collect
               consciously.
@@ -136,7 +128,7 @@ export default function HomePage() {
               <Button href="/blog" variant="primary">
                 Explore Binder Grail
               </Button>
-              <Button href="https://commonrare.bindergrail.com" variant="quiet" className="text-on-ink">
+              <Button href="https://commonrare.bindergrail.com" variant="quiet" className="text-fg">
                 Read Common Rare, our newsletter
               </Button>
             </div>
@@ -146,16 +138,15 @@ export default function HomePage() {
             {ENTRIES.map((e) => (
               <li key={e.title}>
                 <Card
-                  surface="ink"
                   href={e.href}
                   prefetch={e.href === "/arcade" ? false : undefined}
                   className="h-full p-5"
                 >
                   <span className="flex items-center justify-between gap-3">
-                    <span className="font-serif text-display-s text-on-ink">{e.title}</span>
+                    <span className="text-title-s text-fg">{e.title}</span>
                     {e.badge}
                   </span>
-                  <span className="mt-2 block text-meta text-on-ink-muted">{e.body}</span>
+                  <span className="mt-2 block text-meta text-fg-muted">{e.body}</span>
                 </Card>
               </li>
             ))}
@@ -167,9 +158,9 @@ export default function HomePage() {
       <CardboardFlipBanner variant="feature" />
 
       {/* ── Pocket Money: visual left, copy right ─────────────────── */}
-      <Band surface="parchment" labelledBy="pm-title">
+      <Band tone="raised" labelledBy="pm-title">
         <Container width="wide" className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
-          <div className="overflow-hidden rounded-md border border-cream-hairline lg:col-span-6">
+          <div className="overflow-hidden rounded-2 border border-line lg:col-span-6">
             <Image
               src="/images/pocket-money/pm-dashboard-desktop.png"
               alt="The Pocket Money dashboard showing a monthly budget, a wallet split into stashes, holds, an active grail, and a transaction log"
@@ -183,7 +174,6 @@ export default function HomePage() {
           <div className="lg:col-span-6 lg:col-start-7">
             <SectionHeader
               id="pm-title"
-              surface="parchment"
               kicker="Pocket Money · A Binder Grail app"
               title={<>A Pokémon budget tracker that&apos;s actually free</>}
               lead="Set a monthly budget, log what you buy, and always know where you stand before the next drop. No account fees, no catch."
@@ -192,15 +182,15 @@ export default function HomePage() {
             <ul className="mt-6 flex flex-wrap gap-2">
               {["Free forever", "No bank linking, ever", "No ads", "Your data is yours"].map((label) => (
                 <li key={label}>
-                  <Chip surface="parchment">{label}</Chip>
+                  <Chip>{label}</Chip>
                 </li>
               ))}
             </ul>
 
             <ul className="mt-7 flex max-w-measure flex-col gap-2.5">
               {PM_FEATURES.map((feature) => (
-                <li key={feature} className="flex gap-3 text-meta text-on-cream">
-                  <span aria-hidden="true" className="mt-1 shrink-0 text-amber-deep">
+                <li key={feature} className="flex gap-3 text-meta text-fg">
+                  <span aria-hidden="true" className="mt-1 shrink-0 text-accent-text">
                     <svg width="13" height="13" viewBox="0 0 12 12" fill="none">
                       <path
                         d="M2.5 6.2l2.2 2.2 4.8-5"
@@ -217,10 +207,10 @@ export default function HomePage() {
             </ul>
 
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-              <Button href="https://pocketmoney.bindergrail.com/signup" variant="primary-light">
+              <Button href="https://pocketmoney.bindergrail.com/signup" variant="primary">
                 Start tracking free
               </Button>
-              <Button href="/pocket-money" variant="quiet" prefetch={false} className="text-on-cream">
+              <Button href="/pocket-money" variant="quiet" prefetch={false} className="text-fg">
                 See how it works
               </Button>
             </div>
@@ -229,33 +219,33 @@ export default function HomePage() {
       </Band>
 
       {/* ── Latest ────────────────────────────────────────────────── */}
-      <Band surface="cream" labelledBy="latest-title">
+      <Band labelledBy="latest-title">
         <Container width="content">
           <div className="mb-10 flex items-end justify-between gap-6">
             <SectionHeader id="latest-title" title="Latest" size="l" />
-            <Button href="/blog" variant="quiet" prefetch={false} className="shrink-0 text-amber-deep">
+            <Button href="/blog" variant="quiet" prefetch={false} className="shrink-0 text-accent-text">
               All posts
             </Button>
           </div>
 
           {featured && (
-            <Card surface="ink" href={`/blog/${featured.slug}`} prefetch={false} className="group mb-10 p-7 md:p-10">
+            <Card href={`/blog/${featured.slug}`} prefetch={false} className="group mb-10 p-7 md:p-10">
               <span className="mb-4 flex items-center gap-4">
-                <Tag tag={featured.tag} surface="ink" />
-                <time dateTime={featured.date} className="text-meta text-on-ink-muted figures">
+                <Tag tag={featured.tag} />
+                <time dateTime={featured.date} className="text-meta text-fg-muted figures">
                   {formatDate(featured.date)}
                 </time>
               </span>
-              <span className="block max-w-measure font-serif text-display-m text-balance text-on-ink">
+              <span className="block max-w-measure text-title-m text-balance text-fg">
                 {featured.title}
               </span>
-              <span className="mt-3 block max-w-measure text-ui text-pretty text-on-ink-muted">
+              <span className="mt-3 block max-w-measure text-ui text-pretty text-fg-muted">
                 {featured.description}
               </span>
             </Card>
           )}
 
-          <ol className="divide-y divide-cream-hairline border-y border-cream-hairline">
+          <ol className="divide-y divide-line border-y border-line">
             {listed.map((post, i) => (
               <li key={post.slug}>
                 <Link
@@ -265,19 +255,19 @@ export default function HomePage() {
                 >
                   <span
                     aria-hidden="true"
-                    className="figures w-12 shrink-0 text-right font-serif text-display-l italic text-on-cream-muted transition-colors duration-(--dur-fast) group-hover:text-amber-deep md:w-16"
+                    className="figures w-12 shrink-0 text-right text-title-l text-fg-muted transition-colors duration-(--motion-fast) group-hover:text-accent-text md:w-16"
                   >
                     0{i + 2}
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="mb-1.5 flex items-center gap-4">
                       <Tag tag={post.tag} />
-                      <time dateTime={post.date} className="figures text-meta text-on-cream-muted">
+                      <time dateTime={post.date} className="figures text-meta text-fg-muted">
                         {formatDate(post.date)}
                       </time>
                     </span>
-                    <span className="block font-serif text-display-s text-balance text-on-cream">
-                      <span className="link-grow">{post.title}</span>
+                    <span className="block text-title-s text-balance text-fg">
+                      <span className="link-underline">{post.title}</span>
                     </span>
                   </span>
                 </Link>
@@ -288,28 +278,28 @@ export default function HomePage() {
       </Band>
 
       {/* ── Tools (Pocket Money has its own band above) ───────────── */}
-      <Band surface="cream" rhythm="tight" labelledBy="tools-title">
+      <Band rhythm="tight" labelledBy="tools-title">
         <Container width="content" className="grid gap-8 md:grid-cols-12 md:items-start">
           <SectionHeader id="tools-title" title="Tools" size="m" className="md:col-span-4" />
-          <Card surface="cream" href="/origins" prefetch={false} className="p-6 md:col-span-8">
+          <Card href="/origins" prefetch={false} className="p-6 md:col-span-8">
             <span className="flex items-center gap-3">
-              <span className="font-serif text-display-s italic text-on-cream">Origins</span>
-              <StatusBadge status="soon" surface="parchment" />
+              <span className="text-title-s text-fg">Origins</span>
+              <StatusBadge status="soon" />
             </span>
-            <span className="mt-1 block text-label uppercase text-on-cream-muted">a Binder Grail app</span>
-            <span className="mt-4 block max-w-measure border-t border-cream-hairline pt-4 text-meta text-on-cream">
+            <span className="mt-1 block font-mono text-caps uppercase text-fg-muted">a Binder Grail app</span>
+            <span className="mt-4 block max-w-measure border-t border-line pt-4 text-meta text-fg">
               Track every card you own. Log condition, price paid, and grading status — so you
               always know what&apos;s in your binder and what it&apos;s worth.
             </span>
-            <span className="mt-4 inline-flex items-center gap-2 text-meta font-medium text-amber-deep">
-              <span className="link-grow">Learn more</span> →
+            <span className="mt-4 inline-flex items-center gap-2 text-meta font-medium text-accent-text">
+              <span className="link-underline">Learn more</span> →
             </span>
           </Card>
         </Container>
       </Band>
 
       {/* ── Newsletter strip ──────────────────────────────────────── */}
-      <Band surface="ink" id="newsletter" labelledBy="cr-title">
+      <Band id="newsletter" labelledBy="cr-title">
         <Container width="content" className="grid gap-8 md:grid-cols-12 md:items-center">
           <div className="md:col-span-3">
             <Image
@@ -317,19 +307,18 @@ export default function HomePage() {
               alt="Common Rare"
               height={80}
               width={107}
-              className="h-16 w-auto brightness-0 invert md:h-20"
+              className="h-16 w-auto md:h-20"
              
             />
           </div>
           <div className="md:col-span-9">
             <SectionHeader
               id="cr-title"
-              surface="ink"
               size="m"
               kicker="Common Rare · A Binder Grail newsletter"
               title={
                 <>
-                  The weekly read for <em className="text-amber-bright">frugal</em> collectors.
+                  The weekly read for <em className="not-italic text-accent-text">frugal</em> collectors.
                 </>
               }
               lead="Market moves, restock alerts, and a plain verdict on every new Pokémon TCG product. Free, every week."
@@ -338,7 +327,7 @@ export default function HomePage() {
               <Button href="https://commonrare.bindergrail.com" variant="primary">
                 Subscribe to Common Rare
               </Button>
-              <span className="text-meta text-on-ink-muted">Free, every week. Unsubscribe anytime.</span>
+              <span className="text-meta text-fg-muted">Free, every week. Unsubscribe anytime.</span>
             </div>
           </div>
         </Container>

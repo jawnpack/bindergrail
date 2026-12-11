@@ -34,9 +34,9 @@ const FRAMES = [
 
 export default function OriginsScreenshotStrip() {
   return (
-    <Band surface="parchment" rhythm="tight">
+    <Band tone="raised" rhythm="tight">
       <Container width="content">
-        <p className="mb-5 text-label uppercase text-on-cream-muted">App preview · scroll to see more</p>
+        <p className="mb-5 font-mono text-caps uppercase text-fg-muted">App preview · scroll to see more</p>
       </Container>
       {/* Scrolls inside itself; the page never scrolls sideways. */}
       <ul

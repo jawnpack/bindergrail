@@ -52,20 +52,20 @@ export default async function NewsletterIssuePage({
 
   return (
     <>
-      <Band surface="ink" rule={false} reveal={false} rhythm="tight">
+      <Band rule={false} rhythm="tight">
         <div className="mx-auto max-w-prose px-(--gutter) md:px-0">
           <Link
             href="/newsletter"
-            className="mb-6 inline-flex min-h-11 items-center gap-2 text-meta text-on-ink-muted hover:text-on-ink"
+            className="mb-6 inline-flex min-h-11 items-center gap-2 text-meta text-fg-muted hover:text-fg"
           >
-            <span aria-hidden="true">←</span> <span className="link-grow">Archive</span>
+            <span aria-hidden="true">←</span> <span className="link-underline">Archive</span>
           </Link>
-          <Kicker surface="ink" className="mb-4">
+          <Kicker className="mb-4">
             Common Rare
           </Kicker>
-          <h1 className="font-serif text-display-l text-balance text-on-ink">{issue.title}</h1>
+          <h1 className="text-title-l text-balance text-fg">{issue.title}</h1>
           <time
-            className="figures mt-5 block text-meta text-on-ink-muted"
+            className="figures mt-5 block text-meta text-fg-muted"
             dateTime={new Date(issue.date * 1000).toISOString()}
           >
             {formatDate(issue.date)}
@@ -73,19 +73,19 @@ export default async function NewsletterIssuePage({
         </div>
       </Band>
 
-      <main className="flex-1 bg-cream px-(--gutter) py-(--band-y-tight)">
+      <div className="flex-1 bg-bg px-(--gutter) py-(--section-y-tight)">
         <article
           className="prose mx-auto max-w-measure"
           dangerouslySetInnerHTML={{ __html: issue.content }}
         />
-      </main>
+      </div>
 
-      <Band surface="ink" rhythm="tight">
+      <Band rhythm="tight">
         <div className="mx-auto max-w-prose px-(--gutter) text-center md:px-0">
-          <Kicker surface="ink" className="mb-3">
+          <Kicker className="mb-3">
             Common Rare
           </Kicker>
-          <p className="mb-6 font-serif text-display-m text-on-ink">Get every issue in your inbox.</p>
+          <p className="mb-6 text-title-m text-fg">Get every issue in your inbox.</p>
           <Button href="/newsletter" variant="primary">
             Browse the archive
           </Button>

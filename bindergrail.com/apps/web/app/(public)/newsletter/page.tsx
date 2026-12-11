@@ -28,16 +28,15 @@ export default async function NewsletterPage() {
 
   return (
     <>
-      <Band surface="ink" rule={false} reveal={false} rhythm="tight">
+      <Band rule={false} rhythm="tight">
         <Container width="content">
           <SectionHeader
             as="h1"
-            size="xl"
-            surface="ink"
+            size="display"
             kicker="Common Rare · Issue archive"
             title={
               <>
-                Every <em className="text-amber-bright">issue,</em> one place.
+                Every <em className="not-italic text-accent-text">issue,</em> one place.
               </>
             }
             lead="Pokémon TCG market analysis and collecting strategy for collectors on a budget. Every issue is free to read with an account."

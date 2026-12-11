@@ -6,11 +6,11 @@ export default function PullQuote({ children }: { children: ReactNode }) {
   return (
     <aside
       aria-hidden="true"
-      className="my-(--s-8) border-y border-cream-hairline py-(--s-6) font-serif text-display-m italic text-balance text-on-cream"
+      className="my-(--space-8) border-y border-line py-(--space-6) text-title-m text-balance text-fg"
     >
-      <span className="mr-1 text-amber-deep">“</span>
+      <span className="mr-1 text-accent-text">“</span>
       {children}
-      <span className="ml-1 text-amber-deep">”</span>
+      <span className="ml-1 text-accent-text">”</span>
     </aside>
   );
 }

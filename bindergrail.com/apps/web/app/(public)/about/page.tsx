@@ -34,7 +34,7 @@ const HERE = [
   },
   {
     name: "Origins",
-    badge: <StatusBadge status="soon" surface="parchment" />,
+    badge: <StatusBadge status="soon" />,
     body: "A collection tracker in the works. Log every card, its condition and price paid, and see what your binder is worth.",
   },
 ];
@@ -42,18 +42,18 @@ const HERE = [
 export default function AboutPage() {
   return (
     <>
-      <main className="flex-1 bg-cream px-(--gutter) pt-(--band-y-tight) pb-(--band-y)">
+      <div className="flex-1 bg-bg px-(--gutter) pt-(--section-y-tight) pb-(--section-y)">
         <div className="mx-auto max-w-prose">
-          <h1 className="font-serif text-display-l text-on-cream">About Binder Grail</h1>
-          <p className="mt-4 max-w-measure-lead text-lead text-pretty text-on-cream-muted">
+          <h1 className="text-title-l text-fg">About Binder Grail</h1>
+          <p className="mt-4 max-w-measure-lead text-lead text-pretty text-fg-muted">
             Pokémon TCG analysis and tools for collectors with a real budget and a life outside the hobby.
           </p>
 
-          <section aria-labelledby="author" className="mt-12 border-t border-cream-hairline pt-10">
-            <h2 id="author" className="mb-6 font-serif text-display-m text-on-cream">
+          <section aria-labelledby="author" className="mt-12 border-t border-line pt-10">
+            <h2 id="author" className="mb-6 text-title-m text-fg">
               Jon Paek
             </h2>
-            <div className="max-w-measure space-y-5 text-body text-pretty text-on-cream">
+            <div className="max-w-measure space-y-5 text-body text-pretty text-fg">
               <p>
                 I spent over a decade in supply chain and ERP: inventory cycles, demand signals, and the gap between what systems say and what markets do. That lens fits the Pokémon TCG. Print cycles are supply problems. Secondary prices are demand signals. Knowing when to hold and when to sell is applied logistics.
               </p>
@@ -71,35 +71,34 @@ export default function AboutPage() {
 
           <section
             aria-labelledby="whats-here"
-            className="mt-12 rounded-md border border-cream-hairline bg-parchment p-6 md:p-8"
+            className="mt-12 rounded-2 border border-line bg-bg-raised p-6 md:p-8"
           >
-            <h2 id="whats-here" className="mb-5 font-serif text-display-s text-on-cream">
+            <h2 id="whats-here" className="mb-5 text-title-s text-fg">
               What&apos;s here
             </h2>
-            <dl className="divide-y divide-cream-hairline">
+            <dl className="divide-y divide-line">
               {HERE.map((h) => (
                 <div key={h.name} className="py-4 first:pt-0 last:pb-0">
-                  <dt className="flex flex-wrap items-center gap-3 text-ui font-medium text-on-cream">
+                  <dt className="flex flex-wrap items-center gap-3 text-ui font-medium text-fg">
                     {h.name}
                     {h.badge}
                   </dt>
-                  <dd className="mt-1 max-w-measure-card text-meta text-on-cream-muted">{h.body}</dd>
+                  <dd className="mt-1 max-w-measure-card text-meta text-fg-muted">{h.body}</dd>
                 </div>
               ))}
             </dl>
           </section>
 
-          <Button href="https://commonrare.bindergrail.com" variant="primary-light" className="mt-10">
+          <Button href="https://commonrare.bindergrail.com" variant="primary" className="mt-10">
             Subscribe to Common Rare
           </Button>
         </div>
-      </main>
+      </div>
 
-      <Band surface="ink" rhythm="tight" labelledBy="about-cr">
+      <Band rhythm="tight" labelledBy="about-cr">
         <div className="mx-auto max-w-prose px-(--gutter) md:px-0">
           <SectionHeader
             id="about-cr"
-            surface="ink"
             size="m"
             kicker="Common Rare · Free newsletter"
             title="The weekly read for frugal collectors."

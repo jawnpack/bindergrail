@@ -1,5 +1,6 @@
 import { createClient } from "@/lib/supabase/server";
-import { getBeehiivSubscription } from "@/lib/beehiiv";
+import { lookupBeehiivSubscription } from "@/lib/beehiiv";
+import { newsletterPatchFromLookup } from "@/lib/auth-reconcile";
 import { NextResponse } from "next/server";
 
 export async function GET(request: Request) {
@@ -17,14 +18,12 @@ export async function GET(request: Request) {
       } = await supabase.auth.getUser();
       if (user?.email) {
         try {
-          const sub = await getBeehiivSubscription(user.email);
-          await supabase
-            .from("users")
-            .update({
-              beehiiv_subscriber_id: sub?.id ?? null,
-              newsletter_subscribed: sub?.active ?? false,
-            })
-            .eq("id", user.id);
+          // Only write when Beehiiv positively answers (found or 404). Missing
+          // keys, timeouts, 429s and 5xx are "unknown": leave the row untouched.
+          const patch = newsletterPatchFromLookup(await lookupBeehiivSubscription(user.email));
+          if (patch) {
+            await supabase.from("users").update(patch).eq("id", user.id);
+          }
         } catch {
           // Best-effort: never block login on a Beehiiv/DB hiccup.
         }

@@ -58,7 +58,7 @@ export default function MagicLinkForm({
             </p>
           )}
         </div>
-        <Button type="submit" variant="accent" disabled={status === "loading"} className="w-full">
+        <Button type="submit" variant="primary" disabled={status === "loading"} className="w-full">
           {status === "loading" ? "Sending…" : "Send magic link"}
         </Button>
       </form>

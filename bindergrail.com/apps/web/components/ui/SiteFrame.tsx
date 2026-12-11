@@ -1,24 +1,39 @@
-import Nav from "@/components/Nav";
+import type { ReactNode } from "react";
+import SiteHeader from "@/components/SiteHeader";
 import Footer from "@/components/Footer";
-import RevealObserver, { REVEAL_BOOT } from "@/components/ui/RevealObserver";
+import type { NavKey } from "@/components/nav-items";
 
-// The shared chrome for every marketing page: header, footer, the fixed paper
-// grain, and the one-time band entrance. The boot script is inline and first so
-// the hidden state is armed before any band paints (and only when JS runs).
+// The page shell for every public section: header, <main>, footer, all
+// inside one [data-surface] wrapper so chrome and page share the section's
+// palette. The layout passes its surface, its nav key and its font class
+// (app/fonts-system.ts); this component never imports a font module.
+export type SurfaceName =
+  | "hub"
+  | "journal"
+  | "newsletter"
+  | "pocket-money"
+  | "origins"
+  | "arcade"
+  | "account";
+
 export default function SiteFrame({
+  surface,
+  current,
   className = "",
   children,
 }: {
+  surface: SurfaceName;
+  current?: NavKey;
   className?: string;
-  children: React.ReactNode;
+  children: ReactNode;
 }) {
   return (
-    <div className={`paper-grain flex min-h-screen flex-col bg-cream text-on-cream ${className}`}>
-      <script dangerouslySetInnerHTML={{ __html: REVEAL_BOOT }} />
-      <Nav />
-      <div className="flex flex-1 flex-col">{children}</div>
+    <div data-surface={surface} className={`flex min-h-screen flex-col ${className}`}>
+      <SiteHeader current={current} />
+      <main id="main" tabIndex={-1} className="flex flex-1 flex-col focus:outline-none">
+        {children}
+      </main>
       <Footer />
-      <RevealObserver />
     </div>
   );
 }

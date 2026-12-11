@@ -160,39 +160,39 @@ export default function PocketMoneyPage() {
       />
 
       {/* ── Hero: the app's own header is folded in as the top row ─────── */}
-      <Band surface="forest" rule={false} reveal={false} rhythm="none" className="pt-6 pb-(--band-y)">
+      <Band rule={false} rhythm="none" className="pt-6 pb-(--section-y)">
         <Container width="wide">
-          <div className="mb-(--band-y-tight) flex flex-wrap items-center justify-between gap-4 border-b border-forest-hairline pb-5">
+          <div className="mb-(--section-y-tight) flex flex-wrap items-center justify-between gap-4 border-b border-line pb-5">
             <p className="leading-tight">
-              <span className="block font-serif text-display-s text-on-forest">
-                Pocket <span className="text-on-forest-muted">Money</span>
+              <span className="block text-title-s text-fg">
+                Pocket <span className="text-fg-muted">Money</span>
               </span>
-              <span className="text-label uppercase text-on-forest-muted">a Binder Grail app</span>
+              <span className="font-mono text-caps uppercase text-fg-muted">a Binder Grail app</span>
             </p>
-            <Button href="https://pocketmoney.bindergrail.com" variant="secondary" className="text-on-forest">
+            <Button href="https://pocketmoney.bindergrail.com" variant="secondary" className="text-fg">
               Open the app
             </Button>
           </div>
 
           <div className="grid items-center gap-12 lg:grid-cols-12">
             <div className="lg:col-span-6">
-              <Kicker surface="forest" className="mb-5">
+              <Kicker className="mb-5">
                 Pokémon TCG · Budget tracker
               </Kicker>
-              <h1 className="font-serif text-display-xl text-on-forest">
-                Collect on a <em className="text-on-forest-muted">budget.</em>
+              <h1 className="text-display text-fg">
+                Collect on a <em className="not-italic text-fg-muted">budget.</em>
                 <br />
                 Not a prayer.
               </h1>
-              <p className="mt-6 max-w-measure-lead text-lead text-pretty text-on-forest-muted">
+              <p className="mt-6 max-w-measure-lead text-lead text-pretty text-fg-muted">
                 Set your monthly limit. Log every purchase. Know exactly where you stand before you
                 swipe.
               </p>
 
               <ul className="mt-7 flex max-w-measure flex-col gap-2">
                 {HERO_POINTS.map((f) => (
-                  <li key={f} className="flex gap-3 text-meta text-on-forest">
-                    <span aria-hidden="true" className="mt-2 size-1.5 shrink-0 rotate-45 bg-amber-bright" />
+                  <li key={f} className="flex gap-3 text-meta text-fg">
+                    <span aria-hidden="true" className="mt-2 size-1.5 shrink-0 rotate-45 bg-accent" />
                     <span>{f}</span>
                   </li>
                 ))}
@@ -202,11 +202,11 @@ export default function PocketMoneyPage() {
                 <Button href="https://pocketmoney.bindergrail.com/signup" variant="primary">
                   Create your free account
                 </Button>
-                <Button href="https://pocketmoney.bindergrail.com/login" variant="quiet" className="text-on-forest">
+                <Button href="https://pocketmoney.bindergrail.com/login" variant="quiet" className="text-fg">
                   Already tracking? Sign in
                 </Button>
               </div>
-              <p className="mt-4 text-meta text-on-forest-muted">
+              <p className="mt-4 text-meta text-fg-muted">
                 Free to use. Your Binder Grail account works here too.
               </p>
             </div>
@@ -220,7 +220,7 @@ export default function PocketMoneyPage() {
                 height={440}
                 priority
                 sizes="(max-width: 1024px) calc(100vw - 2.5rem), 600px"
-                className="h-auto w-full rounded-lg border border-forest-hairline"
+                className="h-auto w-full rounded-3 border border-line"
               />
             </div>
           </div>
@@ -228,20 +228,19 @@ export default function PocketMoneyPage() {
       </Band>
 
       {/* ── Features (crawlable) ───────────────────────────── */}
-      <Band surface="parchment" labelledBy="pm-features">
+      <Band tone="raised" labelledBy="pm-features">
         <Container width="content">
           <SectionHeader
             id="pm-features"
-            surface="parchment"
             title="Budgeting built for hobby money"
             lead="Most budget apps treat your hobby like a line item. Pocket Money treats it like the main event: envelope-style stashes, pending holds, and a fund for the one card you would trade the rest for."
           />
           <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {FEATURES.map((f) => (
               <li key={f.title}>
-                <Card surface="parchment" className="h-full p-6">
-                  <h3 className="font-serif text-display-s text-on-cream">{f.title}</h3>
-                  <p className="mt-2 text-meta text-pretty text-on-cream-muted">{f.body}</p>
+                <Card className="h-full p-6">
+                  <h3 className="text-title-s text-fg">{f.title}</h3>
+                  <p className="mt-2 text-meta text-pretty text-fg-muted">{f.body}</p>
                 </Card>
               </li>
             ))}
@@ -252,19 +251,19 @@ export default function PocketMoneyPage() {
       <PocketMoneyScreenshotStrip />
 
       {/* ── FAQ (crawlable) ────────────────────────────────── */}
-      <Band surface="cream" labelledBy="pm-faq">
+      <Band labelledBy="pm-faq">
         <Container width="content" className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <SectionHeader id="pm-faq" title="Questions collectors ask" size="m" />
-            <Button href="https://pocketmoney.bindergrail.com/signup" variant="primary-light" className="mt-7">
+            <Button href="https://pocketmoney.bindergrail.com/signup" variant="primary" className="mt-7">
               Start budgeting free
             </Button>
           </div>
-          <dl className="divide-y divide-cream-hairline border-y border-cream-hairline lg:col-span-8">
+          <dl className="divide-y divide-line border-y border-line lg:col-span-8">
             {FAQS.map((f) => (
               <div key={f.q} className="py-5">
-                <dt className="text-ui font-medium text-on-cream">{f.q}</dt>
-                <dd className="mt-1.5 max-w-measure text-meta text-pretty text-on-cream-muted">{f.a}</dd>
+                <dt className="text-ui font-medium text-fg">{f.q}</dt>
+                <dd className="mt-1.5 max-w-measure text-meta text-pretty text-fg-muted">{f.a}</dd>
               </div>
             ))}
           </dl>

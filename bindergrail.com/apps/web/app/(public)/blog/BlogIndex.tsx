@@ -25,9 +25,9 @@ export default function BlogIndex({ posts, banner }: { posts: PostMeta[]; banner
   );
 
   return (
-    <main className="flex-1 bg-cream pt-(--band-y-tight) pb-(--band-y)">
+    <div className="flex-1 bg-bg pt-(--section-y-tight) pb-(--section-y)">
       <Container width="content">
-        <h1 className="mb-8 font-serif text-display-l text-on-cream">All posts</h1>
+        <h1 className="mb-8 text-title-l text-fg">All posts</h1>
 
         <FilterGroup
           options={TAGS}
@@ -45,18 +45,18 @@ export default function BlogIndex({ posts, banner }: { posts: PostMeta[]; banner
               <Card href={`/blog/${post.slug}`} className="flex h-full flex-col p-6">
                 <span className="mb-3 flex items-center gap-4">
                   <span
-                    className={`text-label uppercase ${post.tag === "Market" ? "text-amber-deep" : "text-on-cream-muted"}`}
+                    className={`font-mono text-caps uppercase ${post.tag === "Market" ? "text-accent-text" : "text-fg-muted"}`}
                   >
                     {post.tag}
                   </span>
-                  <time dateTime={post.date} className="figures text-meta text-on-cream-muted">
+                  <time dateTime={post.date} className="figures text-meta text-fg-muted">
                     {formatDate(post.date)}
                   </time>
                 </span>
-                <h2 className="font-serif text-display-s text-balance text-on-cream">
-                  <span className="link-grow">{post.title}</span>
+                <h2 className="text-title-s text-balance text-fg">
+                  <span className="link-underline">{post.title}</span>
                 </h2>
-                <p className="mt-3 max-w-measure-card text-meta text-pretty text-on-cream-muted">
+                <p className="mt-3 max-w-measure-card text-meta text-pretty text-fg-muted">
                   {post.description}
                 </p>
               </Card>
@@ -64,6 +64,6 @@ export default function BlogIndex({ posts, banner }: { posts: PostMeta[]; banner
           ))}
         </ul>
       </Container>
-    </main>
+    </div>
   );
 }

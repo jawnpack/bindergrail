@@ -1,8 +1,10 @@
 import type { ReactNode } from "react";
 
-// Three widths: prose (article column), content (standard band), wide (hero,
-// galleries). Gutters scale with the viewport.
+// Widths: measure (long-form column), prose (article frame), content
+// (standard section), wide (index grids, header). Gutters scale with the
+// viewport.
 const WIDTH = {
+  measure: "max-w-measure",
   prose: "max-w-prose",
   content: "max-w-content",
   wide: "max-w-wide",
@@ -18,8 +20,6 @@ export default function Container({
   children: ReactNode;
 }) {
   return (
-    <div className={`mx-auto w-full px-(--gutter) ${WIDTH[width]} ${className}`}>
-      {children}
-    </div>
+    <div className={`mx-auto w-full px-(--gutter) ${WIDTH[width]} ${className}`}>{children}</div>
   );
 }

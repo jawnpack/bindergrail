@@ -26,3 +26,10 @@ Oldest first: append new rows at the bottom of the table. Append a row when you 
 | 2026-12-11 | 2026-12-11-technical-seo.audit (pass 3) | audit + code (lib/seo/blog-index.ts, blog index metadata, llms.txt, keyword-map) | seo → main-session | ready (tsc + build clean, not committed) |
 | 2026-12-11 | 2026-12-11-digest-3 | digest (calendar, re-validation, measurement plan) | news-researcher → main-session | ready |
 | 2026-12-11 | design-system | design-spec | frontend-design → main-session | ready (pass 3: account settings built, not committed) |
+| 2026-12-11 | 2026-12-11-revamp-url-inventory.audit | audit | seo → main-session | ready |
+| 2026-12-11 | 2026-12-11-revamp-backend.audit | audit | backend-developer → main-session | ready |
+| 2026-12-11 | 2026-12-11-revamp-design-audit.audit | audit | frontend-design → main-session | ready |
+| 2026-12-11 | 2026-12-11-revamp-copy-inventory.audit | audit | copywriter → main-session | ready |
+| 2026-12-11 | 2026-12-11-pm-web-account-signin.backend-spec | backend-spec | backend-developer → main-session | draft (stub, not built) |
+| 2026-12-11 | 2026-12-11-revamp-shell-and-kit.design-spec | design-spec + code (tokens, shell, kit) | frontend-design → main-session | ready (tsc, lint, build, contrast clean; not committed) |
+| 2026-12-11 | design-system | design-spec | frontend-design → main-session | ready (phase 2 changelog, 140-pair proof) |

@@ -19,8 +19,8 @@ function formatDate(unix: number) {
 }
 
 function Tag({ tag }: { tag: Issue["tag"] }) {
-  const tone = tag === "Market" ? "text-amber-deep" : "text-on-cream-muted";
-  return <span className={`text-label uppercase ${tone}`}>{tag}</span>;
+  const tone = tag === "Market" ? "text-accent-text" : "text-fg-muted";
+  return <span className={`font-mono text-caps uppercase ${tone}`}>{tag}</span>;
 }
 
 function IssueCard({ issue, locked }: { issue: Issue; locked: boolean }) {
@@ -28,20 +28,20 @@ function IssueCard({ issue, locked }: { issue: Issue; locked: boolean }) {
     <>
       <span
         aria-hidden="true"
-        className="figures flex w-16 shrink-0 items-center justify-center bg-ink font-serif text-display-m italic text-on-ink-muted"
+        className="figures flex w-16 shrink-0 items-center justify-center bg-bg text-title-m text-fg-muted"
       >
         {issue.number < 10 ? `0${issue.number}` : issue.number}
       </span>
       <span className="block flex-1 px-5 py-4">
         <span className="mb-2 flex items-center gap-4">
           <Tag tag={issue.tag} />
-          <time className="figures text-meta text-on-cream-muted">{formatDate(issue.date)}</time>
+          <time className="figures text-meta text-fg-muted">{formatDate(issue.date)}</time>
         </span>
-        <span className="block font-serif text-display-s text-balance text-on-cream">
-          <span className={locked ? "" : "link-grow"}>{issue.title}</span>
+        <span className="block text-title-s text-balance text-fg">
+          <span className={locked ? "" : "link-underline"}>{issue.title}</span>
         </span>
         {issue.subtitle && (
-          <span className="mt-1 line-clamp-2 block max-w-measure-card text-meta text-on-cream-muted">
+          <span className="mt-1 line-clamp-2 block max-w-measure-card text-meta text-fg-muted">
             {issue.subtitle}
           </span>
         )}
@@ -51,7 +51,7 @@ function IssueCard({ issue, locked }: { issue: Issue; locked: boolean }) {
 
   if (locked) {
     return (
-      <div aria-hidden="true" inert className="fade-out flex overflow-hidden rounded-md border border-cream-hairline bg-parchment blur-xs select-none">
+      <div aria-hidden="true" inert className="fade-out flex overflow-hidden rounded-2 border border-line bg-bg-raised blur-xs select-none">
         {inner}
       </div>
     );
@@ -65,26 +65,26 @@ function IssueCard({ issue, locked }: { issue: Issue; locked: boolean }) {
 
 function GateCard({ lockedCount }: { lockedCount: number }) {
   return (
-    <div className="rounded-md border border-amber bg-parchment p-8 text-center">
+    <div className="rounded-2 border border-accent bg-bg-raised p-8 text-center">
       <div className="mb-5 flex justify-center">
-        <div className="flex size-10 items-center justify-center rounded-full bg-ink text-on-ink">
+        <div className="flex size-10 items-center justify-center rounded-full bg-bg text-fg">
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
             <rect x="3" y="7" width="10" height="8" rx="1.5" fill="currentColor" />
             <path d="M5 7V5a3 3 0 0 1 6 0v2" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" fill="none" />
           </svg>
         </div>
       </div>
-      <h3 className="mb-2 font-serif text-display-s text-on-cream">
+      <h3 className="mb-2 text-title-s text-fg">
         {lockedCount} more in the archive
       </h3>
-      <p className="mx-auto mb-7 max-w-measure-lead text-meta text-on-cream-muted">
+      <p className="mx-auto mb-7 max-w-measure-lead text-meta text-fg-muted">
         Create a free Binder Grail account to read every issue. No payment needed.
       </p>
       <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
-        <Button href="/signup" variant="primary-light">
+        <Button href="/signup" variant="primary">
           Create free account
         </Button>
-        <Button href="/login" variant="quiet" className="text-on-cream">
+        <Button href="/login" variant="quiet" className="text-fg">
           Sign in
         </Button>
       </div>
@@ -112,16 +112,16 @@ export default function NewsletterArchive({
 
   if (issues.length === 0) {
     return (
-      <main className="flex-1 bg-cream py-(--band-y-tight)">
+      <div className="flex-1 bg-bg py-(--section-y-tight)">
         <Container width="content">
-          <p className="text-ui text-on-cream-muted">No issues to show right now. Check back soon.</p>
+          <p className="text-ui text-fg-muted">No issues to show right now. Check back soon.</p>
         </Container>
-      </main>
+      </div>
     );
   }
 
   return (
-    <main className="flex-1 bg-cream pt-10 pb-(--band-y)">
+    <div className="flex-1 bg-bg pt-10 pb-(--section-y)">
       <Container width="content">
         <FilterGroup
           options={TAGS}
@@ -141,6 +141,6 @@ export default function NewsletterArchive({
             lockedIssues.slice(0, 3).map((issue) => <IssueCard key={issue.id} issue={issue} locked />)}
         </div>
       </Container>
-    </main>
+    </div>
   );
 }

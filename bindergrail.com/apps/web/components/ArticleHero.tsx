@@ -13,13 +13,13 @@ type Props = {
 // a meta line, and a hairline rule beneath that hands off to the body.
 export default function ArticleHero({ title, tag, date, dateTime, readingMinutes, lede }: Props) {
   return (
-    <header className="mb-10 border-b border-cream-hairline pb-8">
+    <header className="mb-10 border-b border-line pb-8">
       <Kicker className="mb-4">{tag}</Kicker>
-      <h1 className="font-serif text-display-l text-balance text-on-cream">{title}</h1>
+      <h1 className="text-title-l text-balance text-fg">{title}</h1>
       {lede ? (
-        <p className="mt-5 max-w-measure text-lead text-pretty text-on-cream-muted">{lede}</p>
+        <p className="mt-5 max-w-measure text-lead text-pretty text-fg-muted">{lede}</p>
       ) : null}
-      <p className="figures mt-6 text-meta text-on-cream-muted">
+      <p className="figures mt-6 text-meta text-fg-muted">
         <time dateTime={dateTime}>{date}</time>
         <span aria-hidden="true" className="mx-2">·</span>
         {readingMinutes} min read

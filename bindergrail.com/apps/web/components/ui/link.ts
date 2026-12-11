@@ -1,6 +1,6 @@
 // ─── v2 (inside a [data-surface] layout) ────────────────────────────
 // Quiet secondary link or text button: 44px hit area, meta size, muted
-// until hover. Pair the text with a .link-grow span for the underline.
+// until hover. Wrap the text in a span.link-underline for the underline.
 export const quietLinkClass =
   "inline-flex min-h-11 items-center gap-(--space-2) text-meta text-fg-muted " +
   "transition-[color] duration-(--motion-fast) ease-system hover:text-fg";

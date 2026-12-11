@@ -6,11 +6,11 @@ export default function AccountActions() {
   return (
     <div className="mt-(--space-7) flex flex-col items-start border-t border-line pt-(--space-4)">
       <Link href="/account/delete" prefetch={false} className={quietLinkClass}>
-        <span className="link-grow">Delete account</span>
+        <span className="link-underline">Delete account</span>
       </Link>
       <form action="/auth/signout" method="POST">
         <button type="submit" className={quietLinkClass}>
-          <span className="link-grow">Sign out</span>
+          <span className="link-underline">Sign out</span>
         </button>
       </form>
     </div>

@@ -6,6 +6,9 @@
 //   node scripts/check-copy.mjs --json <file>        machine-readable output
 //   node scripts/check-copy.mjs <file> --ack return,very   hide WARNs a reviewer already cleared (never hides FAIL)
 //
+// Code files (.tsx/.ts): comments ignored, line numbers are true file lines, dashes and
+// dash entities are scanned in the whole source, JSX text split by {" "} or <span> is covered.
+//
 // Checks (exit 1 if any FAIL, 0 otherwise; WARN never fails):
 //   FAIL  em dash or en dash; " - " or " -- " used as a dash
 //   FAIL  "Pokemon" without the accent in prose (URLs, code, slugs, imports ignored)
@@ -61,18 +64,39 @@ function proseOf(text) {
     .replace(/\b(href|src|id|className|slug|canonical|image)=("[^"]*"|\{[^}]*\})/g, " ");
 }
 
+// Replace comments with spaces (newlines kept) so line numbers stay true file lines.
+function blankComments(code) {
+  const blank = (m) => m.replace(/[^\n]/g, " ");
+  return code
+    .replace(/\/\*[\s\S]*?\*\//g, blank)
+    .replace(/(^|[^:"'`\\])\/\/.*$/gm, (m, pre) => pre + blank(m.slice(pre.length)))
+    .replace(/^\s*import .*$/gm, blank);
+}
+
+// JSX text chunks are not code if they contain statement or operator syntax
+// (arrow bodies, `return (`, comparisons). This is what produced the old
+// "return" false positives.
+const looksLikeCode = (raw) => {
+  const t = raw.replace(/&#?\w+;/g, " "); // entities contain ; but are text
+  return /[;{}]|=>|&&|\|\||===|!==|\breturn\s*[(<]|^\s*(const|let|var|return|function)\b/.test(t);
+};
+
 // For code files: keep only text a reader can see (string literals with a space or capital,
-// and JSX text between tags), one per line, so identifiers like `return` never match.
-function visibleStrings(code) {
-  const src = code.replace(/\/\/.*$/gm, " ").replace(/\/\*[\s\S]*?\*\//g, " ").replace(/^\s*import .*$/gm, " ");
+// and JSX text between tags, including multi-line text and text split by {" "} or <span>),
+// as pieces with their true file line, so identifiers like `return` never match.
+function visiblePieces(code) {
+  const src = blankComments(code);
   const out = [];
+  const push = (t, index) => out.push({ text: t, line: lineOf(src, index) });
   for (const m of src.matchAll(/"([^"\n]{2,})"|'([^'\n]{2,})'|`([^`]{2,})`/g)) {
     const t = m[1] ?? m[2] ?? m[3];
     const looksLikeClasses = /^[a-z0-9:\[\]\/.\-_()%#!]+( [a-z0-9:\[\]\/.\-_()%#!]+)*$/.test(t) && /[-:]/.test(t);
-    if (!looksLikeClasses && (/\s/.test(t) || /^[A-Z]/.test(t))) out.push(t); // skip bare tokens such as "flex" or "use client"
+    if (!looksLikeClasses && (/\s/.test(t) || /^[A-Z]/.test(t))) push(t, m.index + 1); // skip bare tokens such as "flex" or "use client"
   }
-  for (const m of src.matchAll(/>([^<>{}\n][^<>{}]*)</g)) out.push(m[1]);
-  return out.join("\n");
+  for (const m of src.matchAll(/(?<![=\-])[>}]([^<>{}]*[^<>{}\s][^<>{}]*)[<{]/g)) {
+    if (!looksLikeCode(m[1])) push(m[1].trim(), m.index + 1 + (m[1].length - m[1].trimStart().length));
+  }
+  return out;
 }
 
 function lineOf(text, index) {
@@ -109,28 +133,41 @@ async function checkFile(file) {
   const results = [];
   const offsetLines = isMdx ? raw.slice(0, raw.length - body.length).split("\n").length - 1 : 0;
 
-  // Strings and prose to scan. For .tsx scan everything except code is impossible, so
-  // scan the whole file but ignore comments, imports and className attributes.
-  const full = isMdx ? raw : visibleStrings(raw);
-  const prose = isMdx ? proseOf(full) : full;
+  // Prose to scan. For code files, scan visible pieces (each with its true line);
+  // dashes are scanned on the whole comment-blanked source because any em or en
+  // dash in code is either visible text or a mistake.
+  const isCode = !isMdx && [".tsx", ".ts", ".jsx", ".js"].includes(ext);
+  const pieces = isCode ? visiblePieces(raw) : [{ text: isMdx ? proseOf(raw) : raw.replace(/https?:\/\/\S+/g, " "), line: 1 }];
+  const prose = pieces.map((p) => p.text).join("\n");
+  const scanPieces = (regex, label, level, flags = "g") => {
+    for (const p of pieces) {
+      const found = [];
+      scan(p.text, regex, label, level, found, flags);
+      for (const f of found) results.push({ ...f, line: f.line + p.line - 1 });
+    }
+  };
 
-  scan(prose, "[—–]", "no em or en dash", "FAIL", results);
-  scan(prose, "\\S[ \\t]--?[ \\t]\\S", "no spaced hyphen dash", "FAIL", results);
-  scan(prose, "\\bPokemon\\b", "Pokémon needs the accent", "FAIL", results);
-  scan(prose, "\\bpokemon\\b", "Pokémon needs the accent (lowercase)", "FAIL", results);
-  scan(
-    prose,
+  if (isCode) {
+    scan(blankComments(raw), "[—–]|&mdash;|&ndash;|&#821[12];|&#x201[34];", "no em or en dash", "FAIL", results);
+    scanPieces("\\p{L}{2,}[ \\t]--?[ \\t]\\p{L}{2,}(?![.(\\w])", "no spaced hyphen dash", "FAIL", "gu");
+    scanPieces("Pok&(?:e|#)", "write Pokémon with a literal é, not an entity", "FAIL");
+  } else {
+    scan(prose, "[—–]|&mdash;|&ndash;", "no em or en dash", "FAIL", results);
+    scan(prose, "\\S[ \\t]--?[ \\t]\\S", "no spaced hyphen dash", "FAIL", results);
+  }
+  scanPieces("\\bPokemon\\b", "Pokémon needs the accent", "FAIL");
+  scanPieces("\\bpokemon\\b", "Pokémon needs the accent (lowercase)", "FAIL");
+  scanPieces(
     "\\b(buy|buys|buying)\\b|\\bgrab\\b|\\bpick up\\b|\\bmust-have\\b|\\btop picks?\\b|\\bbest [a-z ]{1,30} to (buy|hold)\\b|\\bget yours\\b|\\badd to cart\\b",
     "no purchase directives",
     "FAIL",
-    results,
     "gi",
   );
   if (isMdx) {
-    scan(prose, "\\b(currently|this week|just announced|right now|recently)\\b", "no perishable time words", "FAIL", results, "gi");
+    scanPieces("\\b(currently|this week|just announced|right now|recently)\\b", "no perishable time words", "FAIL", "gi");
   }
-  scan(prose, "\\binvest(ing|ment|ments|or|ors)?\\b|\\bwhen to (sell|hold)\\b|\\bprofits?\\b|\\breturns?\\b", "money-advice drift (judge in context)", "WARN", results, "gi");
-  scan(prose, "\\b(simply|really|very|easily|seamless|unlock|elevate|journey|game-changer|revolutionary)\\b", "filler word", "WARN", results, "gi");
+  scanPieces("\\binvest(ing|ment|ments|or|ors)?\\b|\\bwhen to (sell|hold)\\b|\\bprofits?\\b|\\breturns?\\b", "money-advice drift (judge in context)", "WARN", "gi");
+  scanPieces("\\b(simply|really|very|easily|seamless|unlock|elevate|journey|game-changer|revolutionary)\\b", "filler word", "WARN", "gi");
 
   if (isMdx) {
     for (const r of results) r.line += offsetLines;

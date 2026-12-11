@@ -82,7 +82,7 @@ Nothing is committed. The grading article, the redesigned account area, sitemap 
 
 - **Supabase:** run `20261211000001_pm_user_tags.sql` BEFORE `20261110000001_pocket_money_indexes.sql`. Arcade and Gut Check tables are not live. `waitlist` has no unique email index (read-only checks come first, see the backend spec). Advisors flag SECURITY DEFINER views, mutable search_path on functions, and leaked-password protection off.
 - **Rate limiting** on `/api/subscribe` and `/api/waitlist`: add a Vercel WAF rule. `subscribeToBeehiiv` ignores `res.ok` and has no timeout.
-- **Beehiiv or Substack:** code reads Beehiiv, a note says the newsletter moved. If Beehiiv is dead, signups go nowhere.
+- **Newsletter:** Beehiiv is confirmed. One issue per week, possibly two later.
 - **Search Console and GA4:** follow `handoffs/seo/ANALYTICS-SETUP.md`, then `node scripts/search-performance.mjs --check`.
 - **Decisions:** should `/newsletter` be indexable (now noindex); newsletter cadence wording; approve the sealed-products refresh that cuts about a third of the article; should `/account` keep the full site nav; confirm www to apex redirect in Vercel.
 

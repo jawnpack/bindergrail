@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import SiteFrame from "@/components/ui/SiteFrame";
+import { systemFontClass } from "@/app/fonts-system";
 
 export const metadata: Metadata = {
   title: "Common Rare Premium waitlist: deeper Pokémon TCG data",
@@ -17,6 +19,11 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
 };
 
+// Hub section (upgrade): palette "hub" (specs/2026-12-11-revamp-shell-and-kit.design-spec.md).
 export default function UpgradeLayout({ children }: { children: React.ReactNode }) {
-  return <>{children}</>;
+  return (
+    <SiteFrame surface="hub" className={systemFontClass}>
+      {children}
+    </SiteFrame>
+  );
 }

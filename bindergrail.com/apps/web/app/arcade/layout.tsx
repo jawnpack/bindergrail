@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import { Press_Start_2P, Pixelify_Sans, VT323 } from "next/font/google";
 import CrtOverlay from "@/components/arcade/CrtOverlay";
-import Nav from "@/components/Nav";
+import SiteHeader from "@/components/SiteHeader";
 import Footer from "@/components/Footer";
-import { siteFontClass } from "../fonts";
 
 const display = Press_Start_2P({
   weight: "400",
@@ -46,18 +45,23 @@ export default function ArcadeLayout({
 }: {
   children: React.ReactNode;
 }) {
-  // The site's own header and footer frame the arcade like every other page
-  // (both ink); the marketing fonts are scoped to them so the pixel faces stay
-  // the arcade's own.
+  // Interim (shell pass): the site header and footer are v2 and sit in their
+  // own data-surface="arcade" blocks so they take the rose palette. The rest
+  // of this layout (pixel fonts, ink ground, CrtOverlay) is the arcade
+  // lane's to retire (spec 2026-12-11-revamp-shell-and-kit, lane D).
+  // No fonts-system import here until the pixel faces are gone: sharing it
+  // made Turbopack merge every font into one CSS chunk and preload all four
+  // faces on every route (measured: 4 per route vs 1). Chrome renders in
+  // the system sans stack meanwhile.
   return (
     <div
       className={`${display.variable} ${body.variable} ${num.variable} flex min-h-screen flex-col bg-ink-950 bg-[radial-gradient(var(--color-ink-800)_1px,transparent_1px)] [background-size:16px_16px] font-body text-arc-16 leading-[1.45] text-cream-100`}
     >
-      <div className={siteFontClass}>
-        <Nav />
+      <div data-surface="arcade">
+        <SiteHeader current="arcade" />
       </div>
       <div className="flex flex-1 flex-col">{children}</div>
-      <div className={siteFontClass}>
+      <div data-surface="arcade">
         <Footer />
       </div>
       <CrtOverlay />

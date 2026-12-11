@@ -68,6 +68,10 @@ for (const r of rules) {
   for (const n of names) SURF[n] = { ...(SURF[n] ?? {}), ...decls(r.body) };
 }
 if (!Object.keys(SURF).length) die("no [data-surface=...] remap blocks found");
+// Every section layout sets one of these (SurfaceName in components/ui/SiteFrame.tsx).
+const REQUIRED = ["hub", "journal", "newsletter", "pocket-money", "origins", "arcade", "account"];
+const missing = REQUIRED.filter((s) => !SURF[s]);
+if (missing.length) die(`surface block missing: ${missing.join(", ")}`);
 
 // Resolve a semantic token for a surface to an oklch triple.
 const resolveToken = (surface, token) => {
@@ -95,6 +99,10 @@ const PAIRS = [
   ["accent", "bg", 3, "UI boundary"],
   ["focus-ring", "bg", 3], ["focus-ring", "bg-raised", 3],
   ["status-ok", "bg", 4.5], ["status-warn", "bg", 4.5], ["status-error", "bg", 4.5],
+  // Kit states (shell pass): text selection and selected rows, hover-raised
+  // rows and blocks that carry status text, secondary button on hover.
+  ["fg", "bg-selected", 4.5], ["fg-muted", "bg-selected", 4.5],
+  ["status-ok", "bg-raised", 4.5], ["line-strong", "bg-raised", 3, "UI boundary"],
 ];
 
 console.log("\n| surface | pair | ratio | min | ok |\n|---|---|---|---|---|");
@@ -107,13 +115,26 @@ for (const s of Object.keys(SURF)) {
   }
 }
 
-// Hue separation between surface accent families (informational; the journal
-// exception is documented in the spec).
-const accents = [...new Set(Object.values(SURF).map((m) => m["hue-600"]))].map((p) => [p.replace(/-600$/, ""), PRIM[p][2]]);
-console.log("\nhue separation (degrees, oklch h):");
-for (let i = 0; i < accents.length; i++) for (let j = i + 1; j < accents.length; j++) {
-  const d = Math.abs(accents[i][1] - accents[j][1]); const sep = Math.min(d, 360 - d);
-  console.log(`  ${accents[i][0]}-${accents[j][0]}: ${sep}${sep < 60 ? "  (<60)" : ""}`);
+// Hue separation between surface accent families. Enforced (>= 60 degrees)
+// between surfaces with a TINTED ground; surfaces on an untinted neutral
+// ground (journal, account) are the documented exceptions and print as info.
+const hueSep = (a, b) => { const d = Math.abs(a - b); return Math.min(d, 360 - d); };
+const families = new Map(); // ramp -> { hue, tinted }
+for (const m of Object.values(SURF)) {
+  const ramp = m["hue-600"].replace(/-600$/, "");
+  const tinted = !m["hue-50"].startsWith("neutral-");
+  const prev = families.get(ramp);
+  families.set(ramp, { hue: PRIM[m["hue-600"]][2], tinted: tinted || Boolean(prev?.tinted) });
+}
+const fam = [...families.entries()];
+console.log("\nhue separation (degrees, oklch h; enforced between tinted grounds):");
+for (let i = 0; i < fam.length; i++) for (let j = i + 1; j < fam.length; j++) {
+  const [[a, A], [b, B]] = [fam[i], fam[j]];
+  const sep = hueSep(A.hue, B.hue);
+  const enforced = A.tinted && B.tinted;
+  const bad = enforced && sep < 60;
+  if (bad) fail++;
+  console.log(`  ${a}-${b}: ${sep}${sep < 60 ? (bad ? "  FAIL (<60, both tinted)" : "  (<60, untinted exception)") : ""}`);
 }
 
 // ---- --emit-og ----

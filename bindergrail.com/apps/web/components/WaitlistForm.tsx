@@ -2,15 +2,17 @@
 
 import { useId, useState } from "react";
 import Button from "@/components/ui/Button";
-import { inputClass, noteClass, successClass, errorClass } from "@/components/ui/field";
-import type { Surface } from "@/components/ui/surface";
+import {
+  fieldClass,
+  fieldLabelClass,
+  fieldNoteClass,
+  fieldErrorClass,
+  fieldSuccessClass,
+} from "@/components/ui/field";
 
-type Props = {
-  app: "origins" | "pocket-money";
-  surface?: Surface;
-};
-
-export default function WaitlistForm({ app, surface = "ink" }: Props) {
+// Waitlist leaf. Posts { email, source, optedIntoNewsletter } to /api/waitlist
+// (contract: backend audit section 1). Strings are copy slots.
+export default function WaitlistForm({ app }: { app: "origins" | "pocket-money" }) {
   const id = useId();
   const [email, setEmail] = useState("");
   const [optIn, setOptIn] = useState(false);
@@ -42,20 +44,20 @@ export default function WaitlistForm({ app, surface = "ink" }: Props) {
 
   if (status === "success") {
     return (
-      <p role="status" className={successClass(surface)}>
+      <p role="status" className={fieldSuccessClass}>
         You&apos;re on the list. We&apos;ll email you at launch.
       </p>
     );
   }
 
-  const dark = surface === "ink" || surface === "forest";
   return (
     <div>
       <form onSubmit={handleSubmit} className="flex max-w-measure-lead flex-col gap-3">
+        <label htmlFor={`${id}-email`} className={`${fieldLabelClass} -mb-1`}>
+          Email address
+        </label>
         <div className="flex flex-col gap-3 sm:flex-row sm:gap-2">
-          <label htmlFor={`${id}-email`} className="sr-only">
-            Email address
-          </label>
+
           <input
             id={`${id}-email`}
             type="email"
@@ -64,11 +66,13 @@ export default function WaitlistForm({ app, surface = "ink" }: Props) {
             onChange={(e) => setEmail(e.target.value)}
             placeholder="your@email.com"
             required
-            className={`${inputClass(surface)} sm:flex-1`}
+            aria-invalid={status === "error" ? true : undefined}
+            aria-describedby={status === "error" ? `${id}-error` : undefined}
+            className={`${fieldClass} sm:flex-1`}
           />
           <Button
             type="submit"
-            variant={dark ? "primary" : "primary-light"}
+            variant="primary"
             disabled={status === "loading"}
             className="whitespace-nowrap"
           >
@@ -76,12 +80,12 @@ export default function WaitlistForm({ app, surface = "ink" }: Props) {
           </Button>
         </div>
 
-        <label className={`flex min-h-11 cursor-pointer items-start gap-3 select-none ${noteClass(surface)}`}>
+        <label className={`flex min-h-11 cursor-pointer items-start gap-3 select-none ${fieldNoteClass}`}>
           <input
             type="checkbox"
             checked={optIn}
             onChange={(e) => setOptIn(e.target.checked)}
-            className="mt-0.5 size-5 shrink-0 cursor-pointer accent-amber"
+            className="mt-0.5 size-5 shrink-0 cursor-pointer accent-accent"
           />
           <span>
             Also subscribe me to Common Rare, the free weekly Pok&eacute;mon TCG newsletter.
@@ -90,7 +94,7 @@ export default function WaitlistForm({ app, surface = "ink" }: Props) {
         </label>
       </form>
       {status === "error" && (
-        <p role="alert" className={`mt-2 ${errorClass(surface)}`}>
+        <p id={`${id}-error`} role="alert" className={`mt-2 ${fieldErrorClass}`}>
           Something went wrong. Try again.
         </p>
       )}

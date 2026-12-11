@@ -63,12 +63,12 @@ function textOf(node: React.ReactNode): string {
 // small-caps label over a hairline, so a run of them reads as a printed list.
 function RunInStrong({ children }: Kids) {
   return (
-    <strong className="mb-1 block text-label uppercase text-amber-deep">{children}</strong>
+    <strong className="mb-1 block font-mono text-caps uppercase text-accent-text">{children}</strong>
   );
 }
 
 function Strong({ children }: Kids) {
-  return <strong className="font-semibold">{children}</strong>;
+  return <strong className="font-medium">{children}</strong>;
 }
 
 // Only short phrases qualify: a whole bold sentence set in caps would be hard
@@ -85,12 +85,12 @@ function isRunIn(children: React.ReactNode) {
 // Article body: 17px / 1.7 at a ≤68ch measure, H2s at display-m with s-8 above.
 const mdxComponents = {
   h2: ({ children }: Kids) => (
-    <h2 className="mt-(--s-8) mb-(--s-4) font-serif text-display-m text-balance text-on-cream">
+    <h2 className="mt-(--space-8) mb-(--space-4) text-title-m text-balance text-fg">
       {children}
     </h2>
   ),
   h3: ({ children }: Kids) => (
-    <h3 className="mt-(--s-7) mb-(--s-3) font-serif text-display-s text-balance text-on-cream">
+    <h3 className="mt-(--space-7) mb-(--space-3) text-title-s text-balance text-fg">
       {children}
     </h3>
   ),
@@ -98,7 +98,7 @@ const mdxComponents = {
     if (isRunIn(children)) {
       const [first, ...rest] = Children.toArray(children);
       return (
-        <p className="mb-6 border-t border-cream-hairline pt-4 text-body text-pretty text-on-cream">
+        <p className="mb-6 border-t border-line pt-4 text-body text-pretty text-fg">
           {isValidElement<Kids>(first) ? (
             <RunInStrong>{textOf(first.props.children).trim().replace(/[.:]$/, "")}</RunInStrong>
           ) : null}
@@ -106,36 +106,36 @@ const mdxComponents = {
         </p>
       );
     }
-    return <p className="mb-6 text-body text-pretty text-on-cream">{children}</p>;
+    return <p className="mb-6 text-body text-pretty text-fg">{children}</p>;
   },
   strong: Strong,
   a: ({ href, children }: Kids & { href?: string }) => (
     <a
       href={href}
-      className="text-amber-deep underline decoration-1 underline-offset-3 hover:text-on-cream"
+      className="text-accent-text underline decoration-1 underline-offset-3 hover:text-fg"
     >
       {children}
     </a>
   ),
   ul: ({ children }: Kids) => (
-    <ul className="my-6 ml-5 list-disc space-y-2 text-body marker:text-amber">{children}</ul>
+    <ul className="my-6 ml-5 list-disc space-y-2 text-body marker:text-fg-muted">{children}</ul>
   ),
   ol: ({ children }: Kids) => (
-    <ol className="figures my-6 ml-5 list-decimal space-y-2 text-body marker:text-on-cream-muted">
+    <ol className="figures my-6 ml-5 list-decimal space-y-2 text-body marker:text-fg-muted">
       {children}
     </ol>
   ),
   li: ({ children }: Kids) => <li className="pl-1 text-pretty">{children}</li>,
   blockquote: ({ children }: Kids) => (
-    <blockquote className="my-8 border-l-2 border-amber pl-5 italic text-on-cream-muted">
+    <blockquote className="my-8 border-l-2 border-accent pl-5 text-fg-muted">
       {children}
     </blockquote>
   ),
-  hr: () => <hr className="my-(--s-7) border-cream-hairline" />,
+  hr: () => <hr className="my-(--space-7) border-line" />,
   img: ({ src, alt }: { src?: string; alt?: string }) => {
     const dims = src ? BLOG_IMAGE_DIMENSIONS[src] : undefined;
     return (
-      <span className="my-8 block overflow-hidden rounded-md border border-cream-hairline">
+      <span className="my-8 block overflow-hidden rounded-2 border border-line">
         {src && dims ? (
           <Image
             src={src}
@@ -227,13 +227,13 @@ export default async function BlogPostPage({
   return (
     <>
       <JsonLd data={jsonLd} />
-      <main className="flex-1 bg-cream px-(--gutter) pt-8 pb-(--band-y-tight) md:pt-12">
+      <div className="flex-1 bg-bg px-(--gutter) pt-8 pb-(--section-y-tight) md:pt-12">
         <div className="mx-auto max-w-prose">
           <Link
             href="/blog"
-            className="mb-8 inline-flex min-h-11 items-center gap-2 text-meta text-on-cream-muted hover:text-on-cream"
+            className="mb-8 inline-flex min-h-11 items-center gap-2 text-meta text-fg-muted hover:text-fg"
           >
-            <span aria-hidden="true">←</span> <span className="link-grow">All posts</span>
+            <span aria-hidden="true">←</span> <span className="link-underline">All posts</span>
           </Link>
 
           <ArticleHero
@@ -251,7 +251,7 @@ export default async function BlogPostPage({
           />
 
           {meta.image && (
-            <div className="mb-10 overflow-hidden rounded-md border border-cream-hairline">
+            <div className="mb-10 overflow-hidden rounded-2 border border-line">
               <Image
                 src={meta.image}
                 alt={meta.title}
@@ -270,13 +270,12 @@ export default async function BlogPostPage({
             <CardboardFlipBanner />
           </div>
         </div>
-      </main>
+      </div>
 
-      <Band surface="ink" rhythm="tight" labelledBy="cta-title">
+      <Band rhythm="tight" labelledBy="cta-title">
         <div className="mx-auto max-w-prose px-(--gutter) md:px-0">
           <SectionHeader
             id="cta-title"
-            surface="ink"
             size="m"
             kicker="Binder Grail"
             title="Enjoyed this? Get the next one in your inbox."

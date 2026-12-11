@@ -13,7 +13,7 @@ export default function DeleteAccountPage() {
         and we&apos;ll take care of it promptly.
       </p>
       <Link href="/account" prefetch={false} className={quietLinkClass}>
-        <span aria-hidden="true">←</span> <span className="link-grow">Back to account</span>
+        <span aria-hidden="true">←</span> <span className="link-underline">Back to account</span>
       </Link>
     </>
   );

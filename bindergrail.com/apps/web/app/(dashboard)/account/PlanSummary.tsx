@@ -9,7 +9,7 @@ export default function PlanSummary() {
       <p className="mt-(--space-1) mb-(--space-5) text-meta text-pretty text-fg-muted">
         Upgrade to Common Rare Premium for exclusive sleeper card coverage and market alerts.
       </p>
-      <Button href="/upgrade" variant="accent">
+      <Button href="/upgrade" variant="primary">
         Upgrade to premium
       </Button>
     </AccountSection>

@@ -52,28 +52,28 @@ export default function OriginsPage() {
       />
 
       {/* ── Hero: the app's own header folded in as the top row ─────── */}
-      <Band surface="parchment" rule={false} reveal={false} rhythm="none" className="pt-6 pb-(--band-y)">
+      <Band tone="raised" rule={false} rhythm="none" className="pt-6 pb-(--section-y)">
         <Container width="content">
-          <div className="mb-(--band-y-tight) flex flex-wrap items-center justify-between gap-4 border-b border-cream-hairline pb-5">
+          <div className="mb-(--section-y-tight) flex flex-wrap items-center justify-between gap-4 border-b border-line pb-5">
             <p className="leading-tight">
-              <span className="block font-serif text-display-s italic text-on-cream">Origins</span>
-              <span className="text-label uppercase text-on-cream-muted">a Binder Grail app</span>
+              <span className="block text-title-s text-fg">Origins</span>
+              <span className="font-mono text-caps uppercase text-fg-muted">a Binder Grail app</span>
             </p>
-            <StatusBadge status="soon" surface="parchment" label="Coming soon" />
+            <StatusBadge status="soon" label="Coming soon" />
           </div>
 
           <div className="max-w-prose">
-            <Kicker surface="parchment" className="mb-5">
+            <Kicker className="mb-5">
               Pokémon TCG · Collection tracker
             </Kicker>
-            <h1 className="font-serif text-display-xl text-on-cream">
+            <h1 className="text-display text-fg">
               Your collection.
               <br />
-              <em className="text-amber-deep">Every card.</em>
+              <em className="not-italic text-accent-text">Every card.</em>
               <br />
               One place.
             </h1>
-            <p className="mt-6 max-w-measure-lead text-lead text-pretty text-on-cream-muted">
+            <p className="mt-6 max-w-measure-lead text-lead text-pretty text-fg-muted">
               Search the full card database. Log what you own, what you paid, and what condition
               it&apos;s in.
             </p>
@@ -84,16 +84,16 @@ export default function OriginsPage() {
                 "Log condition, price paid, and grading status per card",
                 "Collection value summary and graded card tracker",
               ].map((f) => (
-                <li key={f} className="flex gap-3 text-meta text-on-cream">
-                  <span aria-hidden="true" className="mt-2 size-1.5 shrink-0 rotate-45 bg-amber" />
+                <li key={f} className="flex gap-3 text-meta text-fg">
+                  <span aria-hidden="true" className="mt-2 size-1.5 shrink-0 rotate-45 bg-accent" />
                   <span>{f}</span>
                 </li>
               ))}
             </ul>
 
-            <p className="mt-10 mb-3 text-ui font-medium text-on-cream">Get notified at launch</p>
-            <WaitlistForm app="origins" surface="parchment" />
-            <p className="mt-2 text-meta text-on-cream-muted">No spam. Just a launch notification.</p>
+            <p className="mt-10 mb-3 text-ui font-medium text-fg">Get notified at launch</p>
+            <WaitlistForm app="origins" />
+            <p className="mt-2 text-meta text-fg-muted">No spam. Just a launch notification.</p>
           </div>
         </Container>
       </Band>

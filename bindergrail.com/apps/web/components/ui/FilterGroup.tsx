@@ -1,6 +1,7 @@
 "use client";
 
-// Topic filter: a row of toggle buttons (aria-pressed), 44px tall, label caps.
+// Topic filter: a row of toggle buttons (aria-pressed), 44px tall, mono caps.
+// Pressed: --accent-text on --accent-tint (>= 6.82:1) with an --accent edge.
 export default function FilterGroup<T extends string>({
   options,
   value,
@@ -24,10 +25,10 @@ export default function FilterGroup<T extends string>({
             type="button"
             aria-pressed={on}
             onClick={() => onChange(t)}
-            className={`inline-flex min-h-11 items-center rounded-sm border px-4 text-label uppercase transition-colors duration-(--dur-fast) ${
+            className={`inline-flex min-h-11 items-center rounded-2 border px-4 font-mono text-caps uppercase transition-[border-color,color,background-color] duration-(--motion-fast) ease-system ${
               on
-                ? "border-ink bg-ink text-on-ink"
-                : "border-cream-hairline bg-parchment text-on-cream-muted hover:border-amber hover:text-on-cream"
+                ? "border-accent bg-accent-tint text-accent-text"
+                : "border-line text-fg-muted hover:border-line-strong hover:text-fg"
             }`}
           >
             {t}

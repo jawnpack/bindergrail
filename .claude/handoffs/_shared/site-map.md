@@ -22,12 +22,12 @@ Stack: Next.js 16.2.3, React 19.2 + React Compiler, Tailwind v4 (`@theme`, token
 - `bindergrail.com`: apps/web. `proxy.ts` refreshes the Supabase session, protects `/account` and `/newsletter/<id>`, rewrites `origins.*` to `/origins`.
 - `origins.bindergrail.com`: rewrite to `/origins` (pre-launch collection tracker waitlist; "screenshots" are rasterized mockups, the app does not exist yet).
 - `pocketmoney.bindergrail.com`: apps/pocket-money (own auth cookie `pm-auth`, host-only).
-- `commonrare.bindergrail.com`: the Common Rare newsletter, hosted outside this repo. The code in `lib/beehiiv.ts` still reads Beehiiv; the `common-rare-writer` skill says the newsletter moved to Substack in Nov 2026. Unverified which is current. Flag, do not guess.
+- `commonrare.bindergrail.com`: the Common Rare newsletter on Beehiiv (confirmed by the owner, Dec 2026). Cadence: one issue per week, moving to two per week if subscribers justify it. Do not write "twice weekly" until it happens.
 - Static games: `/games/thecardboardflip` (rewrite to `public/games/thecardboardflip/index.html`). `/games` redirects to `/arcade`.
 
 ## apps/web routes
 
-- `(public)`: `/` home, `/about`, `/blog`, `/blog/[slug]` (MDX, `dynamicParams = false`), `/newsletter` (public archive), `/newsletter/[id]` (auth-gated issue), `/origins`, `/pocket-money` (product landing), `/upgrade` (premium waitlist form).
+- `(public)` (folder only, no layout since Dec 2026; each section has its own layout that sets its palette via `SiteFrame`, URLs unchanged): `(home)/` = `/` (hub), `/about` (hub), `/upgrade` (hub, premium waitlist; form is a client island), `/blog`, `/blog/[slug]` (journal; MDX, `dynamicParams = false`), `/newsletter` (public archive), `/newsletter/[id]` (auth-gated issue; both newsletter), `/origins` (origins), `/pocket-money` (pocket-money, product landing). Nav links `/newsletter` internally; the arcade is labeled "Games" in nav and footer, URL `/arcade`. Root `not-found.tsx` renders the hub shell; blog and newsletter have section `not-found.tsx`.
 - `(auth)`: `/login`, `/signup` (magic link, `MagicLinkForm`). `auth/callback`, `auth/signout` route handlers.
 - `(dashboard)`: `/account`, `/account/delete`.
 - `arcade/`: `/arcade` lobby, `/arcade/gut-check` (+ `/practice`), `/arcade/table-talk`, `/arcade/comp-check` (placeholder). Components in `components/arcade/` carry the legacy pixel/CRT styling that the new direction removes.
