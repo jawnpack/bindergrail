@@ -82,7 +82,7 @@ export async function GET(request: Request) {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          backgroundColor: c.bg,
+          backgroundColor: c["bg-band"],
           borderTop: `10px solid ${c.accent}`,
           padding: "56px 72px 56px",
         }}
@@ -149,7 +149,7 @@ export async function GET(request: Request) {
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            borderTop: `1px solid ${c.line}`,
+            borderTop: `1px solid ${c["line-band"]}`,
             paddingTop: 24,
           }}
         >

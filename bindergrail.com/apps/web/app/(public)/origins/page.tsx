@@ -40,9 +40,11 @@ export default function OriginsPage() {
       />
 
 
-      {/* Fills the space between header and footer; the column sits on the
-          left of the 12-col grid, the rest is white space on purpose. */}
-      <Band rule={false} labelledBy="origins-title" className="flex flex-1 flex-col justify-center">
+      {/* Fills the space between header and footer on the full-bleed ochre
+          band (Single focus signature); the column sits on the left of the
+          12-col grid, the rest is open ground on purpose. Field and text
+          pairs on --bg-band are proven (contrast.mjs). */}
+      <Band rule={false} labelledBy="origins-title" className="flex flex-1 flex-col justify-center bg-bg-band">
         <Container width="wide">
           <div className="grid grid-cols-12 gap-x-(--grid-gap)">
             <div className="col-span-12 md:col-span-10 lg:col-span-7">

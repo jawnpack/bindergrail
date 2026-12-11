@@ -46,7 +46,11 @@ export default function IndexBlock({
         </SmartLink>
       </H>
       <p className="max-w-measure-card text-meta text-pretty text-fg-muted">{description}</p>
-      <span aria-hidden="true" className="mt-auto pt-2 font-mono text-meta text-accent-text">
+      {/* The arrow nudges 4px on hover (transform only; zero under reduced motion). */}
+      <span
+        aria-hidden="true"
+        className="mt-auto w-fit pt-2 font-mono text-meta text-accent-text transition-transform duration-(--motion-fast) ease-system group-hover:translate-x-1"
+      >
         →
       </span>
     </li>

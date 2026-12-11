@@ -34,6 +34,7 @@ Canonical source for tokens, templates and contrast proofs. Code lives in `binde
 | `--neutral-25` | 0.988 0.002 255 | journal ground |
 | `--neutral-50` | 0.975 0.003 255 | |
 | `--neutral-100` | 0.955 0.004 255 | journal raised |
+| `--neutral-150` | 0.93 0.005 255 | journal masthead and account desk (`--bg-band`) |
 | `--neutral-200` | 0.91 0.006 255 | `--line` hairline (decorative, not a boundary) |
 | `--neutral-300` | 0.85 0.008 255 | disabled fills |
 | `--neutral-400` | 0.72 0.01 255 | decorative only, never text |
@@ -46,7 +47,7 @@ Canonical source for tokens, templates and contrast proofs. Code lives in `binde
 
 ### Surface hue ramps
 
-Every ramp has the same lightness steps, so one proof shape covers all: `-50` L 0.985 C 0.01 (ground; cobalt, vermilion and rose 0.007, the sRGB edge at that lightness), `-100` L 0.955 C 0.018 (raised, tint), `-200` L 0.9 C 0.04 (selection), `-600` L 0.5 (accent fill, focus ring), `-700` L 0.43 (accent text, hover fill). Chroma is set just inside sRGB for each hue (script checks gamut).
+Every ramp has the same lightness steps, so one proof shape covers all: `-50` L 0.985 C 0.01 (ground; cobalt, vermilion and rose 0.007, the sRGB edge at that lightness), `-100` L 0.955 C 0.018 (raised, tint, footer), `-150` L 0.93 (band: the section's signature ground; C cobalt 0.032, vermilion 0.035, violet 0.045, emerald 0.045, ochre 0.055, rose 0.033, each inside sRGB with margin), `-200` L 0.9 C 0.04 (selection, tinted hairline), `-300` L 0.82 C 0.06 to 0.07 (hairline drawn on a band), `-600` L 0.5 (accent fill, focus ring), `-700` L 0.43 (accent text, hover fill). Chroma is set just inside sRGB for each hue (script checks gamut).
 
 | ramp | hue | C 600 / 700 | surfaces |
 |---|---|---|---|
@@ -102,9 +103,11 @@ Tabular numerals (`.figures`) on every figure. Hierarchy from size, case, mono v
 | `--bg` | `--hue-50` | page ground |
 | `--bg-raised` | `--hue-100` | raised blocks, table header rows, code |
 | `--bg-selected` | `--hue-200` | selected row, text selection |
+| `--bg-band` | `--hue-150` | the section's signature ground: hub hero, journal masthead and running head, newsletter rail, Pocket Money product stage, Origins full-bleed ground, games header band, account desk. Text on it is `--fg`/`--fg-muted` (proven); long-form body never sits on it |
 | `--fg` | `--neutral-900` | text |
 | `--fg-muted` | `--neutral-600` | meta, labels, secondary |
-| `--line` | `--neutral-200` | hairlines, grid rules (decorative) |
+| `--line` | `--hue-line` (ramp `-200`; neutral-200 on journal and account) | hairlines, grid rules (decorative), tinted per section |
+| `--line-band` | `--hue-300` | hairline on `--bg-band` (decorative) |
 | `--line-strong` | `--neutral-500` | input borders, checkbox edges (3:1 boundary) |
 | `--accent` | `--hue-600` | primary button fill, active indicator |
 | `--accent-hover` | `--hue-700` | primary hover |
@@ -114,7 +117,22 @@ Tabular numerals (`.figures`) on every figure. Hierarchy from size, case, mono v
 | `--focus-ring` | `--hue-600` | 2px outline, 2px offset |
 | `--status-ok/warn/error` | signal | status text and marks |
 
-Rule: one accent use per view region. Links, one primary action, active state, one data highlight.
+Rule: one accent use per view region. Links, one primary action, active state, one data highlight. The section mark (below) is decorative and does not count.
+
+### Section motifs (review pass 2)
+
+Non-color tokens per `[data-surface]`, read by two classes in `globals.css`; components never name a surface.
+
+| surface | `.mark` (accent, before every eyebrow via `Kicker` / `Mark`) | `.section-num` |
+|---|---|---|
+| hub, account | 6px square (the wordmark's grail slot) | `01` in a 1px `--line-strong` cell, `--fg` |
+| journal | 2x12 margin bar | `§ 01` |
+| newsletter | 12x2 ledger rule | `No. 01` |
+| pocket-money | 8px coin (circle) | `S-01` |
+| origins | 8px diamond | `01` |
+| arcade | 7x8 play triangle | `#01` |
+
+Footer: every section ends on its own `--bg-raised` tint. OG cards (`app/api/og`) use `--bg-band` with a `--line-band` foot rule.
 
 ## 4. Templates (one per surface)
 
@@ -122,13 +140,13 @@ All share: 12-col grid, hairline rules, mono labels, white space as structure, n
 
 | surface | `data-surface` | template | shape |
 |---|---|---|---|
-| Hub (`/`, `/about`, `/upgrade`) | `hub` | **Index** | One display headline (left aligned, cols 1 to 8). Below, a 12-col grid of labeled blocks separated by hairlines; each block: mono section number (`01`), mono label, title-s, one line of `--fg-muted`, arrow link. One block per surface. `/about` and `/upgrade` are the same grid with fewer blocks. |
-| Journal (`/blog`, posts) | `journal` | **Reader** | Single column at `--measure`. At >= 1280px a sticky mono outline (h2 list) in the left margin, active item in `--accent-text`. Date, reading time and tag in mono meta above the title. `/blog` index is a hairline list: date (mono), title, tag, reading time. Graphite ground. |
-| Newsletter (`/newsletter`) | `newsletter` | **Ledger** | Issues as dated rows in a table: number (mono), title, tag, date (mono, right aligned, tabular). Hairline between rows, `--bg-selected` on hover. No cards. Gated issue page uses the Reader column. |
-| Pocket Money (`/pocket-money`, app) | `pocket-money` | **Spec sheet** | Product statement (title-l), a two-column spec table (mono label, sans value), one app-frame screenshot with hairline frame and `--round-3`, one primary CTA. In-app: dense, calm, numeric; figures in mono, tabular. Replaces `--pm-*`. |
-| Origins (`/origins`) | `origins` | **Single focus** | One claim (title-l), one email form, one mono status line under it. Nothing else above the fold, no screenshots carousel. |
-| Arcade (`/arcade`, games) | `arcade` | **Index table** | Games as rows: name, status (`text-status-*` in mono), today's state, best score (mono, tabular), play link. Game screens are plain `--bg-raised` panels with hairline borders; rules and results in mono. No pixel fonts, sprites, CRT, marquee. |
-| Account (`/login`, `/signup`, `/account`) | `account` | **Form** | Wordmark over a `--line` hairline. One column `max-w-form` (24rem), left-aligned on the `max-w-wide` grid (not centered), `--section-y-tight` above. `title-l` h1, `--fg-muted` intro, mono caps label above a 44px field (`--line-strong`, `--status-error` when `aria-invalid`), error text under its field, one `primary` button, meta footer link in `--accent-text`. Built: `/login`, `/signup`. **Settings variant** (`/account`, `/account/delete`): same shell and wordmark header (`WordmarkHeader`), column widens to `max-w-measure` (34.5rem) because rows pair a label with a value; each block is a `border-t border-line` rule, mono caps h2, `title-s` item name, `--fg-muted` meta; one `primary` button (upgrade) per page; quiet exits (`quietLinkClass`) under a final hairline. No cards. |
+| Hub (`/`, `/about`, `/upgrade`) | `hub` | **Index** | Hero on the cobalt band with the twelve column guides visible from lg (`GridLines`), data strip ruled in `--line-band`. One display headline (left aligned, cols 1 to 8). Below, a 12-col grid of labeled blocks separated by hairlines; each block: mono section number (`01`), mono label, title-s, one line of `--fg-muted`, arrow link. One block per surface. `/about` and `/upgrade` are the same grid with fewer blocks. |
+| Journal (`/blog`, posts) | `journal` | **Reader** | Single column at `--measure`. At >= 1280px a sticky mono outline (h2 list) in the left margin, active item in `--accent-text`. Date, reading time and tag in mono meta above the title. `/blog` index: graphite masthead band (display "Guides", lead right at lg) closed by a 3px double `--fg` rule, then a hairline list: date (mono), title, tag, reading time. Posts: a graphite running head (back link, tag) and the same double rule under the article head. Graphite ground. |
+| Newsletter (`/newsletter`) | `newsletter` | **Ledger** | Issues as dated rows in a table: number (mono), title, tag, date (mono, right aligned, tabular). Hairline between rows, `--bg-raised` on hover. No cards. From lg one violet `RailBand` (`--w-rail`, `--bg-band`) runs from the header to the footer behind the rail labels and month cells (archive and issue page). Gated issue page uses the Reader column. |
+| Pocket Money (`/pocket-money`, app) | `pocket-money` | **Spec sheet** | Product statement (title-l), a two-column spec table (mono label, sans value), one app-frame screenshot mounted on an emerald product stage (`--bg-band` panel, `--line-band` frame, mono caption at its head), one primary CTA. In-app: dense, calm, numeric; figures in mono, tabular. Replaces `--pm-*`. |
+| Origins (`/origins`) | `origins` | **Single focus** | Full-bleed ochre band between header and footer. One claim (display), one email form (field on `--bg`), one mono status line under it. Nothing else above the fold, no screenshots carousel. |
+| Arcade (`/arcade`, games) | `arcade` | **Index table** | Rose header band on the lobby and every game page. Games as rows with a `#01` index column under a raised (`--bg-raised`) table head: name, status (`text-status-*` in mono), today's state, best score (mono, tabular), play link. Game screens are plain `--bg-raised` panels with hairline borders; rules and results in mono. No pixel fonts, sprites, CRT, marquee. |
+| Account (`/login`, `/signup`, `/account`) | `account` | **Form** | Wordmark over a `--line` hairline. Auth pages: one plain sheet (`--bg`, `--line-band`, `--round-3`) on the graphite desk (`--bg-band`). One column `max-w-form` (24rem), left-aligned on the `max-w-wide` grid (not centered), `--section-y-tight` above. `title-l` h1, `--fg-muted` intro, mono caps label above a 44px field (`--line-strong`, `--status-error` when `aria-invalid`), error text under its field, one `primary` button, meta footer link in `--accent-text`. Built: `/login`, `/signup`. **Settings variant** (`/account`, `/account/delete`): same shell and wordmark header (`WordmarkHeader`), column widens to `max-w-measure` (34.5rem) because rows pair a label with a value; each block is a `border-t border-line` rule, mono caps h2, `title-s` item name, `--fg-muted` meta; one `primary` button (upgrade) per page; quiet exits (`quietLinkClass`) under a final hairline. No cards. |
 
 ## 5. Migration order (next passes)
 
@@ -140,9 +158,9 @@ All share: 12-col grid, hairline rules, mono labels, white space as structure, n
 
 ## 6. Contrast proof
 
-WCAG 2.x ratios, oklch to sRGB via the CSS Color 4 OKLab matrices, computed by `bindergrail.com/scripts/contrast.mjs` (node 24, no deps). Text >= 4.5, UI boundaries and focus >= 3. **140 pairs (20 per surface x 7) pass** (re-run in review pass 1 after the ground chroma change); all primitives are inside sRGB; tinted grounds are >= 60 degrees apart (enforced). `--line` (`--neutral-200`) is decorative and not held to 3:1; anything that must be perceived as a boundary uses `--line-strong`. Tightest pair: `--fg-muted` on `--bg-selected` (4.57); prefer `--fg` on selected rows.
+WCAG 2.x ratios, oklch to sRGB via the CSS Color 4 OKLab matrices, computed by `bindergrail.com/scripts/contrast.mjs` (node 24, no deps). Text >= 4.5, UI boundaries and focus >= 3. **196 pairs (28 per surface x 7) pass** (review pass 2 added 8 band pairs per surface: fg, fg-muted, accent-text, status-ok and status-error on `--bg-band`; accent, focus-ring and line-strong against it); all primitives are inside sRGB; tinted grounds are >= 60 degrees apart (enforced). `--line` (`--neutral-200`) is decorative and not held to 3:1; anything that must be perceived as a boundary uses `--line-strong`. Tightest text pairs: `--fg-muted` on `--bg-selected` (4.57) and `--status-ok` on the violet band (4.98); prefer `--fg` on selected rows. Tightest boundary: `--line-strong` on the violet band (3.43).
 
-### Script output (2026-12-11, review pass 1)
+### Script output (2026-12-11, review pass 2)
 
 ```text
 gamut: all primitives inside sRGB
@@ -169,6 +187,14 @@ gamut: all primitives inside sRGB
 | hub | fg-muted / bg-selected | 4.65 | 4.5 | pass |
 | hub | status-ok / bg-raised | 5.45 | 4.5 | pass |
 | hub | line-strong / bg-raised (UI boundary) | 3.76 | 3 | pass |
+| hub | fg / bg-band | 14.75 | 4.5 | pass |
+| hub | fg-muted / bg-band | 5.10 | 4.5 | pass |
+| hub | accent-text / bg-band | 6.68 | 4.5 | pass |
+| hub | accent / bg-band (UI boundary) | 4.96 | 3 | pass |
+| hub | focus-ring / bg-band | 4.96 | 3 | pass |
+| hub | line-strong / bg-band (UI boundary) | 3.49 | 3 | pass |
+| hub | status-ok / bg-band | 5.06 | 4.5 | pass |
+| hub | status-error / bg-band | 5.34 | 4.5 | pass |
 | journal | fg / bg | 17.49 | 4.5 | pass |
 | journal | fg / bg-raised | 15.88 | 4.5 | pass |
 | journal | fg-muted / bg | 6.05 | 4.5 | pass |
@@ -189,6 +215,14 @@ gamut: all primitives inside sRGB
 | journal | fg-muted / bg-selected | 4.59 | 4.5 | pass |
 | journal | status-ok / bg-raised | 5.45 | 4.5 | pass |
 | journal | line-strong / bg-raised (UI boundary) | 3.75 | 3 | pass |
+| journal | fg / bg-band | 14.73 | 4.5 | pass |
+| journal | fg-muted / bg-band | 5.09 | 4.5 | pass |
+| journal | accent-text / bg-band | 7.00 | 4.5 | pass |
+| journal | accent / bg-band (UI boundary) | 5.23 | 3 | pass |
+| journal | focus-ring / bg-band | 5.23 | 3 | pass |
+| journal | line-strong / bg-band (UI boundary) | 3.48 | 3 | pass |
+| journal | status-ok / bg-band | 5.05 | 4.5 | pass |
+| journal | status-error / bg-band | 5.33 | 4.5 | pass |
 | newsletter | fg / bg | 17.28 | 4.5 | pass |
 | newsletter | fg / bg-raised | 15.79 | 4.5 | pass |
 | newsletter | fg-muted / bg | 5.98 | 4.5 | pass |
@@ -209,6 +243,14 @@ gamut: all primitives inside sRGB
 | newsletter | fg-muted / bg-selected | 4.58 | 4.5 | pass |
 | newsletter | status-ok / bg-raised | 5.42 | 4.5 | pass |
 | newsletter | line-strong / bg-raised (UI boundary) | 3.73 | 3 | pass |
+| newsletter | fg / bg-band | 14.52 | 4.5 | pass |
+| newsletter | fg-muted / bg-band | 5.02 | 4.5 | pass |
+| newsletter | accent-text / bg-band | 7.04 | 4.5 | pass |
+| newsletter | accent / bg-band (UI boundary) | 5.27 | 3 | pass |
+| newsletter | focus-ring / bg-band | 5.27 | 3 | pass |
+| newsletter | line-strong / bg-band (UI boundary) | 3.43 | 3 | pass |
+| newsletter | status-ok / bg-band | 4.98 | 4.5 | pass |
+| newsletter | status-error / bg-band | 5.26 | 4.5 | pass |
 | pocket-money | fg / bg | 17.40 | 4.5 | pass |
 | pocket-money | fg / bg-raised | 15.98 | 4.5 | pass |
 | pocket-money | fg-muted / bg | 6.01 | 4.5 | pass |
@@ -229,6 +271,14 @@ gamut: all primitives inside sRGB
 | pocket-money | fg-muted / bg-selected | 4.71 | 4.5 | pass |
 | pocket-money | status-ok / bg-raised | 5.48 | 4.5 | pass |
 | pocket-money | line-strong / bg-raised (UI boundary) | 3.78 | 3 | pass |
+| pocket-money | fg / bg-band | 14.98 | 4.5 | pass |
+| pocket-money | fg-muted / bg-band | 5.18 | 4.5 | pass |
+| pocket-money | accent-text / bg-band | 6.39 | 4.5 | pass |
+| pocket-money | accent / bg-band (UI boundary) | 4.69 | 3 | pass |
+| pocket-money | focus-ring / bg-band | 4.69 | 3 | pass |
+| pocket-money | line-strong / bg-band (UI boundary) | 3.54 | 3 | pass |
+| pocket-money | status-ok / bg-band | 5.14 | 4.5 | pass |
+| pocket-money | status-error / bg-band | 5.42 | 4.5 | pass |
 | origins | fg / bg | 17.33 | 4.5 | pass |
 | origins | fg / bg-raised | 15.86 | 4.5 | pass |
 | origins | fg-muted / bg | 5.99 | 4.5 | pass |
@@ -249,6 +299,14 @@ gamut: all primitives inside sRGB
 | origins | fg-muted / bg-selected | 4.63 | 4.5 | pass |
 | origins | status-ok / bg-raised | 5.44 | 4.5 | pass |
 | origins | line-strong / bg-raised (UI boundary) | 3.75 | 3 | pass |
+| origins | fg / bg-band | 14.69 | 4.5 | pass |
+| origins | fg-muted / bg-band | 5.08 | 4.5 | pass |
+| origins | accent-text / bg-band | 6.65 | 4.5 | pass |
+| origins | accent / bg-band (UI boundary) | 4.93 | 3 | pass |
+| origins | focus-ring / bg-band | 4.93 | 3 | pass |
+| origins | line-strong / bg-band (UI boundary) | 3.47 | 3 | pass |
+| origins | status-ok / bg-band | 5.04 | 4.5 | pass |
+| origins | status-error / bg-band | 5.32 | 4.5 | pass |
 | arcade | fg / bg | 17.29 | 4.5 | pass |
 | arcade | fg / bg-raised | 15.77 | 4.5 | pass |
 | arcade | fg-muted / bg | 5.98 | 4.5 | pass |
@@ -269,6 +327,14 @@ gamut: all primitives inside sRGB
 | arcade | fg-muted / bg-selected | 4.57 | 4.5 | pass |
 | arcade | status-ok / bg-raised | 5.41 | 4.5 | pass |
 | arcade | line-strong / bg-raised (UI boundary) | 3.73 | 3 | pass |
+| arcade | fg / bg-band | 14.55 | 4.5 | pass |
+| arcade | fg-muted / bg-band | 5.03 | 4.5 | pass |
+| arcade | accent-text / bg-band | 7.03 | 4.5 | pass |
+| arcade | accent / bg-band (UI boundary) | 5.26 | 3 | pass |
+| arcade | focus-ring / bg-band | 5.26 | 3 | pass |
+| arcade | line-strong / bg-band (UI boundary) | 3.44 | 3 | pass |
+| arcade | status-ok / bg-band | 4.99 | 4.5 | pass |
+| arcade | status-error / bg-band | 5.27 | 4.5 | pass |
 | account | fg / bg | 16.84 | 4.5 | pass |
 | account | fg / bg-raised | 15.88 | 4.5 | pass |
 | account | fg-muted / bg | 5.82 | 4.5 | pass |
@@ -289,6 +355,14 @@ gamut: all primitives inside sRGB
 | account | fg-muted / bg-selected | 4.65 | 4.5 | pass |
 | account | status-ok / bg-raised | 5.45 | 4.5 | pass |
 | account | line-strong / bg-raised (UI boundary) | 3.75 | 3 | pass |
+| account | fg / bg-band | 14.73 | 4.5 | pass |
+| account | fg-muted / bg-band | 5.09 | 4.5 | pass |
+| account | accent-text / bg-band | 6.67 | 4.5 | pass |
+| account | accent / bg-band (UI boundary) | 4.95 | 3 | pass |
+| account | focus-ring / bg-band | 4.95 | 3 | pass |
+| account | line-strong / bg-band (UI boundary) | 3.48 | 3 | pass |
+| account | status-ok / bg-band | 5.05 | 4.5 | pass |
+| account | status-error / bg-band | 5.33 | 4.5 | pass |
 
 hue separation (degrees, oklch h; enforced between tinted grounds):
   cobalt-vermilion: 145
@@ -307,8 +381,6 @@ hue separation (degrees, oklch h; enforced between tinted grounds):
   emerald-rose: 145
   ochre-rose: 65
 
-
-
 failures: 0
 ```
 
@@ -316,13 +388,15 @@ failures: 0
 
 `bindergrail.com/scripts/contrast.mjs` (committed, owned by frontend-design). It parses the `DESIGN SYSTEM v2` block of `globals.css` directly (primitives, the `[data-surface]` semantic block and every `[data-surface="x"]` remap), so there is no second copy of the values to keep in sync. Run from `bindergrail.com/`:
 
-- `node scripts/contrast.mjs`: gamut check, the 20 pairs above for every surface, hue separation. Exit 1 on any failing pair, any primitive outside sRGB, a missing surface block (all seven are required), two tinted grounds closer than 60 degrees, or a block it cannot parse.
+- `node scripts/contrast.mjs`: gamut check, the 28 pairs above for every surface, hue separation. Exit 1 on any failing pair, any primitive outside sRGB, a missing surface block (all seven are required), two tinted grounds closer than 60 degrees, or a block it cannot parse.
 - `node scripts/contrast.mjs --emit-og`: also writes `apps/web/lib/brand/og-tokens.ts` (generated header, hex per primitive and per surface semantic token). `--emit-og=PATH` writes elsewhere.
 - `node scripts/contrast.mjs --emit-flip`: also writes `apps/web/public/games/thecardboardflip/css/tokens.css`, the static game's variables resolved on the `arcade` surface (map in `FLIP_MAP`: `--bg` bg, `--ink` fg, `--muted` fg-muted, `--line` line, `--panel` bg-raised, `--accent` accent, `--accent-ink` accent-fg, `--soft` bg-selected, plus line-strong, accent-hover, accent-text, focus-ring, status-ok, status-error) and the two font stacks. Like `og-tokens.ts`, it is a generated token file allowed to hold hex.
 
 Pass 2 run (2026-12-11): 112 pairs, 0 failures, identical ratios to the table above. Failure path tested (fg lightness pushed to 0.8 in a scratch copy: exit 1).
 
 ## Changelog
+
+- **2026-12-11, review pass 2 (section distinctness).** Spec: `specs/2026-12-11-revamp-review-pass-2.design-spec.md`. Tokens: ramp steps `-150` (band) and `-300` (band hairline) for all six ramps, `--neutral-150`; semantic `--bg-band`, `--line-band` (utilities `bg-bg-band`, `border-line-band`); `--line` now tinted per section (`--hue-line`, ramp `-200`; neutral on journal and account). Motifs: `.mark` and `.section-num` per surface (table in section 4). Kit: `Mark` (new), `Kicker` renders the mark (`markClassName` to hide it where a band already marks the section), `SectionNumber` gains `decorative`, `DataTable` gains `head="raised"` and `rowLink`, `IndexBlock` arrow nudges 4px on hover. Section components: `hub/GridLines`, `newsletter/RailBand`. Footer on `--bg-raised`; OG card on `--bg-band`. Proof 196 pairs, 0 failures; `og-tokens.ts` and the Flip `tokens.css` re-emitted (the Flip's `--line` is now rose-tinted). No font changes, so preloads are unchanged.
 
 - **2026-12-11, review pass 1 (fine-toothed comb).** Findings and fixes: `specs/2026-12-11-revamp-review-pass-1.design-spec.md`. System changes: (1) **Typeset wordmark** `components/ui/Wordmark.tsx` (server): 2x2 hairline "binder page" mark with the grail slot filled in `--accent`, "Binder Grail" in Inter 500 at `text-ui` with title tracking, optional section tag (accent slash + mono caps section name, aria-hidden; link name "Binder Grail home"). Used by `SiteHeader` (section = current nav label, none on hub pages), `Footer` (bare) and `WordmarkHeader` (auth and settings, "Account"). The serif PNG is no longer rendered; `public/images/binder_grail_logo.png` stays because JSON-LD `logo` points at it (seo owns that). (2) **Tinted grounds** `-50` chroma 0.006 to 0.01 (cobalt and rose 0.007, the sRGB edge at L 0.985; vermilion-50 0.007 but unused as a ground): grounds read as a family of distinct papers side by side. Proof re-run, 140 pairs, 0 failures; `og-tokens.ts` and the Flip `tokens.css` re-emitted. (3) `Container` gains `column` (a narrower, left-aligned column inside the wide frame) so newsletter, 404 and game notes share the header's left edge. (4) `DataTable` `hideBelow` accepts `lg`. (5) Mobile menu opens with a 200ms fade + 4px drop via `@starting-style`; closing is instant; reduced motion zeroes it. (6) Run-in heads: the sentence after a label starts its own line, so its first letter is capitalized on screen (`first-letter:uppercase`); a label with no text (above a list) sits 16px from its list.
 - **2026-12-11, phase 4 (frontend cleanup).** Kit fixes the lanes queued: `IndexBlock` label row is `min-h-6` and its status wrapper is `flex` (every label row is exactly 24px, titles in a grid row align; the hub's empty `BlockFigure` spacer can go). `IndexGrid` no longer paints `--line` through gaps: the list draws top and left rules, each cell its right and bottom rule, ground is `--bg`, so an unfilled last row shows ground. `DataTable` column gains `cellClassName` (body cells only); `className` is documented as layout-only and still lands on `th` and `td`. Tokens: `--tracking-display` is `clamp(-0.035em, -0.018rem - 0.187vw, -0.025em)` (measured -2.38px at 68px); `--w-frame` 26rem + `max-w-frame`. `.prose`: `img` height auto and max-width 100%, `table` scrolls in its own block, `blockquote` upright with no curly marks; the four arbitrary variants in `IssueBody` are gone. `theme-reset.css` comment no longer names `legacy.css`; root `layout.tsx` drops `suppressHydrationWarning` (nothing writes to `<html>` before hydration since `RevealObserver` went). There was no `.rail` CSS class left to remove; `--w-rail` stays (newsletter `RailLayout`, `IssueLedger`). Cardboard Flip static game restyled on the games palette: `contrast.mjs --emit-flip` writes `public/games/thecardboardflip/css/tokens.css` (generated hex, arcade surface, every pair already in the arcade proof); Inter + JetBrains Mono self-hosted there, Press Start 2P deleted. Note for the tcgscalper port: `specs/2026-12-11-cardboard-flip-restyle.note.md`. No new color tokens; contrast re-run, 140 pairs, 0 failures.

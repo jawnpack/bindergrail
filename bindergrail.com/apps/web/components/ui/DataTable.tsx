@@ -4,6 +4,9 @@ import type { ReactNode } from "react";
 // figures in numeric columns. Cells render whatever the column returns
 // (a link in the title cell makes the row navigable). Columns marked
 // `hideBelow` drop out on narrow screens instead of scrolling sideways.
+// `head="raised"` fills the header row with --bg-raised and insets the first
+// and last columns by --space-3 so text never touches the fill's edge (the
+// Index table's scoreboard head).
 export type Column<Row> = {
   key: string;
   header: ReactNode;
@@ -26,6 +29,8 @@ export default function DataTable<Row>({
   rows,
   rowKey,
   empty,
+  head = "plain",
+  rowLink = false,
   className = "",
 }: {
   caption: string;
@@ -34,8 +39,13 @@ export default function DataTable<Row>({
   rows: Row[];
   rowKey: (row: Row) => string;
   empty?: ReactNode;
+  head?: "plain" | "raised";
+  /** Rows are positioned so one link per row can stretch over it (::after). */
+  rowLink?: boolean;
   className?: string;
 }) {
+  const raised = head === "raised";
+  const inset = raised ? "first:pl-(--space-3) last:pr-(--space-3)" : "last:pr-0";
   const cellCls = (c: Column<Row>) =>
     `${c.align === "end" || c.numeric ? "text-right" : "text-left"} ${c.numeric ? "figures font-mono" : ""} ${c.hideBelow ? HIDE[c.hideBelow] : ""} ${c.className ?? ""}`;
 
@@ -49,12 +59,12 @@ export default function DataTable<Row>({
         {caption}
       </caption>
       <thead>
-        <tr className="border-b border-line-strong">
+        <tr className={`border-b border-line-strong ${raised ? "bg-bg-raised" : ""}`}>
           {columns.map((c) => (
             <th
               key={c.key}
               scope="col"
-              className={`py-3 pr-4 font-mono text-caps font-medium uppercase text-fg-muted last:pr-0 ${cellCls(c)}`}
+              className={`py-3 pr-4 font-mono text-caps font-medium uppercase text-fg-muted ${inset} ${cellCls(c)}`}
             >
               {c.header}
             </th>
@@ -72,12 +82,12 @@ export default function DataTable<Row>({
           rows.map((row) => (
             <tr
               key={rowKey(row)}
-              className="border-b border-line transition-[background-color] duration-(--motion-fast) ease-system hover:bg-bg-raised"
+              className={`${rowLink ? "relative" : ""} border-b border-line transition-[background-color] duration-(--motion-fast) ease-system hover:bg-bg-raised`}
             >
               {columns.map((c) => (
                 <td
                   key={c.key}
-                  className={`py-4 pr-4 align-baseline last:pr-0 ${cellCls(c)} ${c.cellClassName ?? ""}`}
+                  className={`py-4 pr-4 align-baseline ${inset} ${cellCls(c)} ${c.cellClassName ?? ""}`}
                 >
                   {c.cell(row)}
                 </td>

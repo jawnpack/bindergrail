@@ -11,6 +11,33 @@ const SITE = SITE_ORIGIN;
 // page the revamp rewrote. The Cardboard Flip keeps its own date until its
 // token restyle lands (approximate: ask the main session when it ships).
 const REVAMP = "2026-12-11";
+// Phase 6 copy cleanup (retitles, redescriptions, rewritten directives, some
+// reworded headings, new internal links). Visible page changes, but no new
+// facts, so the posts' `updated` frontmatter (and Article dateModified) stays
+// untouched; only the sitemap lastmod moves. Remove an entry once the post's
+// own date or `updated` is later.
+const BLOG_REFRESHED = "2026-12-11";
+const BLOG_REFRESHED_SLUGS = new Set([
+  "best-sealed-pokemon-products-to-hold",
+  "how-to-build-a-pokemon-collection-on-a-budget",
+  "how-to-buy-pokemon-cards-for-kids",
+  "how-to-buy-pokemon-cards-like-a-sneakerhead",
+  "how-to-collect-pokemon-cards-in-2026",
+  "how-to-evaluate-a-new-pokemon-set",
+  "how-to-make-money-with-pokemon-cards",
+  "is-grading-pokemon-cards-worth-it",
+  "modern-vs-vintage-pokemon-investing",
+  "three-things-to-beat-pokemon-tcg-scalpers",
+  "understanding-pokemon-print-cycles",
+  "where-to-find-good-pokemon-card-deals",
+]);
+
+function postModified(post: { slug: string; date: string; updated?: string }): Date {
+  const own = new Date(post.updated ?? post.date).getTime();
+  const refreshed = BLOG_REFRESHED_SLUGS.has(post.slug) ? new Date(BLOG_REFRESHED).getTime() : 0;
+  return new Date(Math.max(own, refreshed));
+}
+
 const PAGE_MODIFIED = {
   home: REVAMP,
   about: REVAMP,
@@ -33,14 +60,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const posts = getAllPosts();
   const postEntries = posts.map((post) => ({
     url: `${SITE}/blog/${post.slug}`,
-    lastModified: new Date(post.updated ?? post.date),
+    lastModified: postModified(post),
     changeFrequency: "monthly" as const,
     priority: 0.8,
   }));
 
   // The blog index changes when its newest post is published or revised.
   const latestPost = posts.reduce(
-    (max, p) => Math.max(max, new Date(p.updated ?? p.date).getTime()),
+    (max, p) => Math.max(max, postModified(p).getTime()),
     0,
   );
 

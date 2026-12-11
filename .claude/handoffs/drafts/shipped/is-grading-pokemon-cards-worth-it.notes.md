@@ -69,3 +69,24 @@ Suggestions:
 Not done this loop (by design): the three inbound link edits to published articles. The review schedules them for after PASS and publish, and drafts must not touch `content/blog/` before then.
 
 Self-check after revision: 0 em/en/spaced dashes; 0 "Pokemon" outside URLs; 0 purchase verbs; 0 stale-time words; title 54; description 156; 1,286 words; 4 internal links, all slugs exist; every number in the body appears in the appendix (unchanged set).
+
+## Revamp cleanup (2026-12-11, blog-writer, phase 6): JONATHAN MUST VERIFY
+
+The PSA backlog, fee and turnaround figures are still second-hand. They stay in the article only as attributed reports, never as Binder Grail's own facts. **Jonathan: open PSA's pages in a browser and confirm, or approve the "reported by" framing, before relying on them.**
+
+Re-checked this session (2026-12-11, WebFetch):
+- CNBC (https://www.cnbc.com/2026/11/06/card-pokemon-grading-psa-collectors-price.html): "PSA reported a backlog of 7.2 million items on Oct. 20, down from 12.4 million in July." Also says PSA "suspended cheaper submission services in June". The Charizard figures ($3,440 PSA 9 and $1,890 CGC 9, Sept. 29) and GemRate shares (65% and 28%, August) match.
+- ICv2 (https://icv2.com/articles/news/view/63751/, Oct. 29, 2026): Value $39.99 per card, $500 max insurance value, 90 to 100 business days. Standard 70 to 80, Priority 50 to 60.
+- PSA's own pages: not retried. They returned 403 in the original drafting session.
+
+Wording softened to what the sources support:
+- "The waits are real. CNBC reported that PSA's backlog stood at 7.2 million..." became "Reported waits have been long. CNBC reported that PSA put its own backlog at 7.2 million..." (CNBC attributes the number to PSA).
+- "after PSA paused its cheaper services in June" became "and that PSA suspended its cheaper services in June" (CNBC's claim, stated as CNBC's).
+- "ICv2 reported estimates of" became "ICv2 reported PSA's estimates of".
+- "a fee near $40" (unattributed) became "a grading fee near the $39.99 ICv2 reported for PSA's Value tier".
+- "for today's figure" became "for live figures". Question 4 "today?" became "on the day you submit?".
+- Title changed to sentence case: "Is grading Pokémon cards worth it? The break-even test" (54 chars).
+
+Still open:
+1. The sources disagree on the timeline. ICv2 says PSA closed Value in May 2026 and puts the backlog at "14 million cards in June 2026". CNBC gives 12.4 million in July and dates the suspension to June. The article cites CNBC only, with attribution.
+2. ICv2 also gives prices for Standard ($59.99) and Priority ($79.99). The article doesn't use them.

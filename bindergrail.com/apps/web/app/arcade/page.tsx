@@ -59,7 +59,9 @@ export default function ArcadeLobby() {
           })),
         )}
       />
-      <Band rule={false} rhythm="tight">
+      {/* Rose header band (Index table signature); the table starts on the
+          plain ground right under it. */}
+      <Band rule={false} rhythm="tight" className="border-b border-line-band bg-bg-band">
         <Container width="wide">
           <div className="grid gap-8 md:grid-cols-12">
             <SectionHeader
@@ -81,7 +83,7 @@ export default function ArcadeLobby() {
         </Container>
       </Band>
 
-      <Band rhythm="tight" rule={false} className="pt-0">
+      <Band rhythm="tight" rule={false}>
         <Container width="wide">
           <GamesTable number={number} dateET={dateET} />
         </Container>

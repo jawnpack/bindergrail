@@ -35,48 +35,55 @@ export default function GameScreen({
   children: ReactNode;
 }) {
   return (
-    <Container width="wide" className="py-(--section-y-tight)">
-      <EscapeToGames />
-      <Link href="/arcade" prefetch={false} className={quietLinkClass}>
-        <span aria-hidden="true">←</span>
-        <span className="link-underline">{L.back}</span>
-      </Link>
+    <>
+      {/* Rose header band, the same signature as the lobby head. */}
+      <div className="border-b border-line-band bg-bg-band">
+        <Container width="wide" className="pt-(--space-6) pb-(--space-8)">
+          <EscapeToGames />
+          <Link href="/arcade" prefetch={false} className={quietLinkClass}>
+            <span aria-hidden="true">←</span>
+            <span className="link-underline">{L.back}</span>
+          </Link>
 
-      <header className="mt-6 mb-10 max-w-prose">
-        <Kicker className="mb-3">{kicker}</Kicker>
-        <h1 className="text-title-l text-balance text-fg">{title}</h1>
-        {lead ? <p className="mt-4 max-w-measure-lead text-lead text-pretty text-fg-muted">{lead}</p> : null}
-      </header>
-
-      <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
-        <section
-          aria-label={`${kicker} game`}
-          className="flex min-h-96 flex-col rounded-3 border border-line bg-bg-raised lg:col-span-8 lg:self-start"
-        >
-          {children}
-        </section>
-
-        <aside className="flex flex-col gap-10 lg:col-span-4">
-          <div>
-            <h2 id={`${id}-rules`} className="mb-3 font-mono text-caps uppercase text-fg-muted">
-              {L.rules}
-            </h2>
-            <GameRules steps={howToPlay} labelId={`${id}-rules`} />
-          </div>
-          <div className="hidden md:block">
-            <h2 id={`${id}-keys`} className="mb-4 font-mono text-caps uppercase text-fg-muted">
-              {L.keys}
-            </h2>
-            <GameKeyList keys={keys} labelId={`${id}-keys`} />
-          </div>
-          <div>
-            <h2 id={`${id}-more`} className="mb-3 font-mono text-caps uppercase text-fg-muted">
-              {L.more}
-            </h2>
-            <MoreGames currentId={id} labelId={`${id}-more`} />
-          </div>
-        </aside>
+          <header className="mt-6 max-w-prose">
+            <Kicker className="mb-3">{kicker}</Kicker>
+            <h1 className="text-title-l text-balance text-fg">{title}</h1>
+            {lead ? <p className="mt-4 max-w-measure-lead text-lead text-pretty text-fg-muted">{lead}</p> : null}
+          </header>
+        </Container>
       </div>
-    </Container>
+
+      <Container width="wide" className="py-(--section-y-tight)">
+        <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
+          <section
+            aria-label={`${kicker} game`}
+            className="flex min-h-96 flex-col rounded-3 border border-line bg-bg-raised lg:col-span-8 lg:self-start"
+          >
+            {children}
+          </section>
+
+          <aside className="flex flex-col gap-10 lg:col-span-4">
+            <div>
+              <h2 id={`${id}-rules`} className="mb-3 font-mono text-caps uppercase text-fg-muted">
+                {L.rules}
+              </h2>
+              <GameRules steps={howToPlay} labelId={`${id}-rules`} />
+            </div>
+            <div className="hidden md:block">
+              <h2 id={`${id}-keys`} className="mb-4 font-mono text-caps uppercase text-fg-muted">
+                {L.keys}
+              </h2>
+              <GameKeyList keys={keys} labelId={`${id}-keys`} />
+            </div>
+            <div>
+              <h2 id={`${id}-more`} className="mb-3 font-mono text-caps uppercase text-fg-muted">
+                {L.more}
+              </h2>
+              <MoreGames currentId={id} labelId={`${id}-more`} />
+            </div>
+          </aside>
+        </div>
+      </Container>
+    </>
   );
 }

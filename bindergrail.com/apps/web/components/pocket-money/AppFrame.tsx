@@ -1,6 +1,7 @@
 import Image from "next/image";
+import Mark from "@/components/ui/Mark";
 
-// The one app screenshot: hairline frame on the raised tint, caption in mono.
+// The one app screenshot on the Spec sheet's product stage, caption in mono.
 // Intrinsic width/height reserve the box (CLS 0). Above the fold at lg it is
 // the LCP element, so it loads eagerly at high priority (Next 16: preferred
 // over the deprecated `priority` and over `preload`, docs image.md#preload).
@@ -18,9 +19,15 @@ export default function AppFrame({
   caption: string;
 }) {
   return (
-    // Left-aligned with the text when stacked; centered in its column at lg.
-    <figure className="w-full max-w-frame lg:mx-auto">
-      <div className="rounded-3 border border-line bg-bg-raised p-(--space-2)">
+    // The stage: an emerald band panel (--bg-band, --line-band frame) that
+    // fills its column, caption in mono at its head, the phone-width shot
+    // centred on it in a plain --bg mount. Stacks full width below lg.
+    <figure className="flex w-full flex-col gap-(--space-5) rounded-3 border border-line-band bg-bg-band p-(--space-4) sm:p-(--space-6) lg:p-(--space-7)">
+      <figcaption className="flex items-start gap-(--space-3) font-mono text-caps uppercase text-fg-muted">
+        <Mark />
+        <span>{caption}</span>
+      </figcaption>
+      <div className="mx-auto w-full max-w-frame rounded-3 border border-line-band bg-bg p-(--space-2)">
         <Image
           src={src}
           alt={alt}
@@ -28,13 +35,10 @@ export default function AppFrame({
           height={height}
           loading="eager"
           fetchPriority="high"
-          sizes="(max-width: 480px) calc(100vw - 2.5rem - 18px), 398px"
+          sizes="(max-width: 480px) calc(100vw - 2.5rem - 52px), 398px"
           className="block h-auto w-full rounded-2 border border-line"
         />
       </div>
-      <figcaption className="mt-(--space-3) font-mono text-caps uppercase text-fg-muted">
-        {caption}
-      </figcaption>
     </figure>
   );
 }

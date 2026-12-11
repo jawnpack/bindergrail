@@ -5,7 +5,8 @@ import { formatPostDate } from "./post-stats";
 
 // The hub's latest-posts ledger: date (mono, tabular), title link, tag.
 // The tag column drops below sm instead of scrolling. Posts never prefetch
-// (12+ article routes from one page).
+// (12+ article routes from one page). The title link stretches over its row,
+// so the whole row is the hit area (44px+ at every width).
 const COLUMNS: Column<PostMeta>[] = [
   {
     key: "date",
@@ -23,7 +24,11 @@ const COLUMNS: Column<PostMeta>[] = [
     key: "title",
     header: "Title",
     cell: (p) => (
-      <Link href={`/blog/${p.slug}`} prefetch={false} className="text-fg hover:text-accent-text">
+      <Link
+        href={`/blog/${p.slug}`}
+        prefetch={false}
+        className="text-fg after:absolute after:inset-0 after:content-[''] hover:text-accent-text"
+      >
         <span className="link-underline text-pretty">{p.title}</span>
       </Link>
     ),
@@ -40,6 +45,13 @@ const COLUMNS: Column<PostMeta>[] = [
 
 export default function LatestPosts({ posts, caption }: { posts: PostMeta[]; caption: string }) {
   return (
-    <DataTable caption={caption} captionHidden columns={COLUMNS} rows={posts} rowKey={(p) => p.slug} />
+    <DataTable
+      caption={caption}
+      captionHidden
+      rowLink
+      columns={COLUMNS}
+      rows={posts}
+      rowKey={(p) => p.slug}
+    />
   );
 }

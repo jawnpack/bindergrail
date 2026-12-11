@@ -3,9 +3,10 @@ import SmartLink from "@/components/ui/SmartLink";
 import SectionNumber from "@/components/ui/SectionNumber";
 import { NEWSLETTER_NAME, NEWSLETTER_URL } from "@/lib/site-config";
 
-// Site footer: wordmark and one line, then four numbered link columns on the
-// collapsed hairline grid, then a meta row. Sits inside the layout's
-// [data-surface]. Footer links never prefetch. Strings are copy slots:
+// Site footer: wordmark and one line, then four numbered link columns, then
+// a meta row. Sits inside the layout's [data-surface] on the section's
+// raised tint (--bg-raised), so every page ends in its own color; text is
+// --fg / --fg-muted on it (proven pairs). Footer links never prefetch. Strings are copy slots:
 // footer.column.head 12, footer.link 22, footer.tagline 60,
 // footer.disclaimer 110 (copy inventory section 7).
 type FooterLink = { label: string; href: string; external?: boolean };
@@ -46,7 +47,7 @@ const COLUMNS: { title: string; links: FooterLink[] }[] = [
 
 export default function Footer() {
   return (
-    <footer className="mt-auto border-t border-line bg-bg">
+    <footer className="mt-auto border-t border-line bg-bg-raised">
       <div className="mx-auto w-full max-w-wide px-(--gutter) py-(--section-y-tight)">
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-4">

@@ -13,7 +13,10 @@ import {
 // rows and stays in view while they scroll; below that the month is a
 // full-width group row. Only one of the two is displayed at a time, so
 // assistive tech reads the month once. The title link stretches over its
-// row, so the whole row is the hit area.
+// row, so the whole row is the hit area. At lg the month cells are exactly
+// the rail's width and paint --bg-band, so they continue ArchiveView's
+// RailBand; the rail gap moves into the No. cell's left padding. Rows are
+// ruled with the tinted --line, the head with --line-strong.
 const head = "py-3 pr-4 font-mono text-caps font-medium uppercase text-fg-muted last:pr-0";
 
 export default function IssueLedger({
@@ -34,11 +37,11 @@ export default function IssueLedger({
         <tr className="border-b border-line-strong">
           <th
             scope="col"
-            className={`${head} hidden text-left lg:table-cell lg:w-[calc(var(--w-rail)+var(--space-6))]`}
+            className={`${head} hidden bg-bg-band text-left lg:table-cell lg:w-(--w-rail) lg:pl-(--space-3)`}
           >
             Month
           </th>
-          <th scope="col" className={`${head} w-14 text-left sm:w-18`}>
+          <th scope="col" className={`${head} w-14 text-left sm:w-18 lg:w-24 lg:pl-(--space-6)`}>
             No.
           </th>
           <th scope="col" className={`${head} text-left`}>
@@ -90,7 +93,7 @@ export default function IssueLedger({
                   <th
                     scope="rowgroup"
                     rowSpan={g.issues.length}
-                    className="hidden bg-bg py-(--space-4) pr-(--space-6) text-left align-top font-normal lg:table-cell"
+                    className="hidden bg-bg-band py-(--space-4) pr-(--space-3) pl-(--space-3) text-left align-top font-normal lg:table-cell"
                   >
                     <span className="sticky top-(--space-6) flex flex-col font-mono text-caps font-medium uppercase text-fg-muted">
                       <span className="figures">{g.year}</span>
@@ -98,7 +101,7 @@ export default function IssueLedger({
                     </span>
                   </th>
                 ) : null}
-                <td className="figures py-(--space-4) pr-4 align-baseline font-mono text-meta text-fg-muted">
+                <td className="figures py-(--space-4) pr-4 align-baseline font-mono text-meta text-fg-muted lg:pl-(--space-6)">
                   {formatIssueNumber(issue.number)}
                 </td>
                 <td className="py-(--space-4) pr-4 align-baseline">

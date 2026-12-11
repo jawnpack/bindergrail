@@ -5,6 +5,7 @@ import IssueBody from "./IssueBody";
 import IssueHeader from "./IssueHeader";
 import IssuePager from "./IssuePager";
 import IssueSubscribe from "./IssueSubscribe";
+import RailBand from "./RailBand";
 import RailLayout from "./RailLayout";
 import { readingMinutes, type Neighbors } from "./format";
 
@@ -18,7 +19,9 @@ export default function IssueView({
   neighbors: Neighbors;
 }) {
   return (
-    <>
+    // The archive's violet rail continues behind the issue (RailBand).
+    <div className="relative isolate flex flex-1 flex-col">
+      <RailBand />
       <Band rule={false} rhythm="tight" className="pb-0!">
         <Container width="wide" column="content">
           <IssueHeader
@@ -48,6 +51,6 @@ export default function IssueView({
           <IssueSubscribe />
         </Container>
       </Band>
-    </>
+    </div>
   );
 }

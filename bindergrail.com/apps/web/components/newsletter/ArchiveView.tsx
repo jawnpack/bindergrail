@@ -4,6 +4,7 @@ import type { Issue } from "@/lib/beehiiv";
 import ArchiveEmpty from "./ArchiveEmpty";
 import ArchiveHeader from "./ArchiveHeader";
 import IssueArchive from "./IssueArchive";
+import RailBand from "./RailBand";
 
 // /newsletter composition (Ledger template). Data comes from the page.
 export default function ArchiveView({
@@ -14,7 +15,10 @@ export default function ArchiveView({
   isLoggedIn: boolean;
 }) {
   return (
-    <>
+    // One isolated block so the rail band can run behind the header, the
+    // filter and every month of the ledger as a single violet column.
+    <div className="relative isolate flex flex-1 flex-col">
+      <RailBand />
       <Band rule={false} rhythm="tight">
         <Container width="wide" column="content">
           <ArchiveHeader issueCount={issues.length} latestDate={issues[0]?.date} />
@@ -29,6 +33,6 @@ export default function ArchiveView({
           )}
         </Container>
       </Band>
-    </>
+    </div>
   );
 }

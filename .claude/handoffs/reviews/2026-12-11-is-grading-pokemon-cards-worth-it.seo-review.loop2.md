@@ -83,3 +83,7 @@ blockers: Jonathan to confirm the PSA announcement link loads in a browser (403 
 - check-copy WARNs on "return" are false positives for finance-adjacent topics; allow an inline suppression.
 - llms.txt guide count in seo.md still says "every evergreen guide"; check done per publish.
 - Tools: WebFetch still deferred; I used curl for status codes only.
+
+## Addendum 2026-12-11 (phase 6 retitle follow-up): PSA figures
+
+PSA backlog, Value fee and wait figures are second-hand (CNBC, ICv2); PSA's own pages 403 to agents, so Jonathan must verify in a browser. CNBC and ICv2 disagree on timeline (ICv2: 14M backlog June; CNBC: 12.4M July, 7.2M Oct. 20); the article cites CNBC only, with attribution, and must not blend them. Perishable: re-check by 2027-06 and set `updated` then. Details in `seo/2026-12-11-retitle-followup.audit.md`.

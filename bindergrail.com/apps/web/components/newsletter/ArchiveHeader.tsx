@@ -34,7 +34,7 @@ export default function ArchiveHeader({
     <RailLayout
       railBelowLg="stack"
       rail={
-        <Kicker className="lg:pt-(--space-2)">
+        <Kicker className="lg:pt-(--space-2)" markClassName="lg:hidden">
           {/* In the 8rem rail the two parts stack instead of wrapping at the dot. */}
           <span className="lg:block">Common Rare</span>
           <span aria-hidden="true" className="lg:hidden"> · </span>

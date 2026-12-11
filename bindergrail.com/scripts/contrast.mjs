@@ -106,6 +106,13 @@ const PAIRS = [
   // rows and blocks that carry status text, secondary button on hover.
   ["fg", "bg-selected", 4.5], ["fg-muted", "bg-selected", 4.5],
   ["status-ok", "bg-raised", 4.5], ["line-strong", "bg-raised", 3, "UI boundary"],
+  // Section band (review pass 2): heroes, mastheads, rails, the product
+  // stage and the Origins full-bleed ground carry text, links, a primary
+  // button, a form field edge, focus and form status.
+  ["fg", "bg-band", 4.5], ["fg-muted", "bg-band", 4.5], ["accent-text", "bg-band", 4.5],
+  ["accent", "bg-band", 3, "UI boundary"], ["focus-ring", "bg-band", 3],
+  ["line-strong", "bg-band", 3, "UI boundary"],
+  ["status-ok", "bg-band", 4.5], ["status-error", "bg-band", 4.5],
 ];
 
 console.log("\n| surface | pair | ratio | min | ok |\n|---|---|---|---|---|");

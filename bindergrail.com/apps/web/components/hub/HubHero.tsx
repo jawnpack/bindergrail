@@ -2,11 +2,14 @@ import type { ReactNode } from "react";
 import Band from "@/components/ui/Band";
 import Container from "@/components/ui/Container";
 import SectionNumber from "@/components/ui/SectionNumber";
+import GridLines from "./GridLines";
 
 // Top of every hub page (Index template): section 00 eyebrow, the page's one
 // h1 (left, cols 1 to 8), lead, actions. An optional aside takes cols 9 to
 // 12 (the /upgrade waitlist panel); an optional footer spans the full width
-// under it (the home data strip). No entrance motion.
+// under it (the home data strip). The hero sits on the cobalt band with the
+// twelve column guides showing (the Index template's signature); body text
+// stays --fg / --fg-muted (proven on --bg-band). No entrance motion.
 const SIZE = { display: "text-display", "title-l": "text-title-l" } as const;
 
 export default function HubHero({
@@ -29,7 +32,12 @@ export default function HubHero({
   footer?: ReactNode;
 }) {
   return (
-    <Band rule={false} rhythm="none" className="pt-(--section-y-tight) pb-(--section-y)">
+    <Band
+      rule={false}
+      rhythm="none"
+      className="relative isolate border-b border-line-band bg-bg-band pt-(--section-y-tight) pb-(--section-y)"
+    >
+      <GridLines />
       <Container width="wide">
         <div className="grid gap-y-(--space-8) lg:grid-cols-12 lg:gap-x-(--grid-gap)">
           <div className={aside ? "lg:col-span-7" : "lg:col-span-9"}>

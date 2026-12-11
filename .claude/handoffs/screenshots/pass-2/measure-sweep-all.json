@@ -1,0 +1,330 @@
+{
+ "hub-375": {
+  "overflow": 0,
+  "minFont": 12,
+  "maxW": 500,
+  "small": [],
+  "h": 7020
+ },
+ "hub-768": {
+  "overflow": 0,
+  "minFont": 12,
+  "maxW": 500,
+  "small": [
+   "A Is grading Pokémon cards worth 20",
+   "A Pokémon cards for kids: a no-h 20",
+   "A Where to find good Pokémon car 20",
+   "A How to build a Pokémon card co 20"
+  ],
+  "h": 5892
+ },
+ "hub-1024": {
+  "overflow": 0,
+  "minFont": 12,
+  "maxW": 500,
+  "small": [
+   "A Is grading Pokémon cards worth 20",
+   "A Pokémon cards for kids: a no-h 20",
+   "A Where to find good Pokémon car 20",
+   "A How to build a Pokémon card co 20",
+   "A Sealed Pokémon products to hol 20"
+  ],
+  "h": 5499
+ },
+ "hub-1440": {
+  "overflow": 0,
+  "minFont": 12,
+  "maxW": 500,
+  "small": [
+   "A Is grading Pokémon cards worth 20",
+   "A Pokémon cards for kids: a no-h 20",
+   "A Where to find good Pokémon car 20",
+   "A How to build a Pokémon card co 20",
+   "A Sealed Pokémon products to hol 20"
+  ],
+  "h": 5925
+ },
+ "hub-about-375": {
+  "overflow": 0,
+  "minFont": 12,
+  "maxW": 500,
+  "small": [],
+  "h": 4178
+ },
+ "hub-about-768": {
+  "overflow": 0,
+  "minFont": 12,
+  "maxW": 500,
+  "small": [],
+  "h": 3397
+ },
+ "hub-about-1024": {
+  "overflow": 0,
+  "minFont": 12,
+  "maxW": 500,
+  "small": [],
+  "h": 3178
+ },
+ "hub-about-1440": {
+  "overflow": 0,
+  "minFont": 12,
+  "maxW": 500,
+  "small": [],
+  "h": 3398
+ },
+ "hub-upgrade-375": {
+  "overflow": 0,
+  "minFont": 12,
+  "maxW": 500,
+  "small": [],
+  "h": 2522
+ },
+ "hub-upgrade-768": {
+  "overflow": 0,
+  "minFont": 12,
+  "maxW": 500,
+  "small": [],
+  "h": 2220
+ },
+ "hub-upgrade-1024": {
+  "overflow": 0,
+  "minFont": 12,
+  "maxW": 500,
+  "small": [],
+  "h": 1696
+ },
+ "hub-upgrade-1440": {
+  "overflow": 0,
+  "minFont": 12,
+  "maxW": 500,
+  "small": [],
+  "h": 1799
+ },
+ "journal-375": {
+  "overflow": 0,
+  "minFont": 12,
+  "maxW": 500,
+  "small": [],
+  "h": 4090
+ },
+ "journal-768": {
+  "overflow": 0,
+  "minFont": 12,
+  "maxW": 500,
+  "small": [],
+  "h": 3199
+ },
+ "journal-1024": {
+  "overflow": 0,
+  "minFont": 12,
+  "maxW": 500,
+  "small": [],
+  "h": 2898
+ },
+ "journal-1440": {
+  "overflow": 0,
+  "minFont": 12,
+  "maxW": 500,
+  "small": [],
+  "h": 2825
+ },
+ "journal-post-375": {
+  "overflow": 0,
+  "minFont": 12,
+  "maxW": 500,
+  "small": [],
+  "h": 10630
+ },
+ "journal-post-768": {
+  "overflow": 0,
+  "minFont": 12,
+  "maxW": 500,
+  "small": [],
+  "h": 8031
+ },
+ "journal-post-1024": {
+  "overflow": 0,
+  "minFont": 12,
+  "maxW": 500,
+  "small": [],
+  "h": 8039
+ },
+ "journal-post-1440": {
+  "overflow": 0,
+  "minFont": 12,
+  "maxW": 500,
+  "small": [
+   "A 03Setting Your Monthly Limit 32",
+   "A 08The Quick Reference 32"
+  ],
+  "h": 8122
+ },
+ "newsletter-375": {
+  "overflow": 0,
+  "minFont": 12,
+  "maxW": 500,
+  "small": [],
+  "h": 2293
+ },
+ "newsletter-768": {
+  "overflow": 0,
+  "minFont": 12,
+  "maxW": 500,
+  "small": [],
+  "h": 2015
+ },
+ "newsletter-1024": {
+  "overflow": 0,
+  "minFont": 12,
+  "maxW": 500,
+  "small": [],
+  "h": 1855
+ },
+ "newsletter-1440": {
+  "overflow": 0,
+  "minFont": 12,
+  "maxW": 500,
+  "small": [],
+  "h": 1951
+ },
+ "pocket-money-375": {
+  "overflow": 0,
+  "minFont": 12,
+  "maxW": 500,
+  "small": [],
+  "h": 5522
+ },
+ "pocket-money-768": {
+  "overflow": 0,
+  "minFont": 12,
+  "maxW": 500,
+  "small": [],
+  "h": 4893
+ },
+ "pocket-money-1024": {
+  "overflow": 0,
+  "minFont": 12,
+  "maxW": 500,
+  "small": [],
+  "h": 4278
+ },
+ "pocket-money-1440": {
+  "overflow": 0,
+  "minFont": 12,
+  "maxW": 500,
+  "small": [],
+  "h": 4575
+ },
+ "origins-375": {
+  "overflow": 0,
+  "minFont": 12,
+  "maxW": 500,
+  "small": [],
+  "h": 1678
+ },
+ "origins-768": {
+  "overflow": 0,
+  "minFont": 12,
+  "maxW": 500,
+  "small": [],
+  "h": 1364
+ },
+ "origins-1024": {
+  "overflow": 0,
+  "minFont": 12,
+  "maxW": 500,
+  "small": [],
+  "h": 1424
+ },
+ "origins-1440": {
+  "overflow": 0,
+  "minFont": 12,
+  "maxW": 500,
+  "small": [],
+  "h": 1502
+ },
+ "games-375": {
+  "overflow": 0,
+  "minFont": 12,
+  "maxW": 500,
+  "small": [],
+  "h": 3155
+ },
+ "games-768": {
+  "overflow": 0,
+  "minFont": 12,
+  "maxW": 500,
+  "small": [],
+  "h": 2418
+ },
+ "games-1024": {
+  "overflow": 0,
+  "minFont": 12,
+  "maxW": 500,
+  "small": [],
+  "h": 2284
+ },
+ "games-1440": {
+  "overflow": 0,
+  "minFont": 12,
+  "maxW": 500,
+  "small": [],
+  "h": 2384
+ },
+ "games-table-talk-375": {
+  "overflow": 0,
+  "minFont": 12,
+  "maxW": 500,
+  "small": [],
+  "h": 3402
+ },
+ "games-table-talk-768": {
+  "overflow": 0,
+  "minFont": 12,
+  "maxW": 500,
+  "small": [],
+  "h": 3065
+ },
+ "games-table-talk-1024": {
+  "overflow": 0,
+  "minFont": 12,
+  "maxW": 500,
+  "small": [],
+  "h": 2501
+ },
+ "games-table-talk-1440": {
+  "overflow": 0,
+  "minFont": 12,
+  "maxW": 500,
+  "small": [],
+  "h": 2611
+ },
+ "account-375": {
+  "overflow": 0,
+  "minFont": 12,
+  "maxW": 500,
+  "small": [],
+  "h": 900
+ },
+ "account-768": {
+  "overflow": 0,
+  "minFont": 12,
+  "maxW": 500,
+  "small": [],
+  "h": 900
+ },
+ "account-1024": {
+  "overflow": 0,
+  "minFont": 12,
+  "maxW": 500,
+  "small": [],
+  "h": 900
+ },
+ "account-1440": {
+  "overflow": 0,
+  "minFont": 12,
+  "maxW": 500,
+  "small": [],
+  "h": 900
+ }
+}

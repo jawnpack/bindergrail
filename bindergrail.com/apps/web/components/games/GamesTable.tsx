@@ -1,6 +1,7 @@
 import DataTable, { type Column } from "@/components/ui/DataTable";
 import StatusBadge from "@/components/ui/StatusBadge";
 import SmartLink from "@/components/ui/SmartLink";
+import SectionNumber from "@/components/ui/SectionNumber";
 import { puzzleLabel } from "@/lib/arcade/dailySeed";
 import { GAMES, STATUS_LABEL, TYPE_LABEL, type Game } from "./catalog";
 import BestRun from "./BestRun";
@@ -63,6 +64,14 @@ function PlayCell({ game }: { game: Game }) {
 export default function GamesTable({ number, dateET }: { number: number; dateET: string }) {
   const columns: Column<Game>[] = [
     {
+      // Index number ("#01"): the Index table's row motif. Read as data
+      // under a visually hidden "No." header.
+      key: "n",
+      header: <span className="sr-only">No.</span>,
+      className: "w-px whitespace-nowrap",
+      cell: (g) => <SectionNumber n={GAMES.indexOf(g) + 1} decorative={false} />,
+    },
+    {
       key: "game",
       header: L.game,
       cell: (g) => (
@@ -121,6 +130,7 @@ export default function GamesTable({ number, dateET }: { number: number; dateET:
 
   return (
     <DataTable
+      head="raised"
       caption={L.caption}
       columns={columns}
       rows={GAMES}
