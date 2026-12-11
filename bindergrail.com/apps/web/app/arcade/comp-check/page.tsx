@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
-import { dailySeed, puzzleLabel } from "@/lib/arcade/dailySeed";
-import GameShell from "@/components/arcade/GameShell";
-import ComingSoonScreen from "@/components/arcade/ComingSoonScreen";
-import PixelSprite from "@/components/arcade/PixelSprite";
+import GameScreen from "@/components/games/GameScreen";
+import ComingSoonPanel from "@/components/games/ComingSoonPanel";
 
 export const metadata: Metadata = {
   title: "Comp Check",
@@ -11,6 +9,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "https://bindergrail.com/arcade/comp-check" },
 };
 
+// {{compcheck.rules.*}} max 70 each · {{game.keys.*}} action max 24
 const HOW_TO_PLAY = [
   "See what the last card sold for.",
   "Guess if the next one sold for more or less.",
@@ -18,46 +17,45 @@ const HOW_TO_PLAY = [
 ];
 
 const KEYS = [
-  { key: "▲ ▼", action: "Higher / lower" },
-  { key: "ENTER", action: "Next card" },
-  { key: "ESC", action: "Back to lobby" },
+  { key: "↑ ↓", action: "Higher or lower" },
+  { key: "Enter", action: "Next card" },
+  { key: "Esc", action: "Back to games" },
 ];
 
-// Static, regenerated every 5 minutes so the daily number rolls over shortly
-// after midnight ET.
-export const revalidate = 300;
-
-export default function CompCheckPage() {
-  const { number } = dailySeed();
-
+// Static preview of one round (decorative, aria-hidden in the panel): a
+// known sale, the unknown next sale, and the two calls. No motion.
+function CompPreview() {
   return (
-    <GameShell
+    <dl className="figures grid grid-cols-2 rounded-2 border border-line bg-bg font-mono">
+      <div className="border-r border-line p-4">
+        <dt className="text-caps uppercase text-fg-muted">Last sold</dt>
+        <dd className="mt-2 text-title-m text-fg">$42.00</dd>
+      </div>
+      <div className="p-4">
+        <dt className="text-caps uppercase text-fg-muted">Next sold</dt>
+        <dd className="mt-2 text-title-m text-fg-muted">$??.??</dd>
+      </div>
+      <div className="col-span-2 flex justify-between border-t border-line px-4 py-3 text-meta text-fg-muted">
+        <span>↑ Higher</span>
+        <span>↓ Lower</span>
+      </div>
+    </dl>
+  );
+}
+
+// Static: the page has no date-driven content until Comp Check launches.
+export default function CompCheckPage() {
+  return (
+    // {{compcheck.kicker}} max 28 · {{compcheck.h1}} max 40 · {{compcheck.lead}} max 120
+    <GameScreen
       id="comp-check"
-      title="COMP CHECK"
-      accent="blue"
+      kicker="Comp Check"
+      title="Higher or lower?"
+      lead="Coming soon: a daily chain of real Pokémon card sales. Call whether the next one sold for more or less."
       howToPlay={HOW_TO_PLAY}
       keys={KEYS}
     >
-      <ComingSoonScreen
-        title="COMP CHECK"
-        accent="blue"
-        tagline={`Daily ${puzzleLabel(number)} · 10-card chain`}
-        howToPlay={HOW_TO_PLAY}
-        hero={
-          <div className="flex flex-col items-center gap-2">
-            <span className="font-num text-arc-44 leading-none text-cream-100">
-              $42.00
-            </span>
-            <div className="flex gap-4">
-              <PixelSprite name="arrow-up" height={16} className="text-amber-bright" />
-              <PixelSprite name="arrow-down" height={16} className="text-blue-400" />
-            </div>
-            <span className="font-num text-arc-44 leading-none text-cyan-300 motion-safe:animate-[bgaBlink_1.2s_steps(1,end)_infinite]">
-              $??.??
-            </span>
-          </div>
-        }
-      />
-    </GameShell>
+      <ComingSoonPanel name="Comp Check" tagline="10-card chain, daily" preview={<CompPreview />} />
+    </GameScreen>
   );
 }

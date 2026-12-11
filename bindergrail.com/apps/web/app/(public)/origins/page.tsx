@@ -1,19 +1,14 @@
-// LOGO CANVA DIRECTIONS — Origins
-// Canvas: 400 x 100px, transparent background
-// "Origins" — Playfair Display Bold Italic, 52px, #2C2A22 (Ink)
-// Just the "O" colored #B07035 (Amber) — rest stays ink
-// Below: "a Binder Grail app" — DM Sans Light, 14px, #7A6E5F, letter-spacing +80
-// Export as PNG 2x transparent
-// Also export a cream version (#F5F0E8) for use on dark backgrounds
-
 import type { Metadata } from "next";
 import WaitlistForm from "@/components/WaitlistForm";
-import OriginsScreenshotStrip from "@/components/OriginsScreenshotStrip";
 import JsonLd from "@/components/JsonLd";
 import Band from "@/components/ui/Band";
 import Container from "@/components/ui/Container";
-import Kicker from "@/components/ui/Kicker";
-import StatusBadge from "@/components/ui/StatusBadge";
+import OriginsClaim from "@/components/origins/OriginsClaim";
+import OriginsStatusLine from "@/components/origins/OriginsStatusLine";
+
+// Origins: Single focus template (specs/2026-12-11-revamp-c5-origins.design-spec.md).
+// One claim, one form, one status line. The app does not exist yet, so the
+// page is a waitlist and says so. Metadata and JSON-LD are seo's (unchanged).
 
 export const metadata: Metadata = {
   title: "Origins — Pokémon TCG Collection Tracker",
@@ -51,54 +46,38 @@ export default function OriginsPage() {
         }}
       />
 
-      {/* ── Hero: the app's own header folded in as the top row ─────── */}
-      <Band tone="raised" rule={false} rhythm="none" className="pt-6 pb-(--section-y)">
-        <Container width="content">
-          <div className="mb-(--section-y-tight) flex flex-wrap items-center justify-between gap-4 border-b border-line pb-5">
-            <p className="leading-tight">
-              <span className="block text-title-s text-fg">Origins</span>
-              <span className="font-mono text-caps uppercase text-fg-muted">a Binder Grail app</span>
-            </p>
-            <StatusBadge status="soon" label="Coming soon" />
-          </div>
+      {/* Fills the space between header and footer; the column sits on the
+          left of the 12-col grid, the rest is white space on purpose. */}
+      <Band rule={false} labelledBy="origins-title" className="flex flex-1 flex-col justify-center">
+        <Container width="wide">
+          <div className="grid grid-cols-12 gap-x-(--grid-gap)">
+            <div className="col-span-12 md:col-span-10 lg:col-span-7">
+              <OriginsClaim
+                id="origins-title"
+                // {{origins.kicker}} max 40
+                kicker="Origins · Pokémon TCG collection tracker"
+                // {{origins.h1}} 1 to 3 fragments, max 18 each, 48 total
+                title={["Your collection.", "Every card.", "One place."]}
+                // {{origins.lead}} max 160
+                lead="A collection tracker for every card you own: condition, price paid and grading status. It is in development. Join the waitlist for launch."
+              />
 
-          <div className="max-w-prose">
-            <Kicker className="mb-5">
-              Pokémon TCG · Collection tracker
-            </Kicker>
-            <h1 className="text-display text-fg">
-              Your collection.
-              <br />
-              <em className="not-italic text-accent-text">Every card.</em>
-              <br />
-              One place.
-            </h1>
-            <p className="mt-6 max-w-measure-lead text-lead text-pretty text-fg-muted">
-              Search the full card database. Log what you own, what you paid, and what condition
-              it&apos;s in.
-            </p>
+              <div className="mt-(--space-7) md:mt-(--space-8)">
+                <WaitlistForm app="origins" />
+              </div>
 
-            <ul className="mt-7 flex flex-col gap-2">
-              {[
-                "Search the TCGdex database — every set, every card",
-                "Log condition, price paid, and grading status per card",
-                "Collection value summary and graded card tracker",
-              ].map((f) => (
-                <li key={f} className="flex gap-3 text-meta text-fg">
-                  <span aria-hidden="true" className="mt-2 size-1.5 shrink-0 rotate-45 bg-accent" />
-                  <span>{f}</span>
-                </li>
-              ))}
-            </ul>
-
-            <p className="mt-10 mb-3 text-ui font-medium text-fg">Get notified at launch</p>
-            <WaitlistForm app="origins" />
-            <p className="mt-2 text-meta text-fg-muted">No spam. Just a launch notification.</p>
+              <div className="mt-(--space-7)">
+                <OriginsStatusLine
+                  // {{origins.status.label}} max 12
+                  label="Status"
+                  // {{origins.status.facts}} 3 items, max 24 each, 60 total
+                  facts={["In development", "Waitlist only", "No launch date"]}
+                />
+              </div>
+            </div>
           </div>
         </Container>
       </Band>
-
-      <OriginsScreenshotStrip />
     </>
   );
 }

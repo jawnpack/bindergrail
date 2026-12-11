@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import { dailySeed } from "@/lib/arcade/dailySeed";
 import { getPracticeCards } from "@/lib/arcade/gutcheck/queries";
 import { DAILY_SIZE } from "@/lib/arcade/gutcheck/config";
-import GameShell from "@/components/arcade/GameShell";
-import ComingSoonScreen from "@/components/arcade/ComingSoonScreen";
-import CardFrame from "@/components/arcade/CardFrame";
-import GutCheckGame from "@/components/arcade/gutcheck/GutCheckGame";
+import GameScreen from "@/components/games/GameScreen";
+import ComingSoonPanel from "@/components/games/ComingSoonPanel";
+import GutCheckGame from "@/components/games/gut-check/GutCheckGame";
+import GradePreview from "@/components/games/gut-check/GradePreview";
 
 export const metadata: Metadata = {
   title: "Gut Check — Practice",
@@ -17,16 +17,17 @@ export const metadata: Metadata = {
 // Practice never caches — each visit pulls a fresh sample.
 export const dynamic = "force-dynamic";
 
+// {{gutcheck.rules.*}} max 70 each · {{game.keys.*}} action max 24
 const HOW_TO_PLAY = [
-  "Study the card — front, back and the condition notes.",
+  "Study the front, the back, and the condition notes.",
   "Call the grade from 1 to 10.",
   "Reveal the confirmed grade and the clues behind it.",
 ];
 
 const KEYS = [
   { key: "1-0", action: "Call the grade" },
-  { key: "ENTER", action: "Lock in / next" },
-  { key: "ESC", action: "Back to lobby" },
+  { key: "Enter", action: "Lock in, next card" },
+  { key: "Esc", action: "Back to games" },
 ];
 
 export default async function GutCheckPracticePage() {
@@ -34,29 +35,28 @@ export default async function GutCheckPracticePage() {
   const cards = await getPracticeCards(DAILY_SIZE);
 
   return (
-    <GameShell
+    // {{gutcheck.practice.kicker}} max 28 · {{gutcheck.practice.h1}} max 40 · lead max 120
+    <GameScreen
       id="gut-check"
-      title="GUT CHECK · PRACTICE"
-      accent="gold"
+      kicker="Gut Check · Practice"
+      title="Gut Check practice"
+      lead={
+        cards.length > 0
+          ? "Unlimited rounds on real graded cards."
+          : "Coming soon: unlimited rounds on real graded cards."
+      }
       howToPlay={HOW_TO_PLAY}
       keys={KEYS}
     >
       {cards.length > 0 ? (
-        <GutCheckGame
-          cards={cards}
-          challengeDate={null}
-          puzzleNumber={number}
-          mode="practice"
-        />
+        <GutCheckGame cards={cards} challengeDate={null} puzzleNumber={number} mode="practice" />
       ) : (
-        <ComingSoonScreen
-          title="GUT CHECK"
-          accent="gold"
-          tagline="Practice mode"
-          howToPlay={HOW_TO_PLAY}
-          hero={<CardFrame rarity="grail" size="lg" insets={{ l: 20, r: 8, t: 10, b: 10 }} />}
+        <ComingSoonPanel
+          name="Gut Check practice"
+          tagline="Unlimited rounds, when it opens"
+          preview={<GradePreview />}
         />
       )}
-    </GameShell>
+    </GameScreen>
   );
 }

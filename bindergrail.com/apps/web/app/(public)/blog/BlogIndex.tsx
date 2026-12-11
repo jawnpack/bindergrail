@@ -1,68 +1,43 @@
-"use client";
-
-import { useState, useMemo, type ReactNode } from "react";
-import type { PostMeta } from "@/lib/posts";
 import Container from "@/components/ui/Container";
-import Card from "@/components/ui/Card";
-import FilterGroup from "@/components/ui/FilterGroup";
+import ArticleIndex from "@/components/journal/ArticleIndex";
+import TagFilter from "@/components/journal/TagFilter";
+import type { IndexEntry } from "@/components/journal/ArticleRow";
 
 const TAGS = ["All", "Market", "Advice"] as const;
+type Tag = (typeof TAGS)[number];
 
-function formatDate(d: string) {
-  return new Date(d).toLocaleDateString("en-US", {
-    month: "long",
-    day: "numeric",
-    year: "numeric",
-  });
-}
-
-export default function BlogIndex({ posts, banner }: { posts: PostMeta[]; banner?: ReactNode }) {
-  const [activeTag, setActiveTag] = useState<(typeof TAGS)[number]>("All");
-
-  const filtered = useMemo(
-    () => (activeTag === "All" ? posts : posts.filter((p) => p.tag === activeTag)),
-    [posts, activeTag]
-  );
+// /blog body (Reader template, index): title block, then the hairline list.
+// Server component: every row and link is in the HTML; TagFilter is the one
+// client leaf and only toggles visibility.
+export default function BlogIndex({ entries }: { entries: IndexEntry[] }) {
+  const counts = Object.fromEntries(
+    TAGS.map((t) => [t, t === "All" ? entries.length : entries.filter((e) => e.tag === t).length])
+  ) as Record<Tag, number>;
 
   return (
-    <div className="flex-1 bg-bg pt-(--section-y-tight) pb-(--section-y)">
-      <Container width="content">
-        <h1 className="mb-8 text-title-l text-fg">All posts</h1>
+    <div className="flex-1 pt-(--section-y-tight) pb-(--section-y)">
+      <Container width="wide">
+        <header className="mb-(--space-8) max-w-measure">
+          {/* {{index.kicker}} max 30 */}
+          <p className="mb-(--space-4) font-mono text-caps uppercase text-fg-muted">
+            Binder Grail guides
+          </p>
+          {/* {{index.h1}} max 24 */}
+          <h1 className="text-title-l text-balance text-fg">Guides</h1>
+          {/* {{index.lead}} max 140 */}
+          <p className="mt-(--space-5) text-lead text-pretty text-fg-muted">
+            Pokémon TCG guides on sealed product, grading, print cycles and set releases.
+          </p>
+        </header>
 
-        <FilterGroup
+        <TagFilter
           options={TAGS}
-          value={activeTag}
-          onChange={setActiveTag}
-          label="Filter posts by topic"
-          className="mb-10"
-        />
-
-        {banner && <div className="mb-8">{banner}</div>}
-
-        <ul className="grid grid-cols-1 gap-5 md:grid-cols-2">
-          {filtered.map((post) => (
-            <li key={post.slug}>
-              <Card href={`/blog/${post.slug}`} className="flex h-full flex-col p-6">
-                <span className="mb-3 flex items-center gap-4">
-                  <span
-                    className={`font-mono text-caps uppercase ${post.tag === "Market" ? "text-accent-text" : "text-fg-muted"}`}
-                  >
-                    {post.tag}
-                  </span>
-                  <time dateTime={post.date} className="figures text-meta text-fg-muted">
-                    {formatDate(post.date)}
-                  </time>
-                </span>
-                <h2 className="text-title-s text-balance text-fg">
-                  <span className="link-underline">{post.title}</span>
-                </h2>
-                <p className="mt-3 max-w-measure-card text-meta text-pretty text-fg-muted">
-                  {post.description}
-                </p>
-              </Card>
-            </li>
-          ))}
-        </ul>
+          counts={counts}
+          label="Filter guides by topic"
+          noun={{ one: "guide", many: "guides" }}
+        >
+          <ArticleIndex entries={entries} />
+        </TagFilter>
       </Container>
     </div>
   );

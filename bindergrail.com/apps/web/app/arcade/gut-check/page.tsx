@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
-import { dailySeed, puzzleLabel } from "@/lib/arcade/dailySeed";
 import { getTodayPlay } from "@/lib/arcade/gutcheck/queries";
-import GameShell from "@/components/arcade/GameShell";
-import ComingSoonScreen from "@/components/arcade/ComingSoonScreen";
-import CardFrame from "@/components/arcade/CardFrame";
-import GutCheckGame from "@/components/arcade/gutcheck/GutCheckGame";
+import Band from "@/components/ui/Band";
+import Container from "@/components/ui/Container";
+import GameScreen from "@/components/games/GameScreen";
+import ComingSoonPanel from "@/components/games/ComingSoonPanel";
+import GutCheckGame from "@/components/games/gut-check/GutCheckGame";
+import GradePreview from "@/components/games/gut-check/GradePreview";
 import JsonLd from "@/components/JsonLd";
 
 export const metadata: Metadata = {
@@ -22,16 +23,17 @@ export const metadata: Metadata = {
   },
 };
 
+// {{gutcheck.rules.*}} max 70 each · {{game.keys.*}} action max 24
 const HOW_TO_PLAY = [
-  "Study the card — front, back and the condition notes.",
+  "Study the front, the back, and the condition notes.",
   "Call the grade from 1 to 10.",
   "Reveal the confirmed grade and the clues behind it.",
 ];
 
 const KEYS = [
   { key: "1-0", action: "Call the grade" },
-  { key: "ENTER", action: "Lock in / next" },
-  { key: "ESC", action: "Back to lobby" },
+  { key: "Enter", action: "Lock in, next card" },
+  { key: "Esc", action: "Back to games" },
 ];
 
 // ISR: today's frozen daily is public data; regenerate every 5 minutes so the
@@ -39,15 +41,20 @@ const KEYS = [
 export const revalidate = 300;
 
 export default async function GutCheckPage() {
-  const { number } = dailySeed();
   const play = await getTodayPlay();
 
   return (
     <>
-      <GameShell
+      {/* {{gutcheck.kicker}} max 28 · {{gutcheck.h1}} max 40 · {{gutcheck.lead}} max 120 */}
+      <GameScreen
         id="gut-check"
-        title="GUT CHECK"
-        accent="gold"
+        kicker="Gut Check"
+        title="Can you guess the PSA grade?"
+        lead={
+          play
+            ? "Five graded cards a day, shown raw. Call each grade, then see what the graders saw."
+            : "Coming soon: five graded cards a day, shown raw. Call each grade, then see what the graders saw."
+        }
         howToPlay={HOW_TO_PLAY}
         keys={KEYS}
       >
@@ -59,52 +66,69 @@ export default async function GutCheckPage() {
             mode="daily"
           />
         ) : (
-          <ComingSoonScreen
-            title="GUT CHECK"
-            accent="gold"
-            tagline={`Daily ${puzzleLabel(number)} · 5 cards`}
-            howToPlay={HOW_TO_PLAY}
-            hero={<CardFrame rarity="grail" size="lg" insets={{ l: 20, r: 8, t: 10, b: 10 }} />}
+          <ComingSoonPanel
+            name="Gut Check"
+            tagline="5 cards a day, when it opens"
+            preview={<GradePreview />}
           />
         )}
-      </GameShell>
+      </GameScreen>
 
-      {/* Crawlable SEO content — real HTML, not canvas. */}
-      <section className="mx-auto max-w-[760px] px-6 py-12">
-        <h1 className="m-0 font-display text-arc-18 leading-[1.5] text-amber-bright [text-shadow:4px_4px_0_var(--color-amber)]">
-          Can You Guess the PSA Grade? | Gut Check
-        </h1>
-        <p className="mt-5 font-body text-arc-18 leading-[1.6] text-cream-100">
-          Gut Check is a daily game for Pokémon collectors who want to get better at
-          reading card condition. Each day you get five real, already-graded cards.
-          Study the photos and the condition notes, predict the PSA grade, then see
-          the confirmed grade and a short explanation of the visible clues — centering,
-          corners, edges, surface and whitening.
-        </p>
-        <h2 className="mt-8 font-display text-arc-12 text-cream-100">HOW IT WORKS</h2>
-        <ol className="mt-3 flex list-decimal flex-col gap-2 pl-6 font-body text-arc-16 leading-[1.5]">
-          <li>Everyone gets the same five cards each day (resets at midnight ET).</li>
-          <li>Call each grade from 1 to 10, with an optional confidence.</li>
-          <li>
-            Reveal the confirmed grade, how far off you were, and the clues behind it.
-          </li>
-          <li>Share your result as a grid: 🟩 exact, 🟨 within one, 🟥 further off.</li>
-        </ol>
-        <h2 className="mt-8 font-display text-arc-12 text-cream-100">
-          WHAT MOVES A GRADE
-        </h2>
-        <p className="mt-3 font-body text-arc-16 leading-[1.6] text-cream-100">
-          Graders weigh centering, corner sharpness, edge wear, surface scratches and
-          print lines together — no single flaw decides a grade on its own. Gut Check
-          is a skill and education game built on known graded examples; it won&apos;t
-          tell you what an ungraded card will grade.
-        </p>
-        <p className="mt-6 font-body text-arc-14 leading-[1.6] text-cream-400">
-          Binder Grail is not affiliated with, endorsed by, or a partner of PSA.
-          &ldquo;PSA grade&rdquo; refers to the grade PSA already assigned to the real
-          example shown.
-        </p>
-      </section>
+      {/* Crawlable content, real HTML. {{gutcheck.about.*}}: h2 max 40, paragraphs max 420. */}
+      <Band labelledBy="gut-check-about">
+        <Container width="measure" className="flex flex-col gap-10">
+          <section>
+            <h2 id="gut-check-about" className="text-title-m text-fg">
+              About Gut Check
+            </h2>
+            <p className="mt-4 text-body text-pretty text-fg">
+              Gut Check is a daily game for Pokémon collectors who want to get better at reading
+              card condition. Each day you get five real, already-graded cards. Study the photos
+              and the condition notes, predict the PSA grade, then see the confirmed grade and a
+              short explanation of the visible clues: centering, corners, edges, surface, and
+              whitening.
+            </p>
+          </section>
+          <section aria-labelledby="gut-check-how">
+            <h2 id="gut-check-how" className="font-mono text-caps uppercase text-fg-muted">
+              How it works
+            </h2>
+            <ol className="mt-3 border-b border-line">
+              {[
+                "Everyone gets the same five cards each day (resets at midnight ET).",
+                "Call each grade from 1 to 10, with an optional confidence.",
+                "Reveal the confirmed grade, how far off you were, and the clues behind it.",
+                "Share your result as a grid of squares: exact, within one, or further off.",
+              ].map((step, i) => (
+                <li
+                  key={step}
+                  className="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-2 border-t border-line py-3 text-ui text-fg"
+                >
+                  <span aria-hidden="true" className="figures font-mono text-meta text-fg-muted">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <span className="text-pretty">{step}</span>
+                </li>
+              ))}
+            </ol>
+          </section>
+          <section aria-labelledby="gut-check-grade">
+            <h2 id="gut-check-grade" className="font-mono text-caps uppercase text-fg-muted">
+              What moves a grade
+            </h2>
+            <p className="mt-3 text-body text-pretty text-fg">
+              Graders weigh centering, corner sharpness, edge wear, surface scratches and print
+              lines together. No single flaw decides a grade on its own. Gut Check is a skill and
+              education game built on known graded examples; it won&apos;t tell you what an
+              ungraded card will grade.
+            </p>
+            <p className="mt-6 border-t border-line pt-4 text-meta text-fg-muted">
+              Binder Grail is not affiliated with, endorsed by, or a partner of PSA. &ldquo;PSA
+              grade&rdquo; refers to the grade PSA already assigned to the real example shown.
+            </p>
+          </section>
+        </Container>
+      </Band>
 
       <JsonLd
         data={{

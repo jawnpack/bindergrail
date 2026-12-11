@@ -5,7 +5,10 @@ import Button from "@/components/ui/Button";
 import { fieldClass, fieldLabelClass, fieldErrorClass, fieldSuccessClass } from "@/components/ui/field";
 
 // The one interactive leaf on /upgrade. Posts { email, utmSource } to
-// /api/subscribe (contract: backend audit section 1). Strings are copy slots.
+// /api/subscribe (contract: backend audit section 1). Stacked field and
+// full-width button: it sits in the hero WaitlistPanel (cols 9 to 12).
+// Strings are copy slots: form.label (24), field.placeholder (24),
+// form.button idle/busy (20/16), form.success (90), form.error (90).
 export default function PremiumWaitlistForm() {
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
@@ -39,11 +42,11 @@ export default function PremiumWaitlistForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="flex max-w-measure-lead flex-col gap-2">
+    <form onSubmit={handleSubmit} className="flex flex-col gap-(--space-2)">
       <label htmlFor="premium-email" className={fieldLabelClass}>
         Email address
       </label>
-      <div className="flex flex-col gap-3 sm:flex-row sm:gap-2">
+      <div className="flex flex-col gap-(--space-3)">
         <input
           id="premium-email"
           type="email"
@@ -54,9 +57,9 @@ export default function PremiumWaitlistForm() {
           required
           aria-invalid={status === "error" ? true : undefined}
           aria-describedby={status === "error" ? "premium-email-error" : undefined}
-          className={`${fieldClass} sm:flex-1`}
+          className={fieldClass}
         />
-        <Button type="submit" variant="primary" disabled={status === "loading"} className="whitespace-nowrap">
+        <Button type="submit" variant="primary" disabled={status === "loading"} className="w-full">
           {status === "loading" ? "Joining…" : "Join the waitlist"}
         </Button>
       </div>

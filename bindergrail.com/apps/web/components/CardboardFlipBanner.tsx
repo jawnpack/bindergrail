@@ -9,6 +9,10 @@ import Button from "@/components/ui/Button";
 // cash and three prices) as the one visual. The game is static HTML served by
 // a rewrite, so links are plain <a> (Button and SmartLink handle /games/*).
 // Copy strings are placeholders kept from the previous banner (copywriter).
+// Slots: {{flip.kicker}} 28 · {{flip.title}} 20 · {{flip.body}} 160 ·
+// {{flip.meta}} x3 22 · {{flip.cta}} 18 · {{flip.strip.label}} 12 ·
+// {{flip.strip.line}} 110 · {{flip.strip.cta}} 18. Section label is "Games"
+// (revamp decision 2); the panel figures are illustrative, aria-hidden.
 const GAME_URL = "/games/thecardboardflip";
 
 type Variant = "feature" | "strip";
@@ -28,7 +32,7 @@ function Feature() {
     <Band rhythm="tight" labelledBy="flip-title">
       <Container width="content" className="grid items-center gap-10 md:grid-cols-12">
         <div className="md:col-span-6">
-          <Kicker className="mb-4">Arcade · Free game</Kicker>
+          <Kicker className="mb-4">Games · Free game</Kicker>
           <h2 id="flip-title" className="mb-5 text-title-m text-fg">
             The Cardboard Flip
           </h2>
@@ -42,7 +46,7 @@ function Feature() {
             items={[
               { value: "Plays in your browser" },
               { value: "No sign-up" },
-              { value: "~10 min a run" },
+              { value: "About 10 minutes a run" },
             ]}
           />
           <Button href={GAME_URL} variant="quiet" className="text-accent-text">
@@ -83,7 +87,7 @@ function Strip() {
       className="group block rounded-2 border border-line px-5 py-4 transition-[border-color] duration-(--motion-fast) ease-system hover:border-line-strong"
     >
       <span className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:gap-5">
-        <span className="shrink-0 font-mono text-caps uppercase text-fg-muted">Arcade</span>
+        <span className="shrink-0 font-mono text-caps uppercase text-fg-muted">Games</span>
         <span className="flex-1 text-meta text-fg">
           <span className="font-medium">The Cardboard Flip.</span>{" "}
           <span className="text-fg-muted">

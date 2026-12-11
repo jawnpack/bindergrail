@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { getAllPosts } from "@/lib/posts";
+import { getAllPosts, getPostBySlug } from "@/lib/posts";
 import BlogIndex from "./BlogIndex";
-import CardboardFlipBanner from "@/components/CardboardFlipBanner";
 import JsonLd from "@/components/JsonLd";
+import { readingMinutes } from "@/components/journal/text";
 import { buildBlogIndexJsonLd } from "@/lib/seo/blog-index";
 
 const TITLE = "Pokémon TCG Guides: Collecting, Grading and Sealed Product";
@@ -36,12 +36,16 @@ export const metadata: Metadata = {
 
 export default function BlogPage() {
   const posts = getAllPosts();
+  const entries = posts.map((p) => ({
+    ...p,
+    minutes: readingMinutes(getPostBySlug(p.slug)?.content ?? ""),
+  }));
   return (
     <>
       <JsonLd
         data={buildBlogIndexJsonLd(posts, { name: TITLE, description: DESC })}
       />
-      <BlogIndex posts={posts} banner={<CardboardFlipBanner />} />
+      <BlogIndex entries={entries} />
     </>
   );
 }

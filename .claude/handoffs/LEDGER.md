@@ -33,3 +33,9 @@ Oldest first: append new rows at the bottom of the table. Append a row when you 
 | 2026-12-11 | 2026-12-11-pm-web-account-signin.backend-spec | backend-spec | backend-developer → main-session | draft (stub, not built) |
 | 2026-12-11 | 2026-12-11-revamp-shell-and-kit.design-spec | design-spec + code (tokens, shell, kit) | frontend-design → main-session | ready (tsc, lint, build, contrast clean; not committed) |
 | 2026-12-11 | design-system | design-spec | frontend-design → main-session | ready (phase 2 changelog, 140-pair proof) |
+| 2026-12-11 | 2026-12-11-revamp-c5-origins.design-spec | design-spec + code (origins single focus) | frontend-design → copywriter | ready (tsc clean for C5 files, eslint 0, contrast 0 failures; not committed) |
+| 2026-12-11 | 2026-12-11-revamp-c4-pocket-money.design-spec | design-spec | frontend-design → copywriter | ready |
+| 2026-12-11 | 2026-12-11-revamp-c2-blog.design-spec | design-spec + code (blog Reader template) | frontend-design → copywriter | ready (tsc 0, eslint 0 on C2 files, browser 375/768/1024/1440; no build per lane rules; not committed) |
+| 2026-12-11 | 2026-12-11-revamp-c1-hub.design-spec | design-spec + code (hub index: home, about, upgrade) | frontend-design → copywriter | ready (tsc 0, eslint 0 on lane files, 375/768/1024/1440 checked; not committed) |
+| 2026-12-11 | 2026-12-11-revamp-c3-newsletter.design-spec | design-spec | frontend-design → copywriter | ready |
+| 2026-12-11 | 2026-12-11-revamp-d-games.design-spec | design-spec | frontend-design → main-session | ready |

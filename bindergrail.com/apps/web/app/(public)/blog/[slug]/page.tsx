@@ -1,17 +1,16 @@
-import { Children, isValidElement } from "react";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import Image from "next/image";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import { getAllPosts, getPostBySlug } from "@/lib/posts";
-import { BLOG_IMAGE_DIMENSIONS } from "@/lib/blog-images";
-import Band from "@/components/ui/Band";
-import SectionHeader from "@/components/ui/SectionHeader";
-import PullQuote from "@/components/PullQuote";
-import SignUpForm from "@/components/SignUpForm";
-import CardboardFlipBanner from "@/components/CardboardFlipBanner";
 import ArticleHero from "@/components/ArticleHero";
 import JsonLd from "@/components/JsonLd";
+import { quietLinkClass } from "@/components/ui/link";
+import Outline from "@/components/journal/Outline";
+import RelatedReading from "@/components/journal/RelatedReading";
+import NewsletterSignup from "@/components/journal/NewsletterSignup";
+import { mdxComponents } from "@/components/journal/mdx-components";
+import { relatedPosts } from "@/components/journal/related";
+import { extractOutline, formatDate, readingMinutes } from "@/components/journal/text";
 import type { Metadata } from "next";
 
 export async function generateStaticParams() {
@@ -46,129 +45,6 @@ export async function generateMetadata({
     },
     twitter: { card: "summary_large_image", images: [ogImage] },
   };
-}
-
-type Kids = { children?: React.ReactNode };
-
-// Plain text of a node, for spotting run-in heads.
-function textOf(node: React.ReactNode): string {
-  if (typeof node === "string" || typeof node === "number") return String(node);
-  if (Array.isArray(node)) return node.map(textOf).join("");
-  if (isValidElement<Kids>(node)) return textOf(node.props.children);
-  return "";
-}
-
-// A run-in head is a paragraph that opens with a short bold phrase ending in
-// "." or ":" ("**Phase 1: Initial release.** The first wave…"). It's set as an amber
-// small-caps label over a hairline, so a run of them reads as a printed list.
-function RunInStrong({ children }: Kids) {
-  return (
-    <strong className="mb-1 block font-mono text-caps uppercase text-accent-text">{children}</strong>
-  );
-}
-
-function Strong({ children }: Kids) {
-  return <strong className="font-medium">{children}</strong>;
-}
-
-// Only short phrases qualify: a whole bold sentence set in caps would be hard
-// to read, so it stays ordinary bold.
-const RUN_IN_MAX = 56;
-
-function isRunIn(children: React.ReactNode) {
-  const first = Children.toArray(children)[0];
-  if (!isValidElement<Kids>(first) || first.type !== Strong) return false;
-  const text = textOf(first.props.children).trim();
-  return /[.:]$/.test(text) && text.length <= RUN_IN_MAX;
-}
-
-// Article body: 17px / 1.7 at a ≤68ch measure, H2s at display-m with s-8 above.
-const mdxComponents = {
-  h2: ({ children }: Kids) => (
-    <h2 className="mt-(--space-8) mb-(--space-4) text-title-m text-balance text-fg">
-      {children}
-    </h2>
-  ),
-  h3: ({ children }: Kids) => (
-    <h3 className="mt-(--space-7) mb-(--space-3) text-title-s text-balance text-fg">
-      {children}
-    </h3>
-  ),
-  p: ({ children }: Kids) => {
-    if (isRunIn(children)) {
-      const [first, ...rest] = Children.toArray(children);
-      return (
-        <p className="mb-6 border-t border-line pt-4 text-body text-pretty text-fg">
-          {isValidElement<Kids>(first) ? (
-            <RunInStrong>{textOf(first.props.children).trim().replace(/[.:]$/, "")}</RunInStrong>
-          ) : null}
-          {rest}
-        </p>
-      );
-    }
-    return <p className="mb-6 text-body text-pretty text-fg">{children}</p>;
-  },
-  strong: Strong,
-  a: ({ href, children }: Kids & { href?: string }) => (
-    <a
-      href={href}
-      className="text-accent-text underline decoration-1 underline-offset-3 hover:text-fg"
-    >
-      {children}
-    </a>
-  ),
-  ul: ({ children }: Kids) => (
-    <ul className="my-6 ml-5 list-disc space-y-2 text-body marker:text-fg-muted">{children}</ul>
-  ),
-  ol: ({ children }: Kids) => (
-    <ol className="figures my-6 ml-5 list-decimal space-y-2 text-body marker:text-fg-muted">
-      {children}
-    </ol>
-  ),
-  li: ({ children }: Kids) => <li className="pl-1 text-pretty">{children}</li>,
-  blockquote: ({ children }: Kids) => (
-    <blockquote className="my-8 border-l-2 border-accent pl-5 text-fg-muted">
-      {children}
-    </blockquote>
-  ),
-  hr: () => <hr className="my-(--space-7) border-line" />,
-  img: ({ src, alt }: { src?: string; alt?: string }) => {
-    const dims = src ? BLOG_IMAGE_DIMENSIONS[src] : undefined;
-    return (
-      <span className="my-8 block overflow-hidden rounded-2 border border-line">
-        {src && dims ? (
-          <Image
-            src={src}
-            alt={alt || "Pokémon TCG blog image"}
-            width={dims.width}
-            height={dims.height}
-            sizes="(max-width: 720px) 100vw, 672px"
-            className="block h-auto w-full"
-          />
-        ) : (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            src={src}
-            alt={alt || "Pokémon TCG blog image"}
-            loading="lazy"
-            decoding="async"
-            className="block h-auto w-full object-contain"
-          />
-        )}
-      </span>
-    );
-  },
-  PullQuote,
-};
-
-// ~230 words a minute, MDX/markdown syntax stripped first.
-function readingMinutes(source: string) {
-  const words = source
-    .replace(/<[^>]+>/g, " ")
-    .replace(/[#*_>`\[\]()!-]/g, " ")
-    .split(/\s+/)
-    .filter(Boolean).length;
-  return Math.max(1, Math.round(words / 230));
 }
 
 export default async function BlogPostPage({
@@ -221,71 +97,64 @@ export default async function BlogPostPage({
     },
   ];
 
-  const longDate = (d: string, opts: Intl.DateTimeFormatOptions) =>
-    new Date(d).toLocaleDateString("en-US", opts);
+  const outline = extractOutline(content);
+  const related = relatedPosts(getAllPosts(), slug);
+  const updatedLabel = meta.updated
+    ? new Date(`${meta.updated}T00:00:00Z`).toLocaleDateString("en-US", {
+        month: "short",
+        year: "numeric",
+        timeZone: "UTC",
+      })
+    : null;
 
   return (
     <>
       <JsonLd data={jsonLd} />
-      <div className="flex-1 bg-bg px-(--gutter) pt-8 pb-(--section-y-tight) md:pt-12">
-        <div className="mx-auto max-w-prose">
-          <Link
-            href="/blog"
-            className="mb-8 inline-flex min-h-11 items-center gap-2 text-meta text-fg-muted hover:text-fg"
-          >
-            <span aria-hidden="true">←</span> <span className="link-underline">All posts</span>
-          </Link>
+      <div className="flex-1 px-(--gutter) pt-(--space-6) pb-(--section-y) md:pt-(--space-7)">
+        {/* Reader grid: one column at the measure; at 1280px+ the outline
+            takes the left margin and the column stays centred. */}
+        <div className="mx-auto max-w-measure xl:grid xl:max-w-wide xl:grid-cols-[minmax(0,1fr)_minmax(0,var(--measure))_minmax(0,1fr)] xl:gap-x-(--space-8)">
+          <div className="xl:col-start-2">
+            <Link href="/blog" className={`${quietLinkClass} mb-(--space-6) font-mono`}>
+              <span aria-hidden="true">←</span>
+              {/* {{article.backLink}} max 16 */}
+              <span className="link-underline">All guides</span>
+            </Link>
 
-          <ArticleHero
-            title={meta.title}
-            tag={meta.tag}
-            lede={meta.description}
-            dateTime={meta.date}
-            readingMinutes={readingMinutes(content)}
-            date={
-              longDate(meta.date, { month: "long", day: "numeric", year: "numeric" }) +
-              (meta.updated
-                ? ` · Updated ${longDate(meta.updated, { month: "long", year: "numeric" })}`
-                : "")
-            }
-          />
+            <ArticleHero
+              title={meta.title}
+              lede={meta.description}
+              image={meta.image ? { src: meta.image, alt: meta.title } : undefined}
+              meta={[
+                { label: "Published", value: formatDate(meta.date), dateTime: meta.date },
+                ...(meta.updated && updatedLabel
+                  ? [{ label: "Updated", value: `Updated ${updatedLabel}`, dateTime: meta.updated }]
+                  : []),
+                { label: "Reading time", value: `${readingMinutes(content)} min read` },
+                { label: "Tag", value: meta.tag },
+              ]}
+            />
 
-          {meta.image && (
-            <div className="mb-10 overflow-hidden rounded-2 border border-line">
-              <Image
-                src={meta.image}
-                alt={meta.title}
-                width={680}
-                height={340}
-                className="h-auto w-full object-cover"
-              />
+            <article className="[&>h2:first-child]:mt-0">
+              <MDXRemote source={content} components={mdxComponents} />
+            </article>
+
+            <div className="mt-(--space-9)">
+              <RelatedReading posts={related} />
+              <NewsletterSignup />
             </div>
-          )}
-
-          <article className="max-w-measure [&>h2:first-child]:mt-0">
-            <MDXRemote source={content} components={mdxComponents} />
-          </article>
-
-          <div className="mt-12">
-            <CardboardFlipBanner />
           </div>
+
+          {outline.length > 1 ? (
+            <aside className="hidden xl:col-start-1 xl:row-start-1 xl:block xl:justify-self-end">
+              <div className="sticky top-(--space-8) mt-(--space-10) w-60">
+                {/* {{article.outline.label}} max 20 */}
+                <Outline items={outline} label="On this page" />
+              </div>
+            </aside>
+          ) : null}
         </div>
       </div>
-
-      <Band rhythm="tight" labelledBy="cta-title">
-        <div className="mx-auto max-w-prose px-(--gutter) md:px-0">
-          <SectionHeader
-            id="cta-title"
-            size="m"
-            kicker="Binder Grail"
-            title="Enjoyed this? Get the next one in your inbox."
-            lead="Create a free account to unlock the full archive and stay in the loop."
-          />
-          <div className="mt-6">
-            <SignUpForm />
-          </div>
-        </div>
-      </Band>
     </>
   );
 }

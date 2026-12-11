@@ -2,8 +2,6 @@
 @plugin "@tailwindcss/typography";
 /* Must stay first: clears Tailwind's default text scale. */
 @import "./theme-reset.css";
-/* Delete with phase E (arcade migrated). Nothing new may use it. */
-@import "./legacy.css";
 /* Long-form HTML (Beehiiv issues). Journal lane owns it. */
 @import "./prose.css";
 

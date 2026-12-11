@@ -1,10 +1,7 @@
 import type { Metadata } from "next";
 import { createClient } from "@/lib/supabase/server";
 import { getIssues } from "@/lib/beehiiv";
-import Band from "@/components/ui/Band";
-import Container from "@/components/ui/Container";
-import SectionHeader from "@/components/ui/SectionHeader";
-import NewsletterArchive from "./NewsletterArchive";
+import ArchiveView from "@/components/newsletter/ArchiveView";
 
 export const metadata: Metadata = {
   title: "Common Rare newsletter archive: Pokémon TCG analysis",
@@ -14,6 +11,8 @@ export const metadata: Metadata = {
 
 export const dynamic = "force-dynamic";
 
+// Data only: the issue list and whether the reader is signed in. Layout,
+// ledger and gate live in components/newsletter (Ledger template).
 export default async function NewsletterPage() {
   const [supabase, issues] = await Promise.all([
     createClient(),
@@ -24,28 +23,5 @@ export default async function NewsletterPage() {
     data: { user },
   } = await supabase.auth.getUser();
 
-  const isLoggedIn = Boolean(user);
-
-  return (
-    <>
-      <Band rule={false} rhythm="tight">
-        <Container width="content">
-          <SectionHeader
-            as="h1"
-            size="display"
-            kicker="Common Rare · Issue archive"
-            title={
-              <>
-                Every <em className="not-italic text-accent-text">issue,</em> one place.
-              </>
-            }
-            lead="Pokémon TCG market analysis and collecting strategy for collectors on a budget. Every issue is free to read with an account."
-          />
-        </Container>
-      </Band>
-
-      {/* ── Archive body ────────────────────────────────────────── */}
-      <NewsletterArchive issues={issues} isLoggedIn={isLoggedIn} />
-    </>
-  );
+  return <ArchiveView issues={issues} isLoggedIn={Boolean(user)} />;
 }

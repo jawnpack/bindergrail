@@ -1,29 +1,35 @@
-import Kicker from "@/components/ui/Kicker";
+import Image from "next/image";
+import MetaRow, { type Meta } from "@/components/ui/MetaRow";
 
 type Props = {
   title: string;
-  tag: string;
-  date: string;
-  dateTime: string;
-  readingMinutes: number;
+  meta: Meta[];
   lede?: string;
+  image?: { src: string; alt: string };
 };
 
-// The article title block, set like a printed page: kicker, headline, lede,
-// a meta line, and a hairline rule beneath that hands off to the body.
-export default function ArticleHero({ title, tag, date, dateTime, readingMinutes, lede }: Props) {
+// Article head (Reader template): h1, one mono meta line directly under it,
+// the lede, an optional hero image, then a hairline that hands off to the
+// body. The image is the LCP element when present, so it is preloaded.
+export default function ArticleHero({ title, meta, lede, image }: Props) {
   return (
-    <header className="mb-10 border-b border-line pb-8">
-      <Kicker className="mb-4">{tag}</Kicker>
+    <header className="mb-(--space-7) border-b border-line pb-(--space-7)">
       <h1 className="text-title-l text-balance text-fg">{title}</h1>
-      {lede ? (
-        <p className="mt-5 max-w-measure text-lead text-pretty text-fg-muted">{lede}</p>
+      <MetaRow items={meta} className="mt-(--space-4)" />
+      {lede ? <p className="mt-(--space-6) text-lead text-pretty text-fg-muted">{lede}</p> : null}
+      {image ? (
+        <div className="mt-(--space-7) overflow-hidden rounded-2 border border-line">
+          <Image
+            src={image.src}
+            alt={image.alt}
+            width={1104}
+            height={552}
+            preload
+            sizes="(max-width: 600px) 100vw, 552px"
+            className="block h-auto w-full object-cover"
+          />
+        </div>
       ) : null}
-      <p className="figures mt-6 text-meta text-fg-muted">
-        <time dateTime={dateTime}>{date}</time>
-        <span aria-hidden="true" className="mx-2">·</span>
-        {readingMinutes} min read
-      </p>
     </header>
   );
 }
