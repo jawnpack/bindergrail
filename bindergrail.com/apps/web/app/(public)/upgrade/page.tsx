@@ -9,16 +9,16 @@ import Button from "@/components/ui/Button";
 import { inputClass, successClass, errorClass } from "@/components/ui/field";
 const FEATURES = [
   {
-    title: "Full Sleeper List",
-    desc: "10 undervalued cards per week with PSA pop and price vs historical high data.",
+    title: "The full Sleeper List",
+    desc: "Overlooked cards each week, with PSA population and price against the historical high.",
   },
   {
-    title: "Premium market alerts",
-    desc: "Buying windows and restock signals — delivered when timing matters.",
+    title: "Market alerts",
+    desc: "Restocks and sharp price moves, sent when they happen.",
   },
   {
-    title: "Everything in the free newsletter, plus the alpha",
-    desc: "All regular Common Rare issues plus the premium layer on top.",
+    title: "Every free issue, too",
+    desc: "All regular Common Rare issues, with the premium layer on top.",
   },
 ];
 
@@ -70,11 +70,11 @@ function WaitlistForm() {
         className={`${inputClass("ink")} sm:flex-1`}
       />
       <Button type="submit" variant="primary" disabled={status === "loading"} className="whitespace-nowrap">
-        {status === "loading" ? "Joining…" : "Notify me"}
+        {status === "loading" ? "Joining…" : "Join the waitlist"}
       </Button>
       {status === "error" && (
         <p role="alert" className={`${errorClass("ink")} w-full`}>
-          Something went wrong. Please try again.
+          That didn&apos;t go through. Try again in a minute.
         </p>
       )}
     </form>
@@ -92,12 +92,14 @@ export default function UpgradePage() {
           <h1 className="font-serif text-display-xl text-on-ink">
             Common Rare <em className="text-amber-bright">Premium</em>
           </h1>
-          <p className="mt-4 font-serif text-display-s text-on-ink-muted">Coming soon</p>
+          <p className="mt-4 font-serif text-display-s text-on-ink-muted">Not on sale yet</p>
           <p className="mt-4 max-w-measure-lead text-lead text-pretty text-on-ink-muted">
-            Exclusive sleeper card coverage, key buying moments, and market alerts — delivered every
-            week.
+            A deeper data layer on top of the free newsletter: the full Sleeper List, PSA population and
+            price history, and market alerts.
           </p>
-          <p className="mt-10 mb-4 text-ui font-medium text-on-ink">Get notified when premium launches</p>
+          <p className="mt-10 mb-4 text-ui font-medium text-on-ink">
+            Join the free waitlist. It also adds you to the Common Rare newsletter.
+          </p>
           <WaitlistForm />
         </Container>
       </Band>
@@ -105,7 +107,7 @@ export default function UpgradePage() {
       <Band surface="cream" labelledBy="included" className="flex-1">
         <Container width="content">
           <h2 id="included" className="mb-8 font-serif text-display-m text-on-cream">
-            What&apos;s included
+            What&apos;s planned
           </h2>
           <ol className="divide-y divide-cream-hairline border-y border-cream-hairline">
             {FEATURES.map((f, i) => (

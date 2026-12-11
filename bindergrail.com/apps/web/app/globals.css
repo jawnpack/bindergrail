@@ -384,6 +384,241 @@ html.reveal-ready [data-reveal]:not([data-revealed]) {
   to   { transform: translateX(-50%); }
 }
 
+/* ═══════════════════════════════════════════════════════════════════
+   DESIGN SYSTEM v2 (Dec 2026): minimal, techy, light.
+   Source of truth: .claude/handoffs/specs/design-system.md (values and
+   contrast proofs). Every name below is new and the semantic layer only
+   exists under [data-surface]. Migrated so far: account ((auth), (dashboard)).
+   Proof: node scripts/contrast.mjs (parses this block). The almanac tokens
+   above stay until each surface migrates, then they are deleted.
+   oklch() is allowed here and nowhere else.
+   ═══════════════════════════════════════════════════════════════════ */
+@layer base {
+  :root {
+    /* ---- Neutral ramp (cool graphite, h 255) ---- */
+    --neutral-0:   oklch(1 0 0);
+    --neutral-25:  oklch(0.988 0.002 255);
+    --neutral-50:  oklch(0.975 0.003 255);
+    --neutral-100: oklch(0.955 0.004 255);
+    --neutral-200: oklch(0.91 0.006 255);   /* hairline (decorative) */
+    --neutral-300: oklch(0.85 0.008 255);
+    --neutral-400: oklch(0.72 0.01 255);
+    --neutral-500: oklch(0.58 0.012 255);   /* UI boundary: 4.1:1 */
+    --neutral-600: oklch(0.49 0.012 255);   /* muted text: 6.0:1 */
+    --neutral-700: oklch(0.39 0.012 255);
+    --neutral-800: oklch(0.29 0.01 255);
+    --neutral-900: oklch(0.2 0.008 255);    /* text: 17.3:1 */
+    --neutral-950: oklch(0.15 0.006 255);
+
+    /* ---- Surface hue ramps: 50 ground, 100 raised/tint, 200 selection,
+            600 accent fill + focus ring, 700 accent text + hover ---- */
+    --cobalt-50:  oklch(0.985 0.006 255);
+    --cobalt-100: oklch(0.955 0.018 255);
+    --cobalt-200: oklch(0.9 0.04 255);
+    --cobalt-600: oklch(0.5 0.16 255);
+    --cobalt-700: oklch(0.43 0.135 255);
+
+    --vermilion-50:  oklch(0.985 0.006 40);
+    --vermilion-100: oklch(0.955 0.018 40);
+    --vermilion-200: oklch(0.9 0.04 40);
+    --vermilion-600: oklch(0.5 0.15 40);
+    --vermilion-700: oklch(0.43 0.13 40);
+
+    --violet-50:  oklch(0.985 0.006 315);
+    --violet-100: oklch(0.955 0.018 315);
+    --violet-200: oklch(0.9 0.04 315);
+    --violet-600: oklch(0.5 0.17 315);
+    --violet-700: oklch(0.43 0.15 315);
+
+    --emerald-50:  oklch(0.985 0.006 160);
+    --emerald-100: oklch(0.955 0.018 160);
+    --emerald-200: oklch(0.9 0.04 160);
+    --emerald-600: oklch(0.5 0.11 160);
+    --emerald-700: oklch(0.43 0.095 160);
+
+    --ochre-50:  oklch(0.985 0.006 80);
+    --ochre-100: oklch(0.955 0.018 80);
+    --ochre-200: oklch(0.9 0.04 80);
+    --ochre-600: oklch(0.5 0.1 80);
+    --ochre-700: oklch(0.43 0.085 80);
+
+    --rose-50:  oklch(0.985 0.006 15);
+    --rose-100: oklch(0.955 0.018 15);
+    --rose-200: oklch(0.9 0.04 15);
+    --rose-600: oklch(0.5 0.16 15);
+    --rose-700: oklch(0.43 0.14 15);
+
+    /* ---- Status (shared by every surface, text-safe on every ground) ---- */
+    --signal-green: oklch(0.48 0.11 150);
+    --signal-amber: oklch(0.5 0.11 60);
+    --signal-red: oklch(0.5 0.17 25);
+
+    /* ---- Elevation: overlays only (menus, dialogs). Nothing else. ---- */
+    --elevation-overlay: 0 12px 32px -16px oklch(0.2 0.008 255 / 0.18);
+
+    /* ---- Space (8pt; 4px half-step) ---- */
+    --space-1: 0.25rem;  --space-2: 0.5rem;  --space-3: 0.75rem;
+    --space-4: 1rem;     --space-5: 1.5rem;  --space-6: 2rem;
+    --space-7: 3rem;     --space-8: 4rem;    --space-9: 6rem;
+    --space-10: 8rem;    --space-11: 10rem;
+    --section-y:       clamp(4rem, 2rem + 8vw, 10rem);
+    --section-y-tight: clamp(2.5rem, 1.5rem + 4vw, 5rem);
+    --grid-cols: 12;
+    --grid-gap: clamp(1rem, 0.5rem + 1.6vw, 1.5rem);
+
+    /* ---- Radius (2 to 6px) ---- */
+    --round-1: 2px;  --round-2: 4px;  --round-3: 6px;
+
+    /* ---- Type: one sans, one mono, weights 400 and 500 only ---- */
+    /* --font-family-sans / -mono are declared under [data-surface], where
+       the next/font variables (--font-inter, --font-jetbrains-mono) exist.
+       Declared here on :root they would resolve to the fallback stack. */
+    --fw-regular: 400;
+    --fw-medium:  500;
+
+    --fs-label:   0.75rem;    /* 12px floor: mono caps labels, tags */
+    --fs-meta:    0.875rem;   /* 14px: dates, captions, table meta */
+    --fs-ui:      1rem;       /* 16px: interface default, inputs */
+    --fs-body:    1.0625rem;  /* 17px: long-form reading */
+    --fs-lead:    clamp(1.125rem, 1.05rem + 0.35vw, 1.25rem);
+    --fs-title-s: 1.25rem;
+    --fs-title-m: clamp(1.5rem, 1.3rem + 0.8vw, 1.875rem);
+    --fs-title-l: clamp(2rem, 1.55rem + 1.9vw, 2.875rem);
+    --fs-display: clamp(2.5rem, 1.6rem + 3.8vw, 4.25rem);
+
+    --lh-tight: 1.08;  --lh-snug: 1.25;  --lh-ui: 1.5;  --lh-body: 1.65;
+    --tracking-display: -0.025em;
+    --tracking-title:   -0.015em;
+    --tracking-caps:    0.06em;   /* mono uppercase labels */
+
+    /* ---- Motion: functional only ---- */
+    --motion-fast: 120ms;
+    --motion-base: 160ms;
+    --motion-slow: 200ms;
+    --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  }
+}
+
+/* ---- Semantic layer: components use only these. Unlayered on purpose,
+        so a surface's own --focus-ring wins over the almanac's inherited
+        one once a layout sets data-surface. ---- */
+[data-surface] {
+  --bg:           var(--hue-50);
+  --bg-raised:    var(--hue-100);
+  --bg-selected:  var(--hue-200);
+  --fg:           var(--neutral-900);
+  --fg-muted:     var(--neutral-600);
+  --line:         var(--neutral-200);   /* decorative hairline */
+  --line-strong:  var(--neutral-500);   /* input and control boundaries */
+  --accent:       var(--hue-600);
+  --accent-hover: var(--hue-700);
+  --accent-fg:    var(--neutral-0);
+  --accent-text:  var(--hue-700);
+  --accent-tint:  var(--hue-100);
+  --focus-ring:   var(--hue-600);
+  --status-ok:    var(--signal-green);
+  --status-warn:  var(--signal-amber);
+  --status-error: var(--signal-red);
+  /* The v2 faces (variables from app/fonts-system.ts systemFontClass, set
+     on the same wrapper). */
+  --font-family-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-family-mono: var(--font-jetbrains-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
+  font-family: var(--font-family-sans);
+  background-color: var(--bg);
+  color: var(--fg);
+}
+[data-surface] ::selection {
+  background-color: var(--bg-selected);
+}
+/* <strong> never falls back to the browser's 700. */
+[data-surface] :where(strong, b) {
+  font-weight: var(--fw-medium);
+}
+/* Surface remaps: --hue-* is a private alias, never used by components. */
+[data-surface="hub"],
+[data-surface="account"] {
+  --hue-50: var(--cobalt-50);  --hue-100: var(--cobalt-100);  --hue-200: var(--cobalt-200);
+  --hue-600: var(--cobalt-600); --hue-700: var(--cobalt-700);
+}
+[data-surface="journal"] {
+  /* Graphite ground; vermilion lives only in links and markers. */
+  --hue-50: var(--neutral-25);  --hue-100: var(--neutral-100);  --hue-200: var(--vermilion-200);
+  --hue-600: var(--vermilion-600); --hue-700: var(--vermilion-700);
+}
+[data-surface="newsletter"] {
+  --hue-50: var(--violet-50);  --hue-100: var(--violet-100);  --hue-200: var(--violet-200);
+  --hue-600: var(--violet-600); --hue-700: var(--violet-700);
+}
+[data-surface="pocket-money"] {
+  --hue-50: var(--emerald-50);  --hue-100: var(--emerald-100);  --hue-200: var(--emerald-200);
+  --hue-600: var(--emerald-600); --hue-700: var(--emerald-700);
+}
+[data-surface="origins"] {
+  --hue-50: var(--ochre-50);  --hue-100: var(--ochre-100);  --hue-200: var(--ochre-200);
+  --hue-600: var(--ochre-600); --hue-700: var(--ochre-700);
+}
+[data-surface="arcade"] {
+  --hue-50: var(--rose-50);  --hue-100: var(--rose-100);  --hue-200: var(--rose-200);
+  --hue-600: var(--rose-600); --hue-700: var(--rose-700);
+}
+
+/* Utilities for the v2 layer. All names are new (checked: unused today). */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-raised: var(--bg-raised);
+  --color-bg-selected: var(--bg-selected);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-fg: var(--accent-fg);
+  --color-accent-text: var(--accent-text);
+  --color-accent-tint: var(--accent-tint);
+  --color-focus-ring: var(--focus-ring);
+  --color-status-ok: var(--status-ok);
+  --color-status-warn: var(--status-warn);
+  --color-status-error: var(--status-error);
+
+  /* New sizes only. label/meta/ui/body keep the almanac utilities (same
+     px values); their weights drop to 400/500 at migration. */
+  --text-display: var(--fs-display);
+  --text-display--line-height: var(--lh-tight);
+  --text-display--letter-spacing: var(--tracking-display);
+  --text-display--font-weight: 400;
+  --text-title-l: var(--fs-title-l);
+  --text-title-l--line-height: 1.12;
+  --text-title-l--letter-spacing: var(--tracking-title);
+  --text-title-l--font-weight: 400;
+  --text-title-m: var(--fs-title-m);
+  --text-title-m--line-height: var(--lh-snug);
+  --text-title-m--letter-spacing: var(--tracking-title);
+  --text-title-m--font-weight: 500;
+  --text-title-s: var(--fs-title-s);
+  --text-title-s--line-height: 1.35;
+  --text-title-s--font-weight: 500;
+  /* Mono caps label: 12px floor, 500, open tracking. Pair with
+     font-mono uppercase. */
+  --text-caps: var(--fs-label);
+  --text-caps--line-height: 1.3;
+  --text-caps--letter-spacing: var(--tracking-caps);
+  --text-caps--font-weight: 500;
+
+  /* Tailwind's default mono stack is replaced by JetBrains Mono (unused
+     before v2; falls back to ui-monospace where the font is not loaded). */
+  --font-mono: var(--font-family-mono);
+
+  /* Narrow form column (account Form template). */
+  --container-form: 24rem;
+
+  --radius-1: var(--round-1);
+  --radius-2: var(--round-2);
+  --radius-3: var(--round-3);
+  --ease-system: var(--ease-standard);
+}
+/* ═══ end DESIGN SYSTEM v2 ═══════════════════════════════════════════ */
+
 /* ─── Reduced motion: everything off ─────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

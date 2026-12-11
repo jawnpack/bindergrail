@@ -7,8 +7,8 @@ import SectionHeader from "@/components/ui/SectionHeader";
 import NewsletterArchive from "./NewsletterArchive";
 
 export const metadata: Metadata = {
-  title: "Newsletter Archive",
-  description: "Every issue of Common Rare — Pokémon TCG market analysis and buying advice for frugal collectors.",
+  title: "Common Rare newsletter archive: Pokémon TCG analysis",
+  description: "Every issue of Common Rare in one place: Pokémon TCG market analysis and collecting strategy for budget-minded collectors, free to read with an account.",
   robots: { index: false, follow: false },
 };
 
@@ -40,7 +40,7 @@ export default async function NewsletterPage() {
                 Every <em className="text-amber-bright">issue,</em> one place.
               </>
             }
-            lead="Two issues every week — market analysis, buying advice, and restock alerts."
+            lead="Pokémon TCG market analysis and collecting strategy for collectors on a budget. Every issue is free to read with an account."
           />
         </Container>
       </Band>

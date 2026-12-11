@@ -6,7 +6,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL("https://bindergrail.com"),
   title: {
-    default: "Binder Grail — Pokémon TCG Market Analysis & Collecting",
+    default: "Binder Grail: Pokémon TCG Market Analysis and Collecting",
     template: "%s | Binder Grail",
   },
   description:
@@ -20,9 +20,6 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     site: "@bindergrail",
-  },
-  alternates: {
-    canonical: "https://bindergrail.com",
   },
 };
 

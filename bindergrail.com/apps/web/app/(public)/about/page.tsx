@@ -5,16 +5,16 @@ import Button from "@/components/ui/Button";
 import StatusBadge from "@/components/ui/StatusBadge";
 
 export const metadata: Metadata = {
-  title: "About Binder Grail",
+  title: "About Jon Paek: Pokémon TCG analysis for frugal collectors",
   description:
-    "A Pokémon TCG platform for collectors who have a life outside of buying and selling cards. Built by a collector, for collectors.",
+    "Over a decade in supply chain, applied to the Pokémon TCG. Who writes Binder Grail, why it exists, and the free newsletter and tools it offers collectors.",
   alternates: { canonical: "https://bindergrail.com/about" },
   openGraph: {
     type: "website",
     siteName: "Binder Grail",
     title: "About Binder Grail",
     description:
-      "A Pokémon TCG platform for collectors who have a life outside of buying and selling cards.",
+      "Who writes Binder Grail, why it exists, and the free Pokémon TCG newsletter and tools it offers collectors with a budget.",
     url: "https://bindergrail.com/about",
     images: [{ url: "/images/binder_grail_logo.png", width: 511, height: 234 }],
   },
@@ -23,19 +23,19 @@ export const metadata: Metadata = {
 
 const HERE = [
   {
-    name: "Common Rare — Free newsletter",
+    name: "Common Rare",
     badge: <StatusBadge status="live" label="Weekly" />,
-    body: "Market analysis and collecting strategy delivered weekly-ish. No spam, no hype, just the thinking.",
+    body: "Market analysis and collecting strategy, free every week. No spam, no hype.",
   },
   {
-    name: "Pocket Money — Live now",
+    name: "Pocket Money",
     badge: <StatusBadge status="live" />,
-    body: "A simple tool for managing your monthly collecting budget. Set a limit, log your pickups, and save toward your grail.",
+    body: "A free budget tracker for the hobby. Set a monthly limit, log what you spend, and save toward your grail. No bank linking, no ads.",
   },
   {
-    name: "Origins — Coming soon",
+    name: "Origins",
     badge: <StatusBadge status="soon" surface="parchment" />,
-    body: "A collection tracker for every card you own. Log condition, price paid, and see what your binder is worth.",
+    body: "A collection tracker in the works. Log every card, its condition and price paid, and see what your binder is worth.",
   },
 ];
 
@@ -46,7 +46,7 @@ export default function AboutPage() {
         <div className="mx-auto max-w-prose">
           <h1 className="font-serif text-display-l text-on-cream">About Binder Grail</h1>
           <p className="mt-4 max-w-measure-lead text-lead text-pretty text-on-cream-muted">
-            A Pokémon TCG platform for collectors who have a life outside of buying and selling cards.
+            Pokémon TCG analysis and tools for collectors with a real budget and a life outside the hobby.
           </p>
 
           <section aria-labelledby="author" className="mt-12 border-t border-cream-hairline pt-10">
@@ -55,16 +55,16 @@ export default function AboutPage() {
             </h2>
             <div className="max-w-measure space-y-5 text-body text-pretty text-on-cream">
               <p>
-                I spent over a decade working in supply chain and ERP — thinking about inventory cycles, demand signals, and the gap between what systems say and what markets do. That lens transfers surprisingly well to Pokémon TCG investing. Print cycles are supply chain problems. Secondary market pricing is demand signaling. Understanding when to hold and when to move is just applied logistics.
+                I spent over a decade in supply chain and ERP: inventory cycles, demand signals, and the gap between what systems say and what markets do. That lens fits the Pokémon TCG. Print cycles are supply problems. Secondary prices are demand signals. Knowing when to hold and when to sell is applied logistics.
               </p>
               <p>
-                I grew up with Pokémon and, like a lot of people my age, drifted away and came back. A sneakerhead background helped — the parallels between limited releases, restock hunting, and secondary market dynamics are almost identical. When I started buying sealed product seriously, I already knew how to think about it.
+                I grew up with Pokémon, drifted away like a lot of people my age, and came back. A sneakerhead background helped: limited releases, restock hunts, and resale markets work almost the same way. By the time I took sealed product seriously, I already knew how to think about it.
               </p>
               <p>
-                I started Binder Grail because most Pokémon content tells you what&apos;s hot, not how to think about it. There&apos;s no shortage of &quot;buy this card now&quot; content. There&apos;s a shortage of frameworks — the kind of thinking that helps you make a good call on your own when the next set drops and nobody&apos;s covered it yet.
+                I started Binder Grail because most Pokémon content tells you what&apos;s hot, not how to think. There is no shortage of hype. There is a shortage of frameworks: the thinking that lets you make your own call when the next set drops and nobody has covered it yet.
               </p>
               <p>
-                What I publish here: honest market analysis, sealed product strategy, grading guidance, and a frugal collecting philosophy that assumes you&apos;re working with a real budget and a real life. No hype, no filler, no affiliate links to cards I don&apos;t believe in.
+                What I publish: market analysis, sealed product strategy, grading guidance, and a frugal approach that assumes a real budget and a real life. No hype, no filler, no shopping lists.
               </p>
             </div>
           </section>

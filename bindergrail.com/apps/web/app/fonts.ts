@@ -1,6 +1,6 @@
 import { Playfair_Display, DM_Sans } from "next/font/google";
 
-// Marketing-site fonts. Applied by the (public), (auth) and (dashboard) layouts
+// Marketing-site fonts. Applied by the (public) and (dashboard) layouts
 // and the 404 page — NOT the root layout — so /arcade never loads or preloads
 // them (it has its own pixel fonts in app/arcade/layout.tsx).
 
@@ -25,3 +25,7 @@ const dmSans = DM_Sans({
 
 // Sets the font variables and the body face on a layout's wrapper element.
 export const siteFontClass = `${playfair.variable} ${dmSans.variable} site-fonts`;
+
+// Design system v2 faces (Inter + JetBrains Mono) live in fonts-system.ts, not
+// here: next/font preloads every face declared in a module on every route that
+// imports it, so sharing this file would preload Inter on all legacy pages.

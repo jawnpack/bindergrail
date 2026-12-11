@@ -1,65 +1,45 @@
 "use client";
 
-import { useState } from "react";
+import { fieldErrorClass } from "@/components/ui/field";
+import { useNewsletterToggle } from "./useNewsletterToggle";
 
-export default function NewsletterToggle({
-  initialSubscribed,
-}: {
-  initialSubscribed: boolean;
-}) {
-  const [subscribed, setSubscribed] = useState(initialSubscribed);
-  const [status, setStatus] = useState<"idle" | "loading" | "error">("idle");
-
-  async function toggle() {
-    setStatus("loading");
-    try {
-      const res = await fetch("/api/newsletter/toggle", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ subscribed: !subscribed }),
-      });
-      if (res.ok) {
-        setSubscribed((prev) => !prev);
-        setStatus("idle");
-      } else {
-        setStatus("error");
-      }
-    } catch {
-      setStatus("error");
-    }
-  }
+// The newsletter switch: a 44px hit area around a 24px track. Off is a
+// --line-strong boundary (4.1:1) with a --fg-muted thumb (6.0:1); on is an
+// --accent track (5.8:1 on the ground) with an --accent-fg thumb (6.1:1).
+export default function NewsletterToggle({ initialSubscribed }: { initialSubscribed: boolean }) {
+  const { subscribed, status, toggle } = useNewsletterToggle(initialSubscribed);
 
   return (
     <div>
-      <div className="flex items-center gap-3">
-        {/* The 44px hit area wraps a 24px track. */}
+      <div className="flex items-center gap-(--space-3)">
         <button
           type="button"
           role="switch"
           aria-checked={subscribed}
           aria-labelledby="nl-toggle-label"
+          aria-describedby={status === "error" ? "nl-toggle-error" : undefined}
           onClick={toggle}
           disabled={status === "loading"}
-          className="group -m-2.5 inline-flex size-11 w-16 shrink-0 items-center justify-center rounded-full disabled:opacity-60"
+          className="-my-2.5 -ml-2.5 inline-flex h-11 w-16 shrink-0 items-center justify-center rounded-2 disabled:opacity-60"
         >
           <span
-            className={`relative inline-flex h-6 w-11 items-center rounded-full border transition-colors duration-(--dur-fast) ${
-              subscribed ? "border-amber-deep bg-amber-deep" : "border-cream-hairline bg-cream-hairline"
+            className={`relative inline-flex h-6 w-11 items-center rounded-2 border transition-colors duration-(--motion-fast) ease-system ${
+              subscribed ? "border-accent bg-accent" : "border-line-strong bg-bg"
             }`}
           >
             <span
-              className={`inline-block size-5 rounded-full bg-cream transition-transform duration-(--dur-fast) ${
-                subscribed ? "translate-x-5" : "translate-x-0.5"
+              className={`inline-block size-4 rounded-1 transition-transform duration-(--motion-fast) ease-system ${
+                subscribed ? "translate-x-6 bg-accent-fg" : "translate-x-0.5 bg-fg-muted"
               }`}
             />
           </span>
         </button>
-        <span id="nl-toggle-label" className="text-ui text-on-cream">
+        <span id="nl-toggle-label" className="text-ui text-fg">
           {subscribed ? "Receiving weekly issues" : "Not subscribed"}
         </span>
       </div>
       {status === "error" && (
-        <p role="alert" className="mt-2 text-meta font-medium text-on-cream">
+        <p id="nl-toggle-error" role="alert" className={`mt-(--space-2) ${fieldErrorClass}`}>
           Something went wrong. Please try again.
         </p>
       )}

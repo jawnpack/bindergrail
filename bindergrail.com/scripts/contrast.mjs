@@ -1,0 +1,145 @@
+#!/usr/bin/env node
+// Contrast proof for design system v2 (.claude/handoffs/specs/design-system.md).
+//
+//   node scripts/contrast.mjs                 print gamut, WCAG table, hue separation
+//   node scripts/contrast.mjs --emit-og       also write apps/web/lib/brand/og-tokens.ts
+//   node scripts/contrast.mjs --emit-og=PATH  write the module to PATH instead
+//
+// Reads the tokens straight from apps/web/app/globals.css (the DESIGN SYSTEM v2
+// block), so the proof can never drift from the CSS. oklch -> sRGB via the
+// CSS Color 4 OKLab matrices, WCAG 2.x ratios. No dependencies.
+// Exit 1 on any failing pair, any primitive outside sRGB, or a parse problem.
+
+import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const CSS_PATH = resolve(ROOT, "apps/web/app/globals.css");
+const OG_PATH = resolve(ROOT, "apps/web/lib/brand/og-tokens.ts");
+
+// ---- color math ----
+const toLin = ([L, C, H]) => {
+  const h = (H * Math.PI) / 180, a = C * Math.cos(h), b = C * Math.sin(h);
+  const l = (L + 0.3963377774 * a + 0.2158037573 * b) ** 3;
+  const m = (L - 0.1055613458 * a - 0.0638541728 * b) ** 3;
+  const s = (L - 0.0894841775 * a - 1.291485548 * b) ** 3;
+  return [
+    4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s,
+    -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
+    -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s,
+  ];
+};
+const clamp01 = (v) => Math.min(1, Math.max(0, v));
+const inGamut = (c) => toLin(c).every((v) => v >= -1e-4 && v <= 1 + 1e-4);
+const Y = (c) => { const [r, g, b] = toLin(c).map(clamp01); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+const ratio = (a, b) => { const [x, y] = [Y(a), Y(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+const encode = (v) => (v <= 0.0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - 0.055);
+const hex = (c) => "#" + toLin(c).map((v) => Math.round(clamp01(encode(clamp01(v))) * 255).toString(16).padStart(2, "0")).join("").toUpperCase();
+
+// ---- parse globals.css ----
+const die = (msg) => { console.error(`contrast.mjs: ${msg}`); process.exit(1); };
+const css = readFileSync(CSS_PATH, "utf8");
+const start = css.indexOf("DESIGN SYSTEM v2");
+const end = css.indexOf("end DESIGN SYSTEM v2");
+if (start < 0 || end < 0) die("DESIGN SYSTEM v2 block not found in globals.css");
+const block = css.slice(start, end).replace(/\/\*[\s\S]*?\*\//g, "");
+
+// Primitives: --name: oklch(L C H) (no alpha; alpha values are shadows, not text).
+const PRIM = {};
+for (const m of block.matchAll(/--([a-z0-9-]+):\s*oklch\(\s*([\d.]+)\s+([\d.]+)\s+([\d.]+)\s*\)/g)) {
+  PRIM[m[1]] = [Number(m[2]), Number(m[3]), Number(m[4])];
+}
+if (!Object.keys(PRIM).length) die("no oklch primitives parsed");
+
+// Rule bodies keyed by selector list.
+const rules = [...block.matchAll(/([^{}]+)\{([^{}]*)\}/g)].map((m) => ({ sel: m[1].trim(), body: m[2] }));
+const decls = (body) => Object.fromEntries([...body.matchAll(/--([a-z0-9-]+):\s*var\(--([a-z0-9-]+)\)/g)].map((m) => [m[1], m[2]]));
+
+const semanticRule = rules.find((r) => r.sel === "[data-surface]");
+if (!semanticRule) die("[data-surface] semantic block not found");
+// Color tokens only: font stacks and other non-color declarations are skipped.
+const SEM = Object.fromEntries(Object.entries(decls(semanticRule.body)).filter(([k]) => !k.startsWith("font-")));
+
+const SURF = {}; // surface -> { hue-50: "cobalt-50", ... }
+for (const r of rules) {
+  const names = [...r.sel.matchAll(/\[data-surface="([a-z-]+)"\]/g)].map((m) => m[1]);
+  if (!names.length) continue;
+  for (const n of names) SURF[n] = { ...(SURF[n] ?? {}), ...decls(r.body) };
+}
+if (!Object.keys(SURF).length) die("no [data-surface=...] remap blocks found");
+
+// Resolve a semantic token for a surface to an oklch triple.
+const resolveToken = (surface, token) => {
+  let name = token, guard = 0;
+  while (!PRIM[name]) {
+    const next = SEM[name] ?? SURF[surface][name];
+    if (!next || ++guard > 8) die(`cannot resolve --${token} on surface "${surface}"`);
+    name = next;
+  }
+  return PRIM[name];
+};
+
+// ---- checks ----
+let fail = 0;
+const gamutBad = Object.entries(PRIM).filter(([, c]) => !inGamut(c)).map(([n]) => n);
+if (gamutBad.length) fail += gamutBad.length;
+console.log("gamut: " + (gamutBad.length ? "OUT OF sRGB: " + gamutBad.join(", ") : "all primitives inside sRGB"));
+
+const PAIRS = [
+  ["fg", "bg", 4.5], ["fg", "bg-raised", 4.5],
+  ["fg-muted", "bg", 4.5], ["fg-muted", "bg-raised", 4.5],
+  ["line-strong", "bg", 3, "UI boundary"],
+  ["accent-text", "bg", 4.5], ["accent-text", "bg-raised", 4.5], ["accent-text", "accent-tint", 4.5],
+  ["accent-fg", "accent", 4.5], ["accent-fg", "accent-hover", 4.5],
+  ["accent", "bg", 3, "UI boundary"],
+  ["focus-ring", "bg", 3], ["focus-ring", "bg-raised", 3],
+  ["status-ok", "bg", 4.5], ["status-warn", "bg", 4.5], ["status-error", "bg", 4.5],
+];
+
+console.log("\n| surface | pair | ratio | min | ok |\n|---|---|---|---|---|");
+for (const s of Object.keys(SURF)) {
+  for (const [a, b, min, note] of PAIRS) {
+    const v = ratio(resolveToken(s, a), resolveToken(s, b));
+    const ok = v >= min;
+    if (!ok) fail++;
+    console.log(`| ${s} | ${a} / ${b}${note ? ` (${note})` : ""} | ${v.toFixed(2)} | ${min} | ${ok ? "pass" : "FAIL"} |`);
+  }
+}
+
+// Hue separation between surface accent families (informational; the journal
+// exception is documented in the spec).
+const accents = [...new Set(Object.values(SURF).map((m) => m["hue-600"]))].map((p) => [p.replace(/-600$/, ""), PRIM[p][2]]);
+console.log("\nhue separation (degrees, oklch h):");
+for (let i = 0; i < accents.length; i++) for (let j = i + 1; j < accents.length; j++) {
+  const d = Math.abs(accents[i][1] - accents[j][1]); const sep = Math.min(d, 360 - d);
+  console.log(`  ${accents[i][0]}-${accents[j][0]}: ${sep}${sep < 60 ? "  (<60)" : ""}`);
+}
+
+// ---- --emit-og ----
+const emitArg = process.argv.find((a) => a === "--emit-og" || a.startsWith("--emit-og="));
+if (emitArg) {
+  const out = emitArg.includes("=") ? resolve(process.cwd(), emitArg.split("=")[1]) : OG_PATH;
+  const primitives = Object.fromEntries(Object.entries(PRIM).map(([n, c]) => [n, hex(c)]));
+  const surfaces = Object.fromEntries(Object.keys(SURF).map((s) => [s, Object.fromEntries(Object.keys(SEM).map((t) => [t, hex(resolveToken(s, t))]))]));
+  const body = [
+    "// GENERATED by scripts/contrast.mjs --emit-og. Do not edit by hand.",
+    "// Source: apps/web/app/globals.css (DESIGN SYSTEM v2), oklch converted to sRGB hex.",
+    "// For ImageResponse routes, icons and manifest.ts, which cannot read CSS variables.",
+    "// This is the one non-CSS file allowed to hold literal hex (house rule 2).",
+    "",
+    `export const primitives = ${JSON.stringify(primitives, null, 2)} as const;`,
+    "",
+    `export const surfaces = ${JSON.stringify(surfaces, null, 2)} as const;`,
+    "",
+    "export type SurfaceName = keyof typeof surfaces;",
+    "export type SemanticToken = keyof (typeof surfaces)[SurfaceName];",
+    "",
+  ].join("\n");
+  mkdirSync(dirname(out), { recursive: true });
+  writeFileSync(out, body);
+  console.log(`\nwrote ${out}`);
+}
+
+console.log(`\nfailures: ${fail}`);
+process.exit(fail ? 1 : 0);

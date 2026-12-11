@@ -2,18 +2,22 @@ import type { Metadata } from "next";
 import { getAllPosts } from "@/lib/posts";
 import BlogIndex from "./BlogIndex";
 import CardboardFlipBanner from "@/components/CardboardFlipBanner";
+import JsonLd from "@/components/JsonLd";
+import { buildBlogIndexJsonLd } from "@/lib/seo/blog-index";
+
+const TITLE = "Pokémon TCG Guides: Collecting, Grading and Sealed Product";
+const DESC =
+  "Pokémon TCG collecting and investing guides on sealed product, grading, print cycles and market timing. Frameworks and data to help you decide for yourself.";
 
 export const metadata: Metadata = {
-  title: "All Posts — Pokémon TCG Guides & Market Analysis",
-  description:
-    "Pokémon TCG investing and collecting guides — sealed product strategy, grading, market timing, and more.",
+  title: TITLE,
+  description: DESC,
   alternates: { canonical: "https://bindergrail.com/blog" },
   openGraph: {
     type: "website",
     siteName: "Binder Grail",
-    title: "All Posts — Pokémon TCG Guides & Market Analysis",
-    description:
-      "Pokémon TCG investing and collecting guides — sealed product strategy, grading, market timing, and more.",
+    title: TITLE,
+    description: DESC,
     url: "https://bindergrail.com/blog",
     images: [
       {
@@ -23,10 +27,21 @@ export const metadata: Metadata = {
       },
     ],
   },
-  twitter: { card: "summary_large_image" },
+  twitter: {
+    card: "summary_large_image",
+    title: TITLE,
+    description: DESC,
+  },
 };
 
 export default function BlogPage() {
   const posts = getAllPosts();
-  return <BlogIndex posts={posts} banner={<CardboardFlipBanner />} />;
+  return (
+    <>
+      <JsonLd
+        data={buildBlogIndexJsonLd(posts, { name: TITLE, description: DESC })}
+      />
+      <BlogIndex posts={posts} banner={<CardboardFlipBanner />} />
+    </>
+  );
 }

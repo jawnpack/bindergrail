@@ -1,16 +1,16 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Go Premium — Common Rare by Binder Grail",
+  title: "Common Rare Premium waitlist: deeper Pokémon TCG data",
   description:
-    "Exclusive sleeper card coverage, key buying moments, and market alerts — premium Pokémon TCG analysis delivered every week.",
+    "Common Rare Premium is not on sale yet. Join the free waitlist to hear when it opens: the full Sleeper List, PSA population data and market alerts.",
   alternates: { canonical: "https://bindergrail.com/upgrade" },
   openGraph: {
     type: "website",
     siteName: "Binder Grail",
-    title: "Go Premium — Common Rare by Binder Grail",
+    title: "Common Rare Premium waitlist: deeper Pokémon TCG data",
     description:
-      "Exclusive sleeper card coverage, key buying moments, and market alerts — premium Pokémon TCG analysis delivered every week.",
+      "Common Rare Premium is not on sale yet. Join the free waitlist to hear when it opens: the full Sleeper List, PSA population data and market alerts.",
     url: "https://bindergrail.com/upgrade",
     images: [{ url: "/images/binder_grail_logo.png", width: 511, height: 234 }],
   },

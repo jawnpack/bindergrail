@@ -5,7 +5,15 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: ["/account", "/api/", "/auth/", "/login", "/signup", "/dashboard"],
+      disallow: [
+        "/account",
+        "/api/",
+        "/auth/",
+        "/login",
+        "/signup",
+        "/dashboard",
+        "/newsletter/",
+      ],
     },
     sitemap: "https://bindergrail.com/sitemap.xml",
   };

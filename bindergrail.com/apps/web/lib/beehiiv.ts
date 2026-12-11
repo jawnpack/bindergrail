@@ -29,8 +29,20 @@ function isConfigured() {
   return Boolean(process.env.BEEHIIV_API_KEY && process.env.BEEHIIV_PUBLICATION_ID);
 }
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-function detectTag(post: any): Issue["tag"] {
+/** The subset of a Beehiiv post (list endpoint) this module reads. */
+type BeehiivPostSummary = {
+  id: string;
+  title: string;
+  subtitle?: string | null;
+  preview_text?: string | null;
+  meta_default_description?: string | null;
+  /** Unix timestamp (seconds) */
+  publish_date: number;
+};
+
+type BeehiivPostsResponse = { data?: BeehiivPostSummary[] };
+
+function detectTag(post: BeehiivPostSummary): Issue["tag"] {
   const desc: string =
     (post.meta_default_description ?? post.subtitle ?? post.preview_text ?? "").toLowerCase();
   if (desc.includes("advice") || desc.includes("tip")) return "Advice";
@@ -63,12 +75,11 @@ export async function getIssues(): Promise<Issue[]> {
       }
     );
     if (!res.ok) return [];
-    const data = await res.json();
+    const data = (await res.json()) as BeehiivPostsResponse;
     const posts = data.data ?? [];
 
     return posts.map(
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      (post: any, index: number): Issue => ({
+      (post, index): Issue => ({
         id: post.id as string,
         title: post.title as string,
         subtitle: (post.subtitle ?? post.preview_text ?? "") as string,

@@ -2,24 +2,25 @@ import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { subscribeToBeehiiv } from "@/lib/beehiiv";
 import { sendWaitlistConfirmation } from "@/lib/resend";
-
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+import { normalizeEmail, normalizeTag, readJsonObject } from "@/lib/signup-input";
 
 export async function POST(req: Request) {
-  let body: { email?: string; source?: string; optedIntoNewsletter?: boolean };
-  try {
-    body = await req.json();
-  } catch {
+  const body = await readJsonObject(req);
+  if (!body) {
     return NextResponse.json({ error: "Invalid request" }, { status: 400 });
   }
 
-  const email = (body.email ?? "").trim().toLowerCase();
-  const source = body.source ?? "origins";
-  const optedIntoNewsletter = Boolean(body.optedIntoNewsletter);
-
-  if (!EMAIL_RE.test(email)) {
+  const email = normalizeEmail(body.email);
+  if (!email) {
     return NextResponse.json({ error: "Invalid email" }, { status: 400 });
   }
+
+  const source = normalizeTag(body.source, "origins");
+  const flag = body.optedIntoNewsletter;
+  if (!source || (flag !== undefined && typeof flag !== "boolean")) {
+    return NextResponse.json({ error: "Invalid request" }, { status: 400 });
+  }
+  const optedIntoNewsletter = flag === true;
 
   // Every submission writes a waitlist row. This is the owned contact list;
   // Beehiiv is only touched on explicit opt-in below.
@@ -36,7 +37,7 @@ export async function POST(req: Request) {
     if (insertError.code === "23505") {
       alreadyOnList = true;
     } else {
-      console.error("Waitlist insert failed:", insertError);
+      console.error("Waitlist insert failed:", insertError.code, insertError.message);
       return NextResponse.json(
         { error: "Failed to join waitlist" },
         { status: 500 }
@@ -50,7 +51,7 @@ export async function POST(req: Request) {
       await subscribeToBeehiiv(email, `${source}-waitlist`);
     } catch (err) {
       // Waitlist row is saved; newsletter subscription is best-effort
-      console.error("Beehiiv subscribe failed:", err);
+      console.error("Beehiiv subscribe failed:", err instanceof Error ? err.message : "unknown");
     }
   }
 
@@ -59,7 +60,7 @@ export async function POST(req: Request) {
     try {
       await sendWaitlistConfirmation(email);
     } catch (err) {
-      console.error("Waitlist confirmation email failed:", err);
+      console.error("Waitlist confirmation email failed:", err instanceof Error ? err.message : "unknown");
     }
   }
 

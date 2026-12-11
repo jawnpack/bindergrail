@@ -75,17 +75,17 @@ function GateCard({ lockedCount }: { lockedCount: number }) {
         </div>
       </div>
       <h3 className="mb-2 font-serif text-display-s text-on-cream">
-        Issues 1–{lockedCount} are free to read
+        {lockedCount} more in the archive
       </h3>
       <p className="mx-auto mb-7 max-w-measure-lead text-meta text-on-cream-muted">
-        Create a free Binder Grail account to unlock the full archive — no payment needed.
+        Create a free Binder Grail account to read every issue. No payment needed.
       </p>
       <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
         <Button href="/signup" variant="primary-light">
           Create free account
         </Button>
         <Button href="/login" variant="quiet" className="text-on-cream">
-          Already have an account? Sign in
+          Sign in
         </Button>
       </div>
     </div>
@@ -114,7 +114,7 @@ export default function NewsletterArchive({
     return (
       <main className="flex-1 bg-cream py-(--band-y-tight)">
         <Container width="content">
-          <p className="text-ui text-on-cream-muted">No issues published yet. Check back soon.</p>
+          <p className="text-ui text-on-cream-muted">No issues to show right now. Check back soon.</p>
         </Container>
       </main>
     );

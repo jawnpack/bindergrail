@@ -1,53 +1,77 @@
 # Binder Grail
 
-> Binder Grail (bindergrail.com) is the home for budget-conscious Pokémon TCG
-> collectors: practical market analysis, honest buying advice, free collecting
-> tools, and a weekly newsletter. No hype, no financial advice cosplay. Just
-> the thinking a knowledgeable collector friend would text you.
+> Binder Grail (bindergrail.com) is an independent site for budget-conscious
+> Pokémon TCG collectors: evergreen market analysis, free collecting tools, a
+> weekly newsletter, and a games arcade. It explains tradeoffs and how to
+> decide. It does not give financial advice, and it is not affiliated with
+> The Pokémon Company, PSA or any retailer.
 
 ## Tools
 
 - [Pocket Money](https://pocketmoney.bindergrail.com): Free hobby budgeting
-  app, live now — free forever, no bank linking ever, no ads, your data is
-  yours. Monthly budget envelope, wallet stashes for category spending
-  (envelope budgeting for sneakers, TCG, anything), pending holds for
-  preorders, spend/return/sale logging with tags, a wishlist with reserved
-  funds, and a grail fund with progress tracking.
-  Landing page: https://bindergrail.com/pocket-money
-- Origins: Pokémon TCG collection tracker (log condition, price paid, and see
-  collection value). Pre-launch, waitlist at https://bindergrail.com/origins
+  app. Set a monthly budget, keep wallet stashes for category spending, hold
+  funds for preorders, log spending, returns and sales with tags, keep a
+  wishlist with reserved funds, and track a grail fund. No bank linking, no
+  ads. Landing page: https://bindergrail.com/pocket-money
+- Origins: Pokémon TCG collection tracker for logging condition, price paid
+  and collection value. Pre-launch, waitlist at
+  https://bindergrail.com/origins
+
+## Games
+
+- [Binder Grail Arcade](https://bindergrail.com/arcade): Free browser games
+  about the Pokémon TCG hobby, sharing one Binder Grail account.
+- [The Cardboard Flip](https://bindergrail.com/games/thecardboardflip): A
+  30-day flipping challenge starting with $1,500. Read rumors, trade sealed
+  product and try to open your own card shop.
+- [Table Talk](https://bindergrail.com/arcade/table-talk): An endless
+  card-show haggling game. Read each vendor, pick tactics and talk the price
+  down before the vendor loses patience.
 
 ## Newsletter
 
-- [Common Rare](https://commonrare.bindergrail.com): free weekly Pokémon TCG
-  newsletter. Market moves, restock alerts, and a plain verdict on every new
-  product. Issue archive at https://bindergrail.com/newsletter
+- [Common Rare](https://commonrare.bindergrail.com): Free weekly Pokémon TCG
+  newsletter covering market moves, restock news and a plain verdict on each
+  new product. Issue archive at https://bindergrail.com/newsletter
 
 ## Evergreen guides
 
 - [How to Build a Pokémon Collection on a Budget](https://bindergrail.com/blog/how-to-build-a-pokemon-collection-on-a-budget):
-  The flagship guide: set a monthly limit, split sealed vs singles, and grow a
-  collection without blowing up your finances.
+  A framework for setting a monthly limit, building around one set, and using
+  PSA grading as a budget strategy.
 - [How to Collect Pokémon Cards in 2026](https://bindergrail.com/blog/how-to-collect-pokemon-cards-in-2026):
-  What to buy, what to avoid, and how to think about sealed, singles, and PSA
-  grading in the Mega Evolution era.
-- [Best Sealed Pokémon Products to Hold](https://bindergrail.com/blog/best-sealed-pokemon-products-to-hold):
-  Which sealed products actually appreciate and which to leave on the shelf.
+  The author's own approach to sealed product, Mega Evolution chase singles
+  and PSA graded cards in 2026.
+- [Best Sealed Pokémon Products to Hold Long-Term](https://bindergrail.com/blog/best-sealed-pokemon-products-to-hold):
+  A tier breakdown of sealed product types by price per pack, liquidity and
+  condition risk.
 - [How to Evaluate a New Pokémon Set](https://bindergrail.com/blog/how-to-evaluate-a-new-pokemon-set):
-  A repeatable framework for judging a new set before you spend a dollar.
+  A five-step framework covering the featured Pokémon, set depth, artwork and
+  how each verdict changes spending.
 - [How to Make Money with Pokémon Cards](https://bindergrail.com/blog/how-to-make-money-with-pokemon-cards):
-  Realistic ways to profit: sealed holds, flipping, grading plays, and the
-  math behind each.
+  Four ways to profit, from sealed holds to grading raw singles to flipping,
+  ranked by difficulty and risk.
 - [Modern vs. Vintage Pokémon Investing](https://bindergrail.com/blog/modern-vs-vintage-pokemon-investing):
-  Risk, liquidity, and print cycles compared across modern and vintage cards.
+  Risk, supply, population counts and liquidity compared across modern and
+  vintage cards.
 - [Understanding Pokémon Print Cycles](https://bindergrail.com/blog/understanding-pokemon-print-cycles):
-  How reprints work, how they hit prices, and when to buy or sell modern sets.
+  How reprints work, what they do to sealed and singles prices, and how timing
+  shapes outcomes.
 - [How to Buy Pokémon Cards Like a Sneakerhead](https://bindergrail.com/blog/how-to-buy-pokemon-cards-like-a-sneakerhead):
-  Sourcing mindset borrowed from sneaker culture: retail discipline, timing,
-  and negotiating.
+  A sourcing approach borrowed from sneaker culture: restraint, monitoring
+  services and where local shops fall short.
 - [Three Things to Beat Pokémon TCG Scalpers](https://bindergrail.com/blog/three-things-to-beat-pokemon-tcg-scalpers):
-  The concrete tools (restock alerts, store timing, preorder channels) that
-  get you product at MSRP.
+  Restock notification communities, big box store restock patterns and online
+  stores for reaching MSRP.
+- [Where to Find Good Pokémon Card Deals](https://bindergrail.com/blog/where-to-find-good-pokemon-card-deals):
+  Facebook Marketplace, card shows, local game stores and online marketplaces
+  ranked by relationship strength rather than price.
+- [How to Buy Pokémon Cards for the Kids in Your Life](https://bindergrail.com/blog/how-to-buy-pokemon-cards-for-kids):
+  A parent and grandparent guide to product types, safe sellers and common
+  scams, framed around fun rather than value.
+- [Is Grading Pokémon Cards Worth It?](https://bindergrail.com/blog/is-grading-pokemon-cards-worth-it):
+  A break-even formula for deciding card by card whether to grade, with a
+  dated worked example, wait times and the resale effect of the grader's label.
 
 ## Contact
 

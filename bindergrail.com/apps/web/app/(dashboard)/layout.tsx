@@ -1,6 +1,21 @@
-import SiteFrame from "@/components/ui/SiteFrame";
-import { siteFontClass } from "../fonts";
+import type { Metadata } from "next";
+import WordmarkHeader from "@/components/ui/WordmarkHeader";
+import { systemFontClass } from "../fonts-system";
 
+export const metadata: Metadata = {
+  robots: { index: false, follow: false },
+};
+
+// Account surface, Form template, settings variant (specs/design-system.md):
+// the same shell as (auth), with a measure-wide column because settings rows
+// pair a label with a value.
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
-  return <SiteFrame className={siteFontClass}>{children}</SiteFrame>;
+  return (
+    <div data-surface="account" className={`${systemFontClass} flex min-h-screen flex-col`}>
+      <WordmarkHeader />
+      <main className="mx-auto w-full max-w-wide flex-1 px-(--gutter) py-(--section-y-tight)">
+        <div className="w-full max-w-measure">{children}</div>
+      </main>
+    </div>
+  );
 }

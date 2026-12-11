@@ -14,15 +14,23 @@ import Chip from "@/components/ui/Chip";
 import StatusBadge from "@/components/ui/StatusBadge";
 
 export const metadata: Metadata = {
-  title: "Binder Grail — Pokémon TCG Tools & Market Analysis for Frugal Collectors",
+  title: { absolute: "Binder Grail: Pokémon TCG tools and market analysis" },
   description:
-    "Market analysis, a free Pokémon TCG budget tracker, and the Common Rare newsletter — Binder Grail helps frugal collectors spend smarter.",
+    "Market analysis, a free Pokémon TCG budget tracker, and the Common Rare newsletter. Binder Grail helps budget-minded collectors spend smarter.",
+  alternates: { canonical: "https://bindergrail.com" },
   openGraph: {
     type: "website",
     siteName: "Binder Grail",
-    title: "Binder Grail",
-    description: "Pokémon TCG tools and market analysis for frugal collectors.",
+    url: "https://bindergrail.com",
+    title: "Binder Grail: Pokémon TCG tools and market analysis",
+    description: "Pokémon TCG tools and market analysis for budget-minded collectors.",
     images: [{ url: "/api/og?variant=home", width: 1200, height: 630 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Binder Grail: Pokémon TCG tools and market analysis",
+    description: "Pokémon TCG tools and market analysis for budget-minded collectors.",
+    images: ["/api/og?variant=home"],
   },
 };
 
