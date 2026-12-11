@@ -47,6 +47,26 @@
 .prose :where(a):hover {
   color: var(--fg);
 }
+/* Email-sized media never overflows the measure. */
+.prose :where(img) {
+  height: auto;
+  max-width: 100%;
+}
+/* Wide tables scroll inside their own block instead of the page. */
+.prose :where(table) {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}
+/* Quotes stay upright: the plugin's italic and curly marks are off. */
+.prose :where(blockquote) {
+  font-style: normal;
+  font-weight: var(--fw-regular);
+}
+.prose :where(blockquote p:first-of-type)::before,
+.prose :where(blockquote p:last-of-type)::after {
+  content: none;
+}
 .prose :where(code) {
   font-family: var(--font-family-mono);
   font-weight: var(--fw-regular);

@@ -333,7 +333,7 @@ export default function AddFundsForm({
                 }}
               >
                 {reservedAmount <= 0
-                  ? "Nothing reserved yet — once you add funds you can take them back here."
+                  ? "Nothing reserved yet. Add funds first, then you can take them back here."
                   : mode === "take"
                   ? "Releases the hold and returns the cash to your pocket."
                   : "Money you add is held here until you catch it."}

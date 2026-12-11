@@ -15,11 +15,9 @@ export default function SubscribeLink({
 }) {
   return (
     <div className={`flex flex-col items-start gap-(--space-3) ${className}`}>
-      {/* {{subscribe.button}} max 18 */}
       <Button href={NEWSLETTER_URL} variant={variant} arrow>
         Subscribe free
       </Button>
-      {/* {{subscribe.helper}} max 70, must keep the host and the cadence constant */}
       <p className="font-mono text-meta text-fg-muted">
         Email from {HOST}. Free, {NEWSLETTER_CADENCE}.
       </p>

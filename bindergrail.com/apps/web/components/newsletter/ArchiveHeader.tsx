@@ -15,7 +15,6 @@ export default function ArchiveHeader({
   latestDate?: number;
 }) {
   const meta: Meta[] = [
-    // {{archive.meta.count}} max 16, {{archive.meta.cadence}} max 22, {{archive.meta.latest}} max 28
     ...(issueCount > 0
       ? [{ label: "Issues", value: `${issueCount} ${issueCount === 1 ? "issue" : "issues"}` }]
       : []),
@@ -35,16 +34,13 @@ export default function ArchiveHeader({
     <RailLayout
       railBelowLg="stack"
       rail={
-        // {{archive.kicker}} max 28
         <Kicker className="lg:pt-(--space-2)">Common Rare · Issue archive</Kicker>
       }
     >
-      {/* {{archive.h1}} max 32 */}
       <h1 className="text-title-l text-balance text-fg">Every issue, one place.</h1>
-      {/* {{archive.lead}} max 140 */}
       <p className="mt-(--space-5) max-w-measure-lead text-lead text-pretty text-fg-muted">
-        Pokémon TCG market analysis and collecting strategy for collectors on a budget. Every
-        issue is free to read with an account.
+        Market moves and a plain read on every new Pokémon TCG product. Every issue is free to
+        read with an account.
       </p>
       <MetaRow items={meta} className="mt-(--space-6)" />
       <SubscribeLink className="mt-(--space-7)" />

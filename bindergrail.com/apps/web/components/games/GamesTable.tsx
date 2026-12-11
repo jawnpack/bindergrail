@@ -9,9 +9,7 @@ import DailyPlayed from "./DailyPlayed";
 // The games index (template "Index table", design-system.md section 4): one
 // row per game. At 375 the row keeps name, status and the play link; type,
 // today and best join from sm/md up instead of scrolling sideways.
-// Strings are copy slots, see the lane D spec (games.table.*).
-
-// {{games.table.*}}
+// Display strings: headers max 10, cells max 14.
 const L = {
   caption: "All games",
   game: "Game",

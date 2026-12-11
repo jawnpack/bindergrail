@@ -10,11 +10,12 @@
   <meta property="og:description" content="$1,500. 30 days. Read the rumors, flip the hype, open your own card shop. How fast can you do it?">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary">
-  <meta name="theme-color" content="#000000">
   <meta property="og:url" content="https://bindergrail.com/games/thecardboardflip">
   <link rel="canonical" href="https://bindergrail.com/games/thecardboardflip">
   <script>window.GAME_HOME = { label: "Back to the arcade", url: "https://bindergrail.com/arcade" };</script>
-  <link rel="preload" href="css/fonts/press-start-2p-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="css/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- tokens.css is generated (node scripts/contrast.mjs --emit-flip); load it first. -->
+  <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/gamestyle.css">
   <link rel="stylesheet" href="css/intro.css">
   <!-- One deferred bundle (built by apps/web/scripts/bundle-cardboard-flip.mjs).
@@ -36,13 +37,16 @@
   <!-- Google Tag Manager (noscript) -->
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WB2SCKMX" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
+  <!-- Thin site header: back to Binder Grail and the games index. -->
+  <nav id="sitebar" aria-label="Site">
+    <a class="sb-home" href="/">Binder Grail</a>
+    <a class="sb-games" href="/arcade">Games</a>
+  </nav>
+
   <!-- Status bar: always visible. Tap MORE for the full picture. -->
   <header id="topbar">
     <div class="tb-row">
       <span class="tb-left">
-        <a id="tb-home" href="/arcade" aria-label="Home">
-          <span class="tb-home-icon" aria-hidden="true">⌂</span><span class="tb-home-label">HOME</span>
-        </a>
         <span id="tb-day">DAY 1 · MON</span>
       </span>
       <span id="tb-cash">$1,500</span>

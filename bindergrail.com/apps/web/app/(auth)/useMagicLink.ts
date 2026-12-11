@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { createClient } from "@/lib/supabase/client";
+import { friendlyMagicLinkError, MAGIC_LINK_ERRORS } from "@/lib/auth-errors";
 
 export type MagicLinkStatus = "idle" | "loading" | "sent" | "error";
 
@@ -14,14 +15,21 @@ export function useMagicLink() {
     setStatus("loading");
     setErrorMsg("");
 
-    const supabase = createClient();
-    const { error } = await supabase.auth.signInWithOtp({
-      email,
-      options: { emailRedirectTo: `${window.location.origin}/auth/callback` },
-    });
+    let error: { message?: string; status?: number; code?: string } | null = null;
+    try {
+      const supabase = createClient();
+      ({ error } = await supabase.auth.signInWithOtp({
+        email,
+        options: { emailRedirectTo: `${window.location.origin}/auth/callback` },
+      }));
+    } catch {
+      setErrorMsg(MAGIC_LINK_ERRORS.network);
+      setStatus("error");
+      return;
+    }
 
     if (error) {
-      setErrorMsg(error.message);
+      setErrorMsg(friendlyMagicLinkError(error));
       setStatus("error");
     } else {
       setStatus("sent");

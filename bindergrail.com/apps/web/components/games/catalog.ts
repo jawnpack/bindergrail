@@ -2,8 +2,8 @@ import { CABINETS, type Cabinet, type CabinetType } from "@/lib/arcade/config";
 
 // Presentation layer for the games list. lib/arcade/config.ts stays the one
 // source for which games exist, their URLs and the `launched` flag; this file
-// only maps them to display strings and a status. Strings are copy slots
-// (copywriter): game.title max 20, game.oneLiner max 90, game.type max 14.
+// only maps them to display strings and a status. Display strings: name max
+// 20, oneLiner max 90, type max 14, status max 10 (copywriter).
 // The config titles are all caps (arcade era): needs backend-developer to
 // sentence-case them, then `name` here can read config directly.
 
@@ -19,11 +19,10 @@ export type Game = {
   oneLiner: string;
 };
 
-// {{game.title}} / {{game.oneLiner}}
 const COPY: Record<string, { name: string; oneLiner: string }> = {
   "cardboard-flip": {
     name: "The Cardboard Flip",
-    oneLiner: "A 30-day story game. Make rent, dodge debt, open your own card shop.",
+    oneLiner: "A 30-day story game. Make rent, dodge debt, and open your own card shop.",
   },
   "table-talk": {
     name: "Table Talk",
@@ -39,7 +38,6 @@ const COPY: Record<string, { name: string; oneLiner: string }> = {
   },
 };
 
-// {{game.type}}
 export const TYPE_LABEL: Record<CabinetType, string> = {
   story: "Story",
   arcade: "Quick play",
@@ -69,7 +67,6 @@ export function getGame(id: string): Game | undefined {
   return GAMES.find((g) => g.id === id);
 }
 
-// {{game.status}} max 10
 export const STATUS_LABEL: Record<GameStatus, string> = {
   live: "Live",
   new: "New",

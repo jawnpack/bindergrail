@@ -27,10 +27,14 @@ export default function IndexBlock({
 }) {
   return (
     <li className="group relative flex flex-col gap-3 bg-bg p-(--space-5) transition-[background-color] duration-(--motion-fast) ease-system hover:bg-bg-raised md:p-(--space-6)">
-      <p className="flex items-center gap-3">
+      {/* min-h-6: the row is 24px with or without a status, so titles in
+          one grid row line up. */}
+      <p className="flex min-h-6 items-center gap-3">
         <SectionNumber n={n} />
         <span className="font-mono text-caps uppercase text-fg-muted">{label}</span>
-        {status ? <span className="ml-auto">{status}</span> : null}
+        {/* flex, so the badge sits in no line box (an inline wrapper adds
+            baseline space and pushes the row past 24px). */}
+        {status ? <span className="ml-auto flex">{status}</span> : null}
       </p>
       <H className="text-title-s text-fg">
         <SmartLink

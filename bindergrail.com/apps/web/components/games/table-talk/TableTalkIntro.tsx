@@ -5,11 +5,11 @@ import type { VendorId } from "@/lib/arcade/tabletalk/types";
 // Title screen: one line on the game, the three vendors as hairline rows,
 // Start, and how scoring works. Left aligned.
 
-// {{tabletalk.intro.*}} kicker 28 · body 140 · vendors head 16 · cta 20 · scoring 90
+// Kicker max 28, body 140, vendors head 16, button 20, scoring 90.
 const L = {
   kicker: "Card-show haggling",
   title: "Table Talk",
-  body: "Work the table. Read the vendor. Talk the price down, and quit before someone gets annoyed enough to throw you out.",
+  body: "Read the vendor. Talk the price down. Take the deal or walk before someone gets annoyed enough to throw you out.",
   vendors: "The vendors",
   start: "Start haggling",
   scoring: "Your score is the money you save before you're thrown out.",

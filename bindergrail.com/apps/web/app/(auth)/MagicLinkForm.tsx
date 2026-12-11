@@ -54,7 +54,7 @@ export default function MagicLinkForm({
           />
           {invalid && (
             <p id="auth-error" role="alert" className={fieldErrorClass}>
-              {errorMsg || "Something went wrong. Please try again."}
+              {errorMsg || "The link didn't send. Try again in a minute."}
             </p>
           )}
         </div>

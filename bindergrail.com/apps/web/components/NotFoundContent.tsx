@@ -12,14 +12,14 @@ export default function NotFoundContent() {
         This card&apos;s not in the binder.
       </h1>
       <p className="mt-4 max-w-measure-lead text-lead text-pretty text-fg-muted">
-        The page you&apos;re looking for doesn&apos;t exist or may have moved.
+        This page moved or never existed.
       </p>
       <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3">
         <Button href="/" variant="primary" prefetch={false}>
-          Back to homepage
+          Go home
         </Button>
         <Button href="/blog" variant="quiet" prefetch={false} className="text-fg">
-          Browse all posts
+          Read the guides
         </Button>
       </div>
     </Container>

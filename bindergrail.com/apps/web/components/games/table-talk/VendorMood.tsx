@@ -2,7 +2,7 @@
 // the mood also stated as text (never color alone).
 export type Tension = "calm" | "wary" | "edge";
 
-// {{tabletalk.mood.*}} max 20
+// Labels max 20.
 export const TENSION: Record<Tension, { label: string; fill: string; n: number }> = {
   calm: { label: "Relaxed", fill: "bg-status-ok", n: 1 },
   wary: { label: "Getting impatient", fill: "bg-status-warn", n: 2 },

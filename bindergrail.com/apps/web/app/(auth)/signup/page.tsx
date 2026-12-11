@@ -1,6 +1,10 @@
 import Link from "next/link";
 import MagicLinkForm from "../MagicLinkForm";
 import AuthIntro from "../AuthIntro";
+import type { Metadata } from "next";
+
+// Private page: robots noindex comes from the route group layout.
+export const metadata: Metadata = { title: "Create your account" };
 
 export default function SignUpPage() {
   return (
@@ -8,7 +12,7 @@ export default function SignUpPage() {
       header={
         <AuthIntro
           title="Create your account"
-          intro="Enter your email and we'll send you a magic link to get started."
+          intro="A free account opens every Common Rare issue in the archive. Enter your email for a magic link."
         />
       }
       sentAction="create your account"

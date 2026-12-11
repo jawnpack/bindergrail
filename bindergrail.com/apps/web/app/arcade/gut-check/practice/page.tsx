@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo/metadata";
 import { dailySeed } from "@/lib/arcade/dailySeed";
 import { getPracticeCards } from "@/lib/arcade/gutcheck/queries";
 import { DAILY_SIZE } from "@/lib/arcade/gutcheck/config";
@@ -7,17 +8,19 @@ import ComingSoonPanel from "@/components/games/ComingSoonPanel";
 import GutCheckGame from "@/components/games/gut-check/GutCheckGame";
 import GradePreview from "@/components/games/gut-check/GradePreview";
 
-export const metadata: Metadata = {
-  title: "Gut Check — Practice",
+export const metadata: Metadata = pageMetadata({
+  title: "Gut Check practice: unlimited PSA grade guessing rounds",
   description:
-    "Unlimited Gut Check practice: predict the PSA grade of real graded Pokémon cards, as many rounds as you want.",
-  alternates: { canonical: "https://bindergrail.com/arcade/gut-check/practice" },
-};
+    "Coming soon: unlimited Gut Check practice. Call the PSA grade of real graded Pokémon cards and see the confirmed grade, for as many rounds as you like.",
+  path: "/arcade/gut-check/practice",
+  og: { variant: "arcade", title: "Gut Check practice" },
+  noindex: true,
+});
 
-// Practice never caches — each visit pulls a fresh sample.
+// Practice never caches: each visit pulls a fresh sample.
 export const dynamic = "force-dynamic";
 
-// {{gutcheck.rules.*}} max 70 each · {{game.keys.*}} action max 24
+// How-to-play steps max 70 each; key actions max 24.
 const HOW_TO_PLAY = [
   "Study the front, the back, and the condition notes.",
   "Call the grade from 1 to 10.",
@@ -35,7 +38,6 @@ export default async function GutCheckPracticePage() {
   const cards = await getPracticeCards(DAILY_SIZE);
 
   return (
-    // {{gutcheck.practice.kicker}} max 28 · {{gutcheck.practice.h1}} max 40 · lead max 120
     <GameScreen
       id="gut-check"
       kicker="Gut Check · Practice"

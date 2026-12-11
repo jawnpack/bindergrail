@@ -14,7 +14,7 @@ import MoreGames from "./MoreGames";
 // column stacks under the panel, so rules are never hidden on a phone.
 // Server component; the game itself is the client island passed as children.
 
-// {{game.back}} max 16 · {{game.rules.head}} / {{game.keys.head}} / {{game.more.head}} max 16
+// Labels max 16.
 const L = { back: "All games", rules: "How to play", keys: "Keyboard", more: "More games" };
 
 export default function GameScreen({

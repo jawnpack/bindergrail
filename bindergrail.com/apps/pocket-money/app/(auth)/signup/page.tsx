@@ -6,13 +6,13 @@ import { signUpAction, saveFirstBudgetAction } from "../actions";
 type Step = 1 | 2 | 3;
 
 const CURRENCIES: { code: string; label: string }[] = [
-  { code: "USD", label: "USD — US Dollar" },
-  { code: "GBP", label: "GBP — British Pound" },
-  { code: "EUR", label: "EUR — Euro" },
-  { code: "JPY", label: "JPY — Japanese Yen" },
-  { code: "KRW", label: "KRW — South Korean Won" },
-  { code: "CAD", label: "CAD — Canadian Dollar" },
-  { code: "AUD", label: "AUD — Australian Dollar" },
+  { code: "USD", label: "USD (US Dollar)" },
+  { code: "GBP", label: "GBP (British Pound)" },
+  { code: "EUR", label: "EUR (Euro)" },
+  { code: "JPY", label: "JPY (Japanese Yen)" },
+  { code: "KRW", label: "KRW (South Korean Won)" },
+  { code: "CAD", label: "CAD (Canadian Dollar)" },
+  { code: "AUD", label: "AUD (Australian Dollar)" },
 ];
 
 const CURRENCY_SYMBOLS: Record<string, string> = {
@@ -249,7 +249,7 @@ export default function SignupPage() {
                 <input
                   value={displayName}
                   onChange={(e) => setDisplayName(e.target.value)}
-                  placeholder="Ash Ketchum"
+                  placeholder="Your name"
                   required
                   style={inputStyle}
                 />
@@ -343,7 +343,7 @@ export default function SignupPage() {
                   marginTop: 4,
                 }}
               >
-                {loading ? "Creating account..." : "Continue"}
+                {loading ? "Creating account…" : "Continue"}
               </button>
             </form>
 
@@ -454,7 +454,7 @@ export default function SignupPage() {
                   marginTop: -8,
                 }}
               >
-                This is your monthly envelope — your hobby money, your rules.
+                This is your monthly envelope. Your hobby money, your rules.
               </p>
 
               {error && (
@@ -481,7 +481,7 @@ export default function SignupPage() {
                   marginTop: 4,
                 }}
               >
-                {loading ? "Saving..." : "Set my budget"}
+                {loading ? "Saving…" : "Set my budget"}
               </button>
             </form>
           </>
@@ -532,7 +532,7 @@ export default function SignupPage() {
                 },
                 {
                   title: "Log your sales",
-                  body: "Flip something? Put it back in the Bag.",
+                  body: "Sold something? Send it to your wallet, a stash, or your grail.",
                 },
               ].map(({ title, body }) => (
                 <div

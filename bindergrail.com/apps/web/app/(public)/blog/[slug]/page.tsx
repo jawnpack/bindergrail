@@ -12,6 +12,8 @@ import { mdxComponents } from "@/components/journal/mdx-components";
 import { relatedPosts } from "@/components/journal/related";
 import { extractOutline, formatDate, readingMinutes } from "@/components/journal/text";
 import type { Metadata } from "next";
+import { ogImagePath } from "@/lib/seo/og";
+import { buildBreadcrumbJsonLd } from "@/lib/seo/json-ld";
 
 export async function generateStaticParams() {
   return getAllPosts().map((p) => ({ slug: p.slug }));
@@ -28,7 +30,7 @@ export async function generateMetadata({
   const post = getPostBySlug(slug);
   if (!post) return {};
   const { meta } = post;
-  const ogImage = `/api/og?title=${encodeURIComponent(meta.title)}&tag=${encodeURIComponent(meta.tag)}`;
+  const ogImage = ogImagePath({ variant: "journal", title: meta.title, tag: meta.tag });
   return {
     title: meta.title,
     description: meta.description,
@@ -43,7 +45,12 @@ export async function generateMetadata({
       modifiedTime: meta.updated ?? meta.date,
       images: [{ url: ogImage, width: 1200, height: 630 }],
     },
-    twitter: { card: "summary_large_image", images: [ogImage] },
+    twitter: {
+      card: "summary_large_image",
+      title: meta.title,
+      description: meta.description,
+      images: [ogImage],
+    },
   };
 }
 
@@ -86,15 +93,11 @@ export default async function BlogPostPage({
       mainEntityOfPage: { "@type": "WebPage", "@id": postUrl },
       url: postUrl,
     },
-    {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: "https://bindergrail.com" },
-        { "@type": "ListItem", position: 2, name: "Blog", item: "https://bindergrail.com/blog" },
-        { "@type": "ListItem", position: 3, name: meta.title, item: postUrl },
-      ],
-    },
+    buildBreadcrumbJsonLd([
+      { name: "Home", item: "https://bindergrail.com" },
+      { name: "Guides", item: "https://bindergrail.com/blog" },
+      { name: meta.title, item: postUrl },
+    ]),
   ];
 
   const outline = extractOutline(content);
@@ -117,7 +120,6 @@ export default async function BlogPostPage({
           <div className="xl:col-start-2">
             <Link href="/blog" className={`${quietLinkClass} mb-(--space-6) font-mono`}>
               <span aria-hidden="true">←</span>
-              {/* {{article.backLink}} max 16 */}
               <span className="link-underline">All guides</span>
             </Link>
 
@@ -148,7 +150,6 @@ export default async function BlogPostPage({
           {outline.length > 1 ? (
             <aside className="hidden xl:col-start-1 xl:row-start-1 xl:block xl:justify-self-end">
               <div className="sticky top-(--space-8) mt-(--space-10) w-60">
-                {/* {{article.outline.label}} max 20 */}
                 <Outline items={outline} label="On this page" />
               </div>
             </aside>

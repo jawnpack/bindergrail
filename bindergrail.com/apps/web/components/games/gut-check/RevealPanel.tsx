@@ -7,7 +7,7 @@ import type { DistributionRow, RevealResult } from "@/lib/arcade/gutcheck/types"
 // guessed (bars in --accent with the percentage as text), and Next.
 // No state of its own; rendered inside the client game.
 
-// {{gutcheck.reveal.*}}
+// Labels max 24.
 const L = {
   graded: "Graded",
   called: "You called",
@@ -22,7 +22,7 @@ const VERDICT_TONE: Record<ResultKind, string> = {
   miss: "text-status-error",
 };
 
-// {{gutcheck.verdict.*}} max 14
+// Verdicts max 14.
 function verdictLabel(result: ResultKind, distance: number): string {
   if (result === "exact") return "Dead on";
   if (result === "close") return "Close";

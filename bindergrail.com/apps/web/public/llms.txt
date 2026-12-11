@@ -2,7 +2,7 @@
 
 > Binder Grail (bindergrail.com) is an independent site for budget-conscious
 > Pokémon TCG collectors: evergreen market analysis, free collecting tools, a
-> weekly newsletter, and a games arcade. It explains tradeoffs and how to
+> weekly newsletter, and free browser games. It explains tradeoffs and how to
 > decide. It does not give financial advice, and it is not affiliated with
 > The Pokémon Company, PSA or any retailer.
 
@@ -13,14 +13,14 @@
   funds for preorders, log spending, returns and sales with tags, keep a
   wishlist with reserved funds, and track a grail fund. No bank linking, no
   ads. Landing page: https://bindergrail.com/pocket-money
-- Origins: Pokémon TCG collection tracker for logging condition, price paid
-  and collection value. Pre-launch, waitlist at
+- Origins: a planned Pokémon TCG collection tracker for condition, price
+  paid and grading status. Not built yet; waitlist at
   https://bindergrail.com/origins
 
 ## Games
 
-- [Binder Grail Arcade](https://bindergrail.com/arcade): Free browser games
-  about the Pokémon TCG hobby, sharing one Binder Grail account.
+- [Games](https://bindergrail.com/arcade): Free browser games about the
+  Pokémon TCG hobby.
 - [The Cardboard Flip](https://bindergrail.com/games/thecardboardflip): A
   30-day flipping challenge starting with $1,500. Read rumors, trade sealed
   product and try to open your own card shop.
@@ -31,8 +31,7 @@
 ## Newsletter
 
 - [Common Rare](https://commonrare.bindergrail.com): Free weekly Pokémon TCG
-  newsletter covering market moves, restock news and a plain verdict on each
-  new product. Issue archive at https://bindergrail.com/newsletter
+  newsletter covering market moves and a plain take on each new product. Issue archive at https://bindergrail.com/newsletter
 
 ## Evergreen guides
 
@@ -49,8 +48,8 @@
   A five-step framework covering the featured Pokémon, set depth, artwork and
   how each verdict changes spending.
 - [How to Make Money with Pokémon Cards](https://bindergrail.com/blog/how-to-make-money-with-pokemon-cards):
-  Four ways to profit, from sealed holds to grading raw singles to flipping,
-  ranked by difficulty and risk.
+  Four approaches, from sealed holds to grading raw singles to flipping,
+  compared by difficulty and risk.
 - [Modern vs. Vintage Pokémon Investing](https://bindergrail.com/blog/modern-vs-vintage-pokemon-investing):
   Risk, supply, population counts and liquidity compared across modern and
   vintage cards.

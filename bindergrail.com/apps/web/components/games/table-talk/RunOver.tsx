@@ -3,10 +3,10 @@ import StatRows, { money, type Stat } from "./StatRows";
 
 // Thrown out: what happened, the run's figures, Play again and All games.
 
-// {{tabletalk.over.*}} head 20 · body 160 · note 60 · ctas 20
+// Head max 20, body 160, note 60, buttons 20.
 const L = {
-  head: "You're done",
-  body: "The vendor waves you off. “Okay, that's enough.” Security saw what happened, and you've been asked to leave the convention.",
+  head: "Run over",
+  body: "The vendor waves you off. “Okay, that's enough.” Security saw the whole thing, and you've been asked to leave the convention.",
   leaderboard: "Leaderboards open soon.",
   again: "Play again",
   allGames: "All games",

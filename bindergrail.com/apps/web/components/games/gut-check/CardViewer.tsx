@@ -9,7 +9,7 @@ import FilterGroup from "@/components/ui/FilterGroup";
 // handled so EscapeToGames does not leave the page.
 type Side = "front" | "back";
 
-// {{gutcheck.viewer.*}}
+// Labels max 24.
 const L = {
   sides: "Card side",
   zoom: "Zoom",

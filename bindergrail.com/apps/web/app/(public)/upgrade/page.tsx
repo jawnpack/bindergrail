@@ -10,14 +10,13 @@ import PremiumWaitlistForm from "./PremiumWaitlistForm";
 
 // /upgrade: Index template, short form (specs/2026-12-11-revamp-c1-hub.design-spec.md).
 // 00 hero with the waitlist panel (the page's one client island), 01 what's
-// planned. Server page; metadata lives in layout.tsx (seo). Strings marked
-// {{slot name (max)}} are copywriter placeholders.
+// planned. Server page; metadata lives in layout.tsx (seo). Copy: copywriter
+// deck copy/2026-12-11-revamp-copy-a.copy-deck.md.
 
-// {{slot upgrade.planned x3: title (28), body (140)}}
 const FEATURES = [
   {
     title: "The full Sleeper List",
-    body: "Overlooked cards each week, with PSA population and price against the historical high.",
+    body: "Overlooked cards in every issue, with PSA population and price against the historical high.",
   },
   {
     title: "Market alerts",
@@ -33,15 +32,13 @@ export default function UpgradePage() {
   return (
     <>
       <HubHero
-        kicker="Common Rare · Premium" // {{slot upgrade.hero.kicker (40)}}
-        title="Common Rare Premium" // {{slot upgrade.hero.h1 (48)}}
-        status={<StatusLine term="Status" value="Not on sale yet" />} // {{slot status.line (60)}}
-        // {{slot upgrade.hero.lead (160)}}
+        kicker="Common Rare · Premium"
+        title="Common Rare Premium"
+        status={<StatusLine term="Status" value="Not on sale yet" />}
         lead="A deeper data layer on top of the free newsletter: the full Sleeper List, PSA population and price history, and market alerts."
         aside={
           <WaitlistPanel
-            label="Waitlist" // {{slot upgrade.panel.label (16)}}
-            // {{slot upgrade.panel.intro (120)}}
+            label="Waitlist"
             intro="Join the free waitlist. It also adds you to the Common Rare newsletter."
             footer={
               <Qualifier>
@@ -49,7 +46,6 @@ export default function UpgradePage() {
                 <Link href="/account" prefetch={false} className={inlineLinkClass}>
                   Go to your account
                 </Link>
-                {/* {{slot upgrade.panel.account (60)}} */}
               </Qualifier>
             }
           >
@@ -60,9 +56,9 @@ export default function UpgradePage() {
 
       <HubSection
         n={1}
-        label="Planned" // {{slot upgrade.planned.label (16)}}
+        label="Planned"
         titleId="included"
-        title="What's planned" // {{slot upgrade.planned.h2 (48)}}
+        title="What's planned"
         full={<NumberedList cols={3} items={FEATURES} label="Planned features" />}
       />
     </>

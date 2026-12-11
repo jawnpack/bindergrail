@@ -35,20 +35,16 @@ export default function IssueGate({
       ) : null}
 
       <div className="border-t border-line px-(--space-5) py-(--space-6) md:px-(--space-6) md:py-(--space-7)">
-        {/* {{gate.title}} max 32, keeps the {lockedCount} expression */}
         <h2 className="text-title-s text-fg">
           <span className="figures">{lockedCount}</span> more in the archive
         </h2>
-        {/* {{gate.body}} max 110 */}
         <p className="mt-(--space-2) max-w-measure-lead text-meta text-pretty text-fg-muted">
           Create a free Binder Grail account to read every issue. No payment needed.
         </p>
         <div className="mt-(--space-6) flex flex-wrap items-center gap-x-(--space-6) gap-y-(--space-3)">
-          {/* {{gate.primary}} max 24 */}
           <Button href="/signup" variant="primary">
             Create a free account
           </Button>
-          {/* {{gate.secondary}} max 12 */}
           <Button href="/login" variant="quiet" className="text-fg">
             Sign in
           </Button>

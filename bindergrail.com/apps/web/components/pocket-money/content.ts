@@ -1,16 +1,16 @@
-// Pocket Money landing: page data. Placeholder strings, copywriter replaces
-// them (slots and limits: .claude/handoffs/specs/2026-12-11-revamp-c4-pocket-money.design-spec.md).
+// Pocket Money landing: page data (limits: .claude/handoffs/specs/2026-12-11-revamp-c4-pocket-money.design-spec.md;
+// copy: .claude/handoffs/copy/2026-12-11-revamp-copy-c.copy-deck.md).
 // Every claim here was checked against apps/pocket-money on 2026-12-11; do
 // not add a feature the app does not ship.
 
 export const APP_SIGNUP_URL = "https://pocketmoney.bindergrail.com/signup";
 export const APP_LOGIN_URL = "https://pocketmoney.bindergrail.com/login";
 
-// {{slot:pm.qualifier}} 3 items, max 22 chars each. Site-wide promise
+// 3 items, max 22 chars each. Site-wide promise
 // (site-map "Deliberate decisions"): never contradict it.
 export const PROMISES = ["Free forever", "No bank linking", "No ads"];
 
-// {{slot:pm.spec.term}} max 18 / {{slot:pm.spec.detail}} max 140, 8 rows.
+// Term max 18, detail max 140, 8 rows.
 // Sources: BudgetHeader (month nav), wallet.ts (pocket + stashes),
 // AddHoldForm (pending holds), AddTransactionForm (spend|return|sale,
 // sale destinations), TagPicker (max 3), tags.ts (MAX_CUSTOM_TAGS 10),
@@ -30,7 +30,7 @@ export const SPECS = [
   },
   {
     term: "Transactions",
-    detail: "Log spends, returns and sales, each with up to 3 tags. Every entry stays editable.",
+    detail: "Log spends, returns, and sales, each with up to 3 tags. Every entry stays editable.",
   },
   {
     term: "Tags",
@@ -46,16 +46,16 @@ export const SPECS = [
   },
   {
     term: "Currencies",
-    detail: "USD, GBP, EUR, JPY, KRW, CAD or AUD, chosen at sign up.",
+    detail: "USD, GBP, EUR, JPY, KRW, CAD, or AUD, chosen at signup.",
   },
 ];
 
-// {{slot:pm.step.title}} max 24 / {{slot:pm.step.body}} max 110, 4 steps.
+// Title max 24, body max 110, 4 steps.
 // Order follows the real flow: signup steps 1 and 2, then the dashboard.
 export const STEPS = [
   {
     title: "Create an account",
-    body: "Name, email, password and your currency. Pocket Money signs in with a password.",
+    body: "Name, email, password, and currency. Pocket Money has its own password sign-in.",
   },
   {
     title: "Set the month",
@@ -63,7 +63,7 @@ export const STEPS = [
   },
   {
     title: "Log as you go",
-    body: "Each spend, return or sale is one short form, with up to 3 tags.",
+    body: "Each spend, return, or sale is one short form, with up to 3 tags.",
   },
   {
     title: "Plan ahead",

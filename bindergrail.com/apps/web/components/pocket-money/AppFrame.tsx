@@ -19,7 +19,7 @@ export default function AppFrame({
 }) {
   return (
     // Left-aligned with the text when stacked; centered in its column at lg.
-    <figure className="w-full max-w-[26rem] lg:mx-auto">
+    <figure className="w-full max-w-frame lg:mx-auto">
       <div className="rounded-3 border border-line bg-bg-raised p-(--space-2)">
         <Image
           src={src}

@@ -50,12 +50,12 @@ function bumpDailyStreak(dateET: string): number {
 
 type RoundState = { reveal?: RevealResult; distribution?: DistributionRow[] };
 
-// {{gutcheck.play.*}}
+// Labels max 24; error max 90.
 const L = {
   card: "Card",
   exact: "exact",
   lockIn: "Lock in",
-  sending: "Sending",
+  sending: "Sending…",
   error: "Your guess didn't send. Check your connection and try again.",
   inspector: "Condition notes",
 };

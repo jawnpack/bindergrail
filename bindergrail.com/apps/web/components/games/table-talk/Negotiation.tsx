@@ -9,7 +9,7 @@ import VendorMood, { TENSION } from "./VendorMood";
 // asking price (one mono figure), the vendor's last line, the tactic buttons,
 // and Deal / Walk away. No state; the game passes the encounter and handlers.
 
-// {{tabletalk.neg.*}} labels max 16 · cta "Deal at $x" max 20
+// Labels max 16; the "Deal at $x" button max 20.
 const L = {
   saved: "Saved",
   deals: "Deals",

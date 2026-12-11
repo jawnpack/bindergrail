@@ -15,10 +15,10 @@ const COLUMNS: { title: string; links: FooterLink[] }[] = [
   {
     title: "Read",
     links: [
-      { label: "Posts", href: "/blog" },
-      { label: "Newsletter", href: "/newsletter" },
+      { label: "Guides", href: "/blog" },
+      { label: "Issue archive", href: "/newsletter" },
       { label: NEWSLETTER_NAME, href: NEWSLETTER_URL, external: true },
-      { label: "Premium", href: "/upgrade" },
+      { label: "Premium waitlist", href: "/upgrade" },
     ],
   },
   {
@@ -38,7 +38,7 @@ const COLUMNS: { title: string; links: FooterLink[] }[] = [
   {
     title: "About",
     links: [
-      { label: "About", href: "/about" },
+      { label: "About Binder Grail", href: "/about" },
       { label: "Sign up", href: "/signup" },
       { label: "Contact", href: "mailto:hello@bindergrail.com" },
     ],
@@ -62,7 +62,7 @@ export default function Footer() {
               />
             </Link>
             <p className="mt-4 max-w-measure-lead text-ui text-pretty text-fg-muted">
-              Collect smarter. Spend less. Chase your grail.
+              Budget the hobby. Keep the grail.
             </p>
           </div>
 
@@ -95,7 +95,6 @@ export default function Footer() {
         <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6 font-mono text-meta text-fg-muted">
           <p className="figures">© {new Date().getFullYear()} Binder Grail</p>
           <p>Pokémon TCG tools and market analysis for frugal collectors.</p>
-          {/* slot footer.disclaimer (110), placeholder from the copy inventory */}
           <p className="w-full max-w-measure-card">
             Independent. Not affiliated with The Pokémon Company, PSA, or any retailer.
           </p>

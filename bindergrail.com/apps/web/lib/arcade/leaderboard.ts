@@ -1,4 +1,5 @@
 import { createClient } from "@/lib/supabase/server";
+import { insertScoreRow, type ScoreWriter } from "./score-insert";
 
 // Leaderboard lives in one table, `arcade_scores` (see the migration). Every
 // helper is defensive: until the migration is applied the table is absent, so
@@ -33,14 +34,7 @@ export async function submitScore(args: {
       score: args.score,
       meta: args.meta ?? {},
     };
-    // Upsert on the daily unique key so a repeat play of the same puzzle updates.
-    const { error } =
-      args.puzzleNumber != null
-        ? await supabase
-            .from("arcade_scores")
-            .upsert(row, { onConflict: "user_id,game,puzzle_number" })
-        : await supabase.from("arcade_scores").insert(row);
-    return { ok: !error };
+    return await insertScoreRow(supabase as unknown as ScoreWriter, row, args.puzzleNumber != null);
   } catch {
     return { ok: false };
   }

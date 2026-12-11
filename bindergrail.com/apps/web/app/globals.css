@@ -94,6 +94,7 @@
     --w-content: 64rem;
     --w-wide:    78rem;
     --w-rail:    8rem;        /* left date/number rail in ledgers */
+    --w-frame:   26rem;       /* app-frame screenshot (phone-width figure) */
     --gutter:    clamp(1.25rem, 5vw, 3rem);
     --header-h:  4.5rem;      /* site header row: 44px target + 2 x 14px */
 
@@ -120,7 +121,8 @@
     --fs-display: clamp(2.5rem, 1.6rem + 3.8vw, 4.25rem);
 
     --lh-tight: 1.08;  --lh-snug: 1.25;  --lh-ui: 1.5;  --lh-body: 1.65;
-    --tracking-display: -0.025em;
+    /* Tightens with the display clamp: -0.025em at 40px, -0.035em at 68px. */
+    --tracking-display: clamp(-0.035em, -0.018rem - 0.187vw, -0.025em);
     --tracking-title:   -0.015em;
     --tracking-caps:    0.06em;   /* mono uppercase labels */
 
@@ -313,6 +315,7 @@
   --container-wide: var(--w-wide);
   --container-form: 24rem;
   --container-rail: var(--w-rail);
+  --container-frame: var(--w-frame);
 
   --radius-1: var(--round-1);
   --radius-2: var(--round-2);

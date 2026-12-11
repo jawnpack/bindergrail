@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo/metadata";
+import { buildGameJsonLd } from "@/lib/seo/json-ld";
 import Band from "@/components/ui/Band";
 import Container from "@/components/ui/Container";
 import SpecList from "@/components/ui/SpecList";
@@ -6,22 +8,16 @@ import GameScreen from "@/components/games/GameScreen";
 import TableTalkGame from "@/components/games/table-talk/TableTalkGame";
 import JsonLd from "@/components/JsonLd";
 
-export const metadata: Metadata = {
-  title: "Table Talk — Haggle at the Card Show",
+export const metadata: Metadata = pageMetadata({
+  title: "Table Talk: a card-show haggling game for collectors",
   description:
-    "Table Talk is an endless card-show haggling game. Read the vendor, pick your tactics, talk the price down, and bank the biggest discount before you get thrown out.",
-  alternates: { canonical: "https://bindergrail.com/arcade/table-talk" },
-  openGraph: {
-    type: "website",
-    siteName: "Binder Grail",
-    title: "Table Talk — Haggle at the Card Show",
-    description:
-      "Work the table, read the vendor, and walk away with the biggest discount.",
-    url: "https://bindergrail.com/arcade/table-talk",
-  },
-};
+    "Table Talk is a free card-show haggling game. Read the vendor, pick your tactics, and talk the price down before you get thrown out. Unlimited runs, no sign-up.",
+  path: "/arcade/table-talk",
+  og: { variant: "arcade", title: "Table Talk" },
+  socialDescription: "Work the table, read the vendor, and walk away with the biggest discount.",
+});
 
-// {{tabletalk.rules.*}} max 70 each · {{game.keys.*}} action max 24
+// How-to-play steps max 70 each; key actions max 24.
 const HOW_TO_PLAY = [
   "A vendor offers a card at their asking price.",
   "Use tactics to talk the price down. Watch how they react.",
@@ -34,7 +30,7 @@ const KEYS = [
   { key: "Esc", action: "Back to games" },
 ];
 
-// {{tabletalk.about.vendor.*}} term max 24, detail max 70
+// Vendor notes: term max 24, detail max 70.
 const VENDOR_NOTES = [
   { term: "The Friendly Collector", detail: "Loves the hobby. Build rapport before you push." },
   { term: "The Busy Dealer", detail: "Distracted and time-pressed. Strike fast, keep it moving." },
@@ -45,7 +41,6 @@ const VENDOR_NOTES = [
 export default function TableTalkPage() {
   return (
     <>
-      {/* {{tabletalk.kicker}} max 28 · {{tabletalk.h1}} max 40 · {{tabletalk.lead}} max 120 */}
       <GameScreen
         id="table-talk"
         kicker="Table Talk · Quick play"
@@ -57,7 +52,7 @@ export default function TableTalkPage() {
         <TableTalkGame />
       </GameScreen>
 
-      {/* Crawlable content. {{tabletalk.about.*}}: h2 max 40, paragraphs max 420. */}
+      {/* Crawlable content. h2 max 40, paragraphs max 420. */}
       <Band labelledBy="table-talk-about">
         <Container width="measure" className="flex flex-col gap-10">
           <section>
@@ -91,19 +86,14 @@ export default function TableTalkPage() {
       </Band>
 
       <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@type": "SoftwareApplication",
-          "@id": "https://bindergrail.com/arcade/table-talk#game",
+        data={buildGameJsonLd({
+          slug: "/arcade/table-talk",
           name: "Table Talk",
-          applicationCategory: "GameApplication",
-          operatingSystem: "Web",
-          url: "https://bindergrail.com/arcade/table-talk",
           description:
             "An endless card-show haggling game: read the vendor, pick your tactics, and bank the biggest discount before you get thrown out.",
-          offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-        }}
+        })}
       />
+
     </>
   );
 }

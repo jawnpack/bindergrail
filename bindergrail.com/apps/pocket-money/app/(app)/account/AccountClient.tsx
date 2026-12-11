@@ -236,7 +236,7 @@ export default function AccountClient({
       await navigator.clipboard.writeText(SHARE_URL);
       setToast("Link copied.");
     } catch {
-      setToast("Couldn't copy — grab it from the address bar.");
+      setToast("Couldn't copy. Copy the link from the address bar.");
     }
   }
 

@@ -5,7 +5,7 @@ import { GRADES, type Confidence } from "@/lib/arcade/gutcheck/config";
 // confidence toggle. Controlled: the game owns both values.
 const CONFIDENCES: readonly Confidence[] = ["low", "medium", "high"];
 
-// {{gutcheck.picker.*}} max 24
+// Labels max 24.
 const L = { grade: "Call the grade", confidence: "Confidence (optional)" };
 
 export default function GradePicker({

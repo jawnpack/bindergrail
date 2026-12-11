@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo/metadata";
 import { getTodayPlay } from "@/lib/arcade/gutcheck/queries";
 import Band from "@/components/ui/Band";
 import Container from "@/components/ui/Container";
@@ -6,24 +7,22 @@ import GameScreen from "@/components/games/GameScreen";
 import ComingSoonPanel from "@/components/games/ComingSoonPanel";
 import GutCheckGame from "@/components/games/gut-check/GutCheckGame";
 import GradePreview from "@/components/games/gut-check/GradePreview";
-import JsonLd from "@/components/JsonLd";
 
-export const metadata: Metadata = {
-  title: "Gut Check — Guess the PSA Grade",
+// Unlaunched: noindex and out of the sitemap until the daily tables are live.
+// At launch, drop `noindex`, add the route back to sitemap.ts (it reads the
+// `launched` flag in lib/arcade/config.ts) and add buildGameJsonLd.
+export const metadata: Metadata = pageMetadata({
+  title: "Gut Check: a PSA grade guessing game for Pokémon cards",
   description:
-    "Gut Check is a daily card-grading game. Study a real, already-graded Pokémon card, predict its PSA grade, then see the confirmed grade and the visible clues behind it.",
-  alternates: { canonical: "https://bindergrail.com/arcade/gut-check" },
-  openGraph: {
-    type: "website",
-    siteName: "Binder Grail",
-    title: "Gut Check — Guess the PSA Grade",
-    description:
-      "Predict the PSA grade of real graded Pokémon cards and learn what the graders see.",
-    url: "https://bindergrail.com/arcade/gut-check",
-  },
-};
+    "Coming soon: Gut Check, a daily card-grading game. Study five real graded Pokémon cards shown raw, call each PSA grade, and see the clues the graders weighed.",
+  path: "/arcade/gut-check",
+  og: { variant: "arcade", title: "Gut Check" },
+  socialDescription:
+    "Coming soon: call the PSA grade of real graded Pokémon cards and learn what graders look for.",
+  noindex: true,
+});
 
-// {{gutcheck.rules.*}} max 70 each · {{game.keys.*}} action max 24
+// How-to-play steps max 70 each; key actions max 24.
 const HOW_TO_PLAY = [
   "Study the front, the back, and the condition notes.",
   "Call the grade from 1 to 10.",
@@ -45,7 +44,6 @@ export default async function GutCheckPage() {
 
   return (
     <>
-      {/* {{gutcheck.kicker}} max 28 · {{gutcheck.h1}} max 40 · {{gutcheck.lead}} max 120 */}
       <GameScreen
         id="gut-check"
         kicker="Gut Check"
@@ -74,7 +72,7 @@ export default async function GutCheckPage() {
         )}
       </GameScreen>
 
-      {/* Crawlable content, real HTML. {{gutcheck.about.*}}: h2 max 40, paragraphs max 420. */}
+      {/* Crawlable content, real HTML. h2 max 40, paragraphs max 420. */}
       <Band labelledBy="gut-check-about">
         <Container width="measure" className="flex flex-col gap-10">
           <section>
@@ -82,20 +80,20 @@ export default async function GutCheckPage() {
               About Gut Check
             </h2>
             <p className="mt-4 text-body text-pretty text-fg">
-              Gut Check is a daily game for Pokémon collectors who want to get better at reading
-              card condition. Each day you get five real, already-graded cards. Study the photos
-              and the condition notes, predict the PSA grade, then see the confirmed grade and a
-              short explanation of the visible clues: centering, corners, edges, surface, and
-              whitening.
+              Gut Check is a daily game in development for Pokémon collectors who want to read
+              card condition better. Each day will bring five real cards that PSA has already
+              graded, shown raw. Study the photos and the condition notes, call the PSA grade, then
+              see the confirmed grade and the visible clues behind it: centering, corners, edges,
+              surface, and whitening.
             </p>
           </section>
           <section aria-labelledby="gut-check-how">
             <h2 id="gut-check-how" className="font-mono text-caps uppercase text-fg-muted">
-              How it works
+              How it will work
             </h2>
             <ol className="mt-3 border-b border-line">
               {[
-                "Everyone gets the same five cards each day (resets at midnight ET).",
+                "Everyone gets the same five cards each day, reset at midnight ET.",
                 "Call each grade from 1 to 10, with an optional confidence.",
                 "Reveal the confirmed grade, how far off you were, and the clues behind it.",
                 "Share your result as a grid of squares: exact, within one, or further off.",
@@ -117,8 +115,8 @@ export default async function GutCheckPage() {
               What moves a grade
             </h2>
             <p className="mt-3 text-body text-pretty text-fg">
-              Graders weigh centering, corner sharpness, edge wear, surface scratches and print
-              lines together. No single flaw decides a grade on its own. Gut Check is a skill and
+              Graders weigh centering, corner sharpness, edge wear, surface scratches, and
+              print lines together. No single flaw decides a grade on its own. Gut Check is a skill and
               education game built on known graded examples; it won&apos;t tell you what an
               ungraded card will grade.
             </p>
@@ -130,20 +128,6 @@ export default async function GutCheckPage() {
         </Container>
       </Band>
 
-      <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@type": "SoftwareApplication",
-          "@id": "https://bindergrail.com/arcade/gut-check#game",
-          name: "Gut Check",
-          applicationCategory: "GameApplication",
-          operatingSystem: "Web",
-          url: "https://bindergrail.com/arcade/gut-check",
-          description:
-            "A daily Pokémon card-grading game. Predict the PSA grade of real graded cards and learn the visible clues behind each grade.",
-          offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-        }}
-      />
     </>
   );
 }

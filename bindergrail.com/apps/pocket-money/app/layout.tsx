@@ -13,11 +13,11 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   title: {
-    default: "Pocket Money — Pokémon TCG Budget Tracker",
+    default: "Pocket Money: a free Pokémon TCG and hobby budget tracker",
     template: "%s | Pocket Money",
   },
   description:
-    "Set a monthly budget, log every purchase, and track your Pokémon TCG spending. A Binder Grail tool.",
+    "Set a monthly budget, log every purchase, and track your Pokémon TCG spending. Free forever, with no bank linking and no ads. A Binder Grail tool.",
 };
 
 export default function RootLayout({

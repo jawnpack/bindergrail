@@ -6,10 +6,10 @@ import { inlineLinkClass } from "@/components/ui/link";
 // name, an optional static preview (aria-hidden, the caller's), and one line
 // pointing at a playable game. Server component, left aligned.
 
-// {{game.soon.status}} max 10 · {{game.soon.body}} max 60 · {{game.soon.link}} max 40
+// Labels: status max 10, body max 60, link max 40.
 const L = {
   status: "Coming",
-  body: "This game is not live yet.",
+  body: "Not live yet. It is still in development.",
   link: "Play The Cardboard Flip while you wait",
 };
 

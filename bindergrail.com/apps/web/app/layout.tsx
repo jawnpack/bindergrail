@@ -1,25 +1,27 @@
 import type { Metadata } from "next";
 import Script from "next/script";
 import JsonLd from "@/components/JsonLd";
+import { ogImage, ogImagePath } from "@/lib/seo/og";
 import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://bindergrail.com"),
   title: {
-    default: "Binder Grail: Pokémon TCG Market Analysis and Collecting",
+    default: "Binder Grail: Pokémon TCG market analysis and free tools",
     template: "%s | Binder Grail",
   },
   description:
-    "Practical Pokémon TCG market analysis, sealed product strategy, and honest buying advice for casual collectors.",
+    "Pokémon TCG market analysis, free collecting tools, and the Common Rare newsletter, for collectors on a budget. The data and tradeoffs, so you make the call.",
   openGraph: {
     siteName: "Binder Grail",
     type: "website",
     locale: "en_US",
-    images: [{ url: "/images/binder_grail_logo.png", width: 511, height: 234 }],
+    images: [ogImage({ variant: "hub" })],
   },
   twitter: {
     card: "summary_large_image",
     site: "@bindergrail",
+    images: [ogImagePath({ variant: "hub" })],
   },
 };
 
@@ -29,10 +31,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    // suppressHydrationWarning: an inline pre-paint script (components/ui/
-    // RevealObserver.tsx) adds the `reveal-ready` class to <html> before React
-    // hydrates. Only <html>'s own attributes are exempted, not its children.
-    <html lang="en" className="h-full" suppressHydrationWarning>
+    <html lang="en" className="h-full">
       <body className="min-h-full flex flex-col">
         {/* Google Tag Manager (noscript) */}
         <noscript>
@@ -52,7 +51,7 @@ export default function RootLayout({
               name: "Binder Grail",
               url: "https://bindergrail.com",
               description:
-                "Practical Pokémon TCG market analysis, sealed product strategy, and honest buying advice for casual collectors.",
+                "Pokémon TCG market analysis, free collecting tools, and the Common Rare newsletter, for collectors on a budget. The data and tradeoffs, so you make the call.",
             },
             {
               "@context": "https://schema.org",

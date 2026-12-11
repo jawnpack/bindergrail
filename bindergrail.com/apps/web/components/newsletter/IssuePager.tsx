@@ -39,8 +39,7 @@ function PagerCell({ cell }: { cell: Cell }) {
           href="/newsletter"
           className="text-ui text-fg after:absolute after:inset-0 after:content-['']"
         >
-          {/* {{pager.archive.title}} max 24 */}
-          <span className="link-underline">Every issue, one place</span>
+          <span className="link-underline">Back to every issue</span>
         </Link>
       )}
     </li>
@@ -48,7 +47,6 @@ function PagerCell({ cell }: { cell: Cell }) {
 }
 
 export default function IssuePager({ older, newer }: { older?: Issue; newer?: Issue }) {
-  // {{pager.prev}} max 16, {{pager.next}} max 16, {{pager.archive}} max 16
   const cells: Cell[] = [
     older
       ? { kind: "issue", issue: older, label: "Previous issue", dir: "prev" }
@@ -61,7 +59,6 @@ export default function IssuePager({ older, newer }: { older?: Issue; newer?: Is
   const shown = !older && !newer ? cells.slice(0, 1) : cells;
 
   return (
-    // {{pager.label}} max 20 (aria-label)
     <nav aria-label="More issues" className="max-w-measure">
       <ul
         className={`grid grid-cols-1 gap-px overflow-hidden rounded-2 border border-line bg-line ${shown.length > 1 ? "sm:grid-cols-2" : ""}`}

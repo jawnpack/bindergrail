@@ -9,12 +9,10 @@ export default function IssueSubscribe() {
     <RailLayout
       railBelowLg="stack"
       rail={
-        // {{issue.cta.kicker}} max 16
         <Kicker className="lg:pt-(--space-2)">Common Rare</Kicker>
       }
     >
-      {/* {{issue.cta.line}} max 48 */}
-      <p className="text-title-m text-balance text-fg">Get the next issue by email.</p>
+      <p className="text-title-m text-balance text-fg">Get the next one in your inbox.</p>
       <SubscribeLink variant="primary" className="mt-(--space-6)" />
     </RailLayout>
   );

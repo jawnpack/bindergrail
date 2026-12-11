@@ -20,7 +20,6 @@ export default function IssueHeader({
 }) {
   const meta: Meta[] = [
     { label: "Published", value: formatLongDate(date), dateTime: issueDateTime(date) },
-    // {{issue.meta.reading}} max 12, keeps the minutes figure
     { label: "Reading time", value: `${minutes} min read` },
   ];
 
@@ -29,7 +28,6 @@ export default function IssueHeader({
       <RailLayout className="mb-(--space-6)">
         <Link href="/newsletter" className={quietLinkClass}>
           <span aria-hidden="true">←</span>
-          {/* {{issue.backLink}} max 16 */}
           <span className="link-underline">Archive</span>
         </Link>
       </RailLayout>
@@ -37,7 +35,6 @@ export default function IssueHeader({
         railBelowLg="stack"
         rail={
           <p className="flex gap-x-(--space-4) font-mono text-caps uppercase text-fg-muted lg:flex-col lg:pt-(--space-2)">
-            {/* {{issue.kicker}} max 16 */}
             <span>Common Rare</span>
             {number ? <span className="figures">No. {formatIssueNumber(number)}</span> : null}
           </p>

@@ -11,7 +11,7 @@ import WaitlistJoined from "@/components/origins/WaitlistJoined";
 // optional newsletter opt-in, inline validation. Posts { email, source,
 // optedIntoNewsletter } to /api/waitlist (contract unchanged). The message
 // region is always in the DOM so screen readers hear errors when they appear.
-// Strings are copy slots ({{origins.form.*}}, limits in the C5 spec).
+// String limits are in the C5 spec.
 export default function WaitlistForm({ app }: { app: "origins" | "pocket-money" }) {
   const id = useId();
   const inputRef = useRef<HTMLInputElement>(null);
@@ -25,9 +25,9 @@ export default function WaitlistForm({ app }: { app: "origins" | "pocket-money" 
   const invalid = status === "invalid";
   const message =
     status === "invalid"
-      ? "Enter a full email address, like name@example.com." // {{origins.form.error.invalid}} max 60
+      ? "Enter a full email address, like name@example.com."
       : status === "failed"
-        ? "That did not go through. Try again in a minute." // {{origins.form.error.failed}} max 60
+        ? "That didn’t go through. Try again in a minute."
         : "";
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -49,7 +49,6 @@ export default function WaitlistForm({ app }: { app: "origins" | "pocket-money" 
       aria-busy={status === "loading" || undefined}
       className="flex max-w-measure-lead flex-col gap-(--space-2)"
     >
-      {/* {{origins.form.label}} max 24 */}
       <label htmlFor={`${id}-email`} className={fieldLabelClass}>
         Email address
       </label>
@@ -69,7 +68,6 @@ export default function WaitlistForm({ app }: { app: "origins" | "pocket-money" 
           aria-describedby={message ? errorId : undefined}
           className={`${fieldClass} sm:flex-1`}
         />
-        {/* {{origins.form.button}} max 18 / {{origins.form.button.loading}} max 18 */}
         <Button
           type="submit"
           variant="primary"
@@ -94,10 +92,9 @@ export default function WaitlistForm({ app }: { app: "origins" | "pocket-money" 
           onChange={(e) => setOptIn(e.target.checked)}
           className="mt-0.5 size-5 shrink-0 cursor-pointer accent-accent"
         />
-        {/* {{origins.form.optin}} max 110 */}
         <span>
           Also send me {NEWSLETTER_NAME}, the free {NEWSLETTER_CADENCE} Pokémon TCG newsletter.
-          Optional.
+          Unsubscribe anytime.
         </span>
       </label>
     </form>

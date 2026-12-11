@@ -6,7 +6,7 @@ import ResultMark from "./ResultMark";
 // End screen: exact count as a mono figure, the result row, the local daily
 // streak, share and the next actions. No state; the game passes everything.
 
-// {{gutcheck.results.*}}
+// Labels max 24.
 const L = {
   practice: "Gut Check practice",
   daily: "Gut Check",

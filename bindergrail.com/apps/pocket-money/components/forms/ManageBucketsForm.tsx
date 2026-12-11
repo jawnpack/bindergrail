@@ -351,7 +351,7 @@ export default function ManageBucketsForm({
                     }}
                     style={smallButtonStyle}
                   >
-                    – take
+                    − take
                   </button>
                   <button
                     disabled={busy}

@@ -12,10 +12,10 @@ export type LastDeal = {
   discountPct: number;
 };
 
-// {{tabletalk.deal.*}} max 20 each
+// Labels max 20 each.
 const L = {
   head: "Deal",
-  ask: "Original ask",
+  ask: "Asking price",
   paid: "You paid",
   saved: "You saved",
   off: "off",

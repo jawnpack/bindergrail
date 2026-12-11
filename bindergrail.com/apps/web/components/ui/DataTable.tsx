@@ -11,7 +11,10 @@ export type Column<Row> = {
   align?: "start" | "end";
   numeric?: boolean;
   hideBelow?: "sm" | "md";
+  /** Layout only (width, wrapping): lands on the header cell and every body cell. */
   className?: string;
+  /** Body cells only (type, color): never touches the mono caps header. */
+  cellClassName?: string;
 };
 
 const HIDE = { sm: "hidden sm:table-cell", md: "hidden md:table-cell" } as const;
@@ -72,7 +75,10 @@ export default function DataTable<Row>({
               className="border-b border-line transition-[background-color] duration-(--motion-fast) ease-system hover:bg-bg-raised"
             >
               {columns.map((c) => (
-                <td key={c.key} className={`py-4 pr-4 align-baseline last:pr-0 ${cellCls(c)}`}>
+                <td
+                  key={c.key}
+                  className={`py-4 pr-4 align-baseline last:pr-0 ${cellCls(c)} ${c.cellClassName ?? ""}`}
+                >
                   {c.cell(row)}
                 </td>
               ))}

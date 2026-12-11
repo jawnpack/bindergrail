@@ -9,7 +9,7 @@ import { formatPostDate } from "./post-stats";
 const COLUMNS: Column<PostMeta>[] = [
   {
     key: "date",
-    header: "Date", // {{slot hub.latest.col.date (10)}}
+    header: "Date",
     // Column className also lands on the <th>, so it carries layout only;
     // type styles live in the cell.
     className: "whitespace-nowrap md:w-44 lg:w-1/4", // lg: title column lines up with the section heading
@@ -21,7 +21,7 @@ const COLUMNS: Column<PostMeta>[] = [
   },
   {
     key: "title",
-    header: "Title", // {{slot hub.latest.col.title (10)}}
+    header: "Title",
     cell: (p) => (
       <Link href={`/blog/${p.slug}`} prefetch={false} className="text-fg hover:text-accent-text">
         <span className="link-underline text-pretty">{p.title}</span>
@@ -30,7 +30,7 @@ const COLUMNS: Column<PostMeta>[] = [
   },
   {
     key: "tag",
-    header: "Tag", // {{slot hub.latest.col.tag (10)}}
+    header: "Tag",
     align: "end",
     hideBelow: "sm",
     className: "whitespace-nowrap",

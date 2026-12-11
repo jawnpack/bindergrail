@@ -8,10 +8,8 @@ import Button from "@/components/ui/Button";
 // screen" art: the feature variant shows a mono data panel (the game's day,
 // cash and three prices) as the one visual. The game is static HTML served by
 // a rewrite, so links are plain <a> (Button and SmartLink handle /games/*).
-// Copy strings are placeholders kept from the previous banner (copywriter).
-// Slots: {{flip.kicker}} 28 · {{flip.title}} 20 · {{flip.body}} 160 ·
-// {{flip.meta}} x3 22 · {{flip.cta}} 18 · {{flip.strip.label}} 12 ·
-// {{flip.strip.line}} 110 · {{flip.strip.cta}} 18. Section label is "Games"
+// Copy limits: kicker 28, title 20, body 160, meta x3 22, button 18, strip
+// label 12, strip line 110, strip button 18. Section label is "Games"
 // (revamp decision 2); the panel figures are illustrative, aria-hidden.
 const GAME_URL = "/games/thecardboardflip";
 
@@ -37,9 +35,8 @@ function Feature() {
             The Cardboard Flip
           </h2>
           <p className="mb-6 max-w-measure-lead text-ui text-pretty text-fg-muted">
-            Sneaker resale is dead. You&apos;ve got $1,500, 30 days, and a card shop across the
-            street. Read the rumors, flip the hype, and open your own shop before rent catches up
-            with you.
+            Sneaker resale is dead. You have $1,500, 30 days, and a card shop across the street.
+            Read the rumors, flip the hype, and open your own shop before rent wins.
           </p>
           <MetaRow
             className="mb-8"
@@ -95,7 +92,7 @@ function Strip() {
           </span>
         </span>
         <span className="shrink-0 text-meta text-accent-text">
-          <span className="link-underline">Play the demo</span> →
+          <span className="link-underline">Play free</span> →
         </span>
       </span>
     </a>

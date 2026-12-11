@@ -18,15 +18,13 @@ export default function BlogIndex({ entries }: { entries: IndexEntry[] }) {
     <div className="flex-1 pt-(--section-y-tight) pb-(--section-y)">
       <Container width="wide">
         <header className="mb-(--space-8) max-w-measure">
-          {/* {{index.kicker}} max 30 */}
           <p className="mb-(--space-4) font-mono text-caps uppercase text-fg-muted">
-            Binder Grail guides
+            Pokémon TCG · Guides
           </p>
-          {/* {{index.h1}} max 24 */}
           <h1 className="text-title-l text-balance text-fg">Guides</h1>
-          {/* {{index.lead}} max 140 */}
           <p className="mt-(--space-5) text-lead text-pretty text-fg-muted">
-            Pokémon TCG guides on sealed product, grading, print cycles and set releases.
+            Frameworks and data on sealed product, grading, print cycles, and set releases. You
+            make the call.
           </p>
         </header>
 

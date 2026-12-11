@@ -10,8 +10,7 @@ export default function RelatedReading({ posts }: { posts: PostMeta[] }) {
   return (
     <section aria-labelledby="related-title" className="mb-(--space-8)">
       <h2 id="related-title" className="mb-(--space-4) scroll-mt-(--space-7) font-mono text-caps uppercase text-fg-muted">
-        {/* {{article.related.label}} max 24 */}
-        Related reading
+        Read next
       </h2>
       <ul className="border-t border-line">
         {posts.map((p) => (

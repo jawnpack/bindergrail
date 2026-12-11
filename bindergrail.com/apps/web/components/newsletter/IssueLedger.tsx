@@ -36,23 +36,18 @@ export default function IssueLedger({
             scope="col"
             className={`${head} hidden text-left lg:table-cell lg:w-[calc(var(--w-rail)+var(--space-6))]`}
           >
-            {/* {{ledger.head.month}} max 8 */}
             Month
           </th>
           <th scope="col" className={`${head} w-14 text-left sm:w-18`}>
-            {/* {{ledger.head.number}} max 4 */}
             No.
           </th>
           <th scope="col" className={`${head} text-left`}>
-            {/* {{ledger.head.title}} max 10 */}
             Title
           </th>
           <th scope="col" className={`${head} hidden w-28 text-left sm:table-cell`}>
-            {/* {{ledger.head.tag}} max 8 */}
             Tag
           </th>
           <th scope="col" className={`${head} w-20 text-right sm:w-24`}>
-            {/* {{ledger.head.date}} max 8 */}
             Date
           </th>
         </tr>

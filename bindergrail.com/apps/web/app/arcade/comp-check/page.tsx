@@ -1,15 +1,18 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo/metadata";
 import GameScreen from "@/components/games/GameScreen";
 import ComingSoonPanel from "@/components/games/ComingSoonPanel";
 
-export const metadata: Metadata = {
-  title: "Comp Check",
+export const metadata: Metadata = pageMetadata({
+  title: "Comp Check: higher or lower on Pokémon card prices",
   description:
-    "Comp Check — a daily Pokémon price game. Did the next card sell for more or less? Build the longest streak.",
-  alternates: { canonical: "https://bindergrail.com/arcade/comp-check" },
-};
+    "Coming soon: Comp Check, a daily Pokémon card price game. See what the last card sold for, call whether the next one sold for more or less, and build a streak.",
+  path: "/arcade/comp-check",
+  og: { variant: "arcade", title: "Comp Check" },
+  noindex: true,
+});
 
-// {{compcheck.rules.*}} max 70 each · {{game.keys.*}} action max 24
+// How-to-play steps max 70 each; key actions max 24.
 const HOW_TO_PLAY = [
   "See what the last card sold for.",
   "Guess if the next one sold for more or less.",
@@ -46,7 +49,6 @@ function CompPreview() {
 // Static: the page has no date-driven content until Comp Check launches.
 export default function CompCheckPage() {
   return (
-    // {{compcheck.kicker}} max 28 · {{compcheck.h1}} max 40 · {{compcheck.lead}} max 120
     <GameScreen
       id="comp-check"
       kicker="Comp Check"
@@ -55,7 +57,7 @@ export default function CompCheckPage() {
       howToPlay={HOW_TO_PLAY}
       keys={KEYS}
     >
-      <ComingSoonPanel name="Comp Check" tagline="10-card chain, daily" preview={<CompPreview />} />
+      <ComingSoonPanel name="Comp Check" tagline="10-card chain a day, when it opens" preview={<CompPreview />} />
     </GameScreen>
   );
 }

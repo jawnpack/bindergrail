@@ -1,5 +1,9 @@
 import MagicLinkForm from "../MagicLinkForm";
 import AuthIntro from "../AuthIntro";
+import type { Metadata } from "next";
+
+// Private page: robots noindex comes from the route group layout.
+export const metadata: Metadata = { title: "Sign in" };
 
 export default function LoginPage() {
   return (

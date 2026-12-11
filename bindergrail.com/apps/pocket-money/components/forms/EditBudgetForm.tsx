@@ -168,7 +168,7 @@ export default function EditBudgetForm({
               marginTop: -6,
             }}
           >
-            Your monthly envelope — hobby money, your rules.
+            Your monthly envelope. Your hobby money, your rules.
           </p>
 
           {error && (

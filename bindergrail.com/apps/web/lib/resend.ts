@@ -28,16 +28,16 @@ export async function sendWaitlistConfirmation(email: string) {
   const html = `
   <div style="font-family: Georgia, serif; max-width: 520px; margin: 0 auto; padding: 32px 24px; color: #1A1814;">
     <p style="font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: #B07035; margin-bottom: 16px;">Binder Grail</p>
-    <h1 style="font-size: 24px; font-weight: 700; margin: 0 0 16px;">You're on the Origins waitlist.</h1>
+    <h1 style="font-size: 24px; font-weight: 500; margin: 0 0 16px;">You're on the Origins waitlist.</h1>
     <p style="font-size: 15px; line-height: 1.7; color: #444;">
-      Origins is the collection tracker from Binder Grail. Log every card you own,
-      track condition and price paid, and see what your binder is actually worth.
+      Origins is the collection tracker Binder Grail is building: every card you own,
+      with condition, price paid, and grading status.
     </p>
     <p style="font-size: 15px; line-height: 1.7; color: #444;">
-      We'll email you the moment it launches. That's the only reason we'll use this address.
+      We'll email you when it opens.
     </p>
     <p style="font-size: 13px; line-height: 1.6; color: #7A7468; margin-top: 28px;">
-      In the meantime, our free newsletter Common Rare covers the Pok&eacute;mon TCG market every week:
+      In the meantime, our free newsletter Common Rare covers the Pokémon TCG market every week:
       <a href="https://commonrare.bindergrail.com" style="color: #B07035;">commonrare.bindergrail.com</a>
     </p>
   </div>`;

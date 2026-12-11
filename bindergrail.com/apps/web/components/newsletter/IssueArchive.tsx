@@ -36,13 +36,11 @@ export default function IssueArchive({
       <RailLayout
         className="mb-(--space-7)"
         rail={
-          // {{filter.rail}} max 10 (visual label; the group's aria-label is filter.label)
           <span aria-hidden="true" className="inline-flex min-h-11 items-center font-mono text-caps uppercase text-fg-muted">
             Topic
           </span>
         }
       >
-        {/* {{filter.label}} max 24 */}
         <FilterGroup
           options={TAGS}
           value={activeTag}
@@ -55,9 +53,7 @@ export default function IssueArchive({
       <IssueLedger
         key={activeTag}
         issues={visibleBeforeGate}
-        // {{ledger.caption}} max 40 (screen readers only)
         caption="Common Rare issues, newest first"
-        // {{ledger.empty}} max 60
         empty={`No ${activeTag} issues yet.`}
       />
 

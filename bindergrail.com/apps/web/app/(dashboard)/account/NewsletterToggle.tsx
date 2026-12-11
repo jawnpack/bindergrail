@@ -35,12 +35,12 @@ export default function NewsletterToggle({ initialSubscribed }: { initialSubscri
           </span>
         </button>
         <span id="nl-toggle-label" className="text-ui text-fg">
-          {subscribed ? "Receiving weekly issues" : "Not subscribed"}
+          {subscribed ? "Subscribed" : "Not subscribed"}
         </span>
       </div>
       {status === "error" && (
         <p id="nl-toggle-error" role="alert" className={`mt-(--space-2) ${fieldErrorClass}`}>
-          Something went wrong. Please try again.
+          Your preference didn&apos;t save. Try again.
         </p>
       )}
     </div>

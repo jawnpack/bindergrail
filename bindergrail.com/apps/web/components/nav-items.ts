@@ -7,7 +7,7 @@ export type NavKey = "blog" | "newsletter" | "pocket-money" | "origins" | "arcad
 export type NavItem = { key: NavKey; label: string; href: string; prefetch?: boolean };
 
 export const NAV_ITEMS: NavItem[] = [
-  { key: "blog", label: "Posts", href: "/blog" },
+  { key: "blog", label: "Guides", href: "/blog" },
   // Dynamic route (session + Beehiiv): never prefetched.
   { key: "newsletter", label: "Newsletter", href: "/newsletter", prefetch: false },
   { key: "pocket-money", label: "Pocket Money", href: "/pocket-money" },
@@ -17,4 +17,4 @@ export const NAV_ITEMS: NavItem[] = [
   { key: "about", label: "About", href: "/about" },
 ];
 
-export const SIGNUP = { label: "Sign up", href: "/signup" };
+export const SIGNUP = { label: "Sign up free", href: "/signup" };

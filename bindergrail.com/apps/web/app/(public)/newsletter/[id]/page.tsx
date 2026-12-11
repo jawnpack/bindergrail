@@ -14,9 +14,9 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { id } = await params;
   const issue = await getIssue(id);
-  if (!issue) return { title: "Issue Not Found" };
+  if (!issue) return { title: "Issue not found" };
   return {
-    title: `${issue.title} | Common Rare`,
+    title: issue.title,
     robots: { index: false, follow: false },
   };
 }
