@@ -55,7 +55,7 @@ export const SPECS = [
 export const STEPS = [
   {
     title: "Create an account",
-    body: "Name, email, password, and currency. Pocket Money has its own password sign-in.",
+    body: "Name, email, password, and currency. Pocket Money has its own password sign-in.",
   },
   {
     title: "Set the month",

@@ -41,7 +41,7 @@ const BIO = [
   "I spent over a decade in supply chain and ERP: inventory cycles, demand signals, and the gap between what systems say and what markets do. That lens fits the Pokémon TCG. Print cycles are supply problems. Secondary prices are demand signals. Reading the market is applied logistics.",
   "I grew up with Pokémon, drifted away like a lot of people my age, and came back. A sneakerhead background helped: limited releases, restock hunts, and resale markets work almost the same way. By the time I took sealed product seriously, I already knew how to think about it.",
   "I started Binder Grail because most Pokémon content tells you what's hot, not how to think. There is no shortage of hype. There is a shortage of frameworks: the thinking that lets you make your own call when the next set releases and nobody has covered it yet.",
-  "Everything here assumes a real budget and a real life. I show the data and the tradeoffs, and the call stays yours.",
+  "Everything here assumes a real budget and a real life. I show the data and the tradeoffs. You decide.",
 ];
 
 export default function AboutPage() {

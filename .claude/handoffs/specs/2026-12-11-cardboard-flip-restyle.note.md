@@ -50,3 +50,45 @@ node scripts/contrast.mjs --emit-flip
 
 - Done here (HTML and CSS only): a visually hidden `h2` "Locations" before `#places` (heading order h1 > h2 > h3), `color-scheme: light`, and `h1, th, strong, b` at weight 500 in `gamestyle.css`.
 - **To do in the tcgscalper source (JS templates):** the market tables (`<table class="mk">` in `js/game.js`, market, online listings and shop shelf) have no header cells. Add `<thead><tr><th scope="col">Box</th><th scope="col">Price</th><th scope="col"><span class="vh">Actions</span></th></tr></thead>` (two columns for the listing tables), then rebuild `game.bundle.js`. Mirror the same change here.
+
+## Addendum, phase 7 final fixes (2026-12-12): done here, port to tcgscalper
+
+Both items below are applied in this repo. Copy them into the tcgscalper source so the next `js/` copy does not undo them. No game logic changed; only markup and CSS.
+
+1. **`index.html`: hidden `h1` moved inside `<main id="board">`** (first child, before the hidden `h2` "Locations"), so it sits in a landmark (clears axe `region`). Same inline visually-hidden style as before; absolute, takes no grid slot.
+
+2. **`js/game.js`, market tables get a header row** (clears Lighthouse `td-has-header`). Exact change:
+
+   Add above `function renderCounter() {`:
+
+   ```js
+   // Column headers for the counter tables (a11y: every data cell has a header).
+   // Markup only; no game logic reads these.
+   const MK_HEAD3 = `<thead><tr><th scope="col">Box</th><th scope="col" class="num">Price</th><th scope="col"><span class="vh">Actions</span></th></tr></thead>`;
+   const MK_HEAD2 = `<thead><tr><th scope="col">Box</th><th scope="col" class="num">Price</th></tr></thead>`;
+   ```
+
+   Then in `renderCounter()` wrap the rows in `<tbody>` and prepend the header (three tables):
+
+   ```diff
+   - body.innerHTML = `<table class="mk">${rows}${mystery}</table>`;
+   + body.innerHTML = `<table class="mk">${MK_HEAD3}<tbody>${rows}${mystery}</tbody></table>`;
+
+   - ? `<table class="mk">${list.map(l => `<tr>...</tr>`).join("")}</table>`        (online listings)
+   + ? `<table class="mk">${MK_HEAD2}<tbody>${list.map(l => `<tr>...</tr>`).join("")}</tbody></table>`
+
+   - ? `<table class="mk">${shelf.map(l => `<tr>...</tr>`).join("")}</table>`       (shop shelf)
+   + ? `<table class="mk">${MK_HEAD2}<tbody>${shelf.map(l => `<tr>...</tr>`).join("")}</tbody></table>`
+   ```
+
+   The row templates (`<tr>...</tr>`) are unchanged.
+
+3. **`css/gamestyle.css`**: `.mk th` joins the mono caps label selector group (with `.inv th`), plus:
+
+   ```css
+   .mk th { text-align: left; color: var(--muted); padding: 6px 4px; border-bottom: 1px solid var(--line-strong); }
+   .mk th.num { text-align: right; padding-right: 8px; }
+   .vh { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+   ```
+
+Rebuild: `npm run build:flip --workspace=bindergrail.com` (writes `js/game.bundle.js` from market, rules, intro, game, progress). Verified: bundle equals the concatenated sources byte for byte, `node --check` passes on all six files.

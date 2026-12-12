@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import WordmarkHeader from "@/components/ui/WordmarkHeader";
+import MinimalFooter from "@/components/MinimalFooter";
 import { systemFontClass } from "../fonts-system";
 
 export const metadata: Metadata = {
@@ -16,13 +17,14 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
       {/* The Form template's signature: one plain sheet (--bg, hairline,
           --round-3) on the graphite desk (--bg-band), left-aligned on the
           page grid. Text and fields sit on the sheet, never on the desk. */}
-      <main className="flex-1 bg-bg-band">
+      <main id="main" tabIndex={-1} className="flex-1 bg-bg-band focus:outline-none">
         <div className="mx-auto w-full max-w-wide px-(--gutter) py-(--section-y-tight)">
           <div className="w-full max-w-form rounded-3 border border-line-band bg-bg p-(--space-5) sm:p-(--space-6)">
             {children}
           </div>
         </div>
       </main>
+      <MinimalFooter />
     </div>
   );
 }

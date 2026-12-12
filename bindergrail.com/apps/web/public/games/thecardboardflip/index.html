@@ -47,9 +47,6 @@
   <!-- Google Tag Manager (noscript) -->
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WB2SCKMX" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
-  <!-- Visually hidden page heading for crawlers and screen readers; the game draws its own UI. -->
-  <h1 style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">The Cardboard Flip</h1>
-
   <!-- Thin site header: back to Binder Grail and the games index. -->
   <nav id="sitebar" aria-label="Site">
     <a class="sb-home" href="/">Binder Grail</a>
@@ -72,6 +69,10 @@
 
   <!-- Locations on the left, the counter for where you are on the right -->
   <main id="board">
+    <!-- Visually hidden page heading for crawlers and screen readers; the game draws
+         its own UI. Inside <main> so it sits in a landmark (axe "region"). Absolute,
+         so it takes no grid slot. -->
+    <h1 style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">The Cardboard Flip</h1>
     <!-- Visually hidden h2 so the place-group h3s (BUY, SELL) sit under an h2
          (heading order h1 > h2 > h3). Absolute, so it takes no grid or flex slot. -->
     <h2 id="places-title" style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">Locations</h2>

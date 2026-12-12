@@ -1,6 +1,7 @@
 import Wordmark from "@/components/ui/Wordmark";
 import SmartLink from "@/components/ui/SmartLink";
 import SectionNumber from "@/components/ui/SectionNumber";
+import FooterMeta from "@/components/FooterMeta";
 import { NEWSLETTER_NAME, NEWSLETTER_URL } from "@/lib/site-config";
 
 // Site footer: wordmark and one line, then four numbered link columns, then
@@ -83,13 +84,7 @@ export default function Footer() {
           </nav>
         </div>
 
-        <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6 font-mono text-meta text-fg-muted">
-          <p className="figures">© {new Date().getFullYear()} Binder Grail</p>
-          <p>Pokémon TCG tools and market analysis for frugal collectors.</p>
-          <p className="w-full max-w-measure-card">
-            Independent. Not affiliated with The Pokémon Company, PSA, or any retailer.
-          </p>
-        </div>
+        <FooterMeta className="mt-12 border-t border-line pt-6" />
       </div>
     </footer>
   );

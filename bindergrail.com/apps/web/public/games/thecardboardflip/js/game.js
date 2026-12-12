@@ -293,6 +293,11 @@ function renderPlaces() {
   $("places").innerHTML = group("BUY", ["buy"]) + group("SELL", ["sell", "online", "shop"]);
 }
 
+// Column headers for the counter tables (a11y: every data cell has a header).
+// Markup only; no game logic reads these.
+const MK_HEAD3 = `<thead><tr><th scope="col">Box</th><th scope="col" class="num">Price</th><th scope="col"><span class="vh">Actions</span></th></tr></thead>`;
+const MK_HEAD2 = `<thead><tr><th scope="col">Box</th><th scope="col" class="num">Price</th></tr></thead>`;
+
 function renderCounter() {
   const pl = placeOf(state.location);
   $("here").textContent = pl.id.toUpperCase();
@@ -322,14 +327,14 @@ function renderCounter() {
       const mp = market.mysteryBox(pl.id);
       if (mp) mystery = `<tr class="mystery"><td class="nm">Mystery box<small>Unlabeled. Could be anything.</small></td><td class="pr">${money(mp)}<small>1 left</small></td><td class="act"><button type="button" class="btn tiny primary" onclick="buyMystery()">OPEN</button></td></tr>`;
     }
-    body.innerHTML = `<table class="mk">${rows}${mystery}</table>`;
+    body.innerHTML = `<table class="mk">${MK_HEAD3}<tbody>${rows}${mystery}</tbody></table>`;
     return;
   }
 
   if (pl.kind === "online") {
     const list = state.onlineListings;
     body.innerHTML = (list.length
-      ? `<table class="mk">${list.map(l => `<tr><td class="nm">${esc(l.product)}<small>${l.days} day${l.days === 1 ? "" : "s"} listed</small></td><td class="pr">${money(l.price)}<small>×${l.quantity}</small></td></tr>`).join("")}</table>`
+      ? `<table class="mk">${MK_HEAD2}<tbody>${list.map(l => `<tr><td class="nm">${esc(l.product)}<small>${l.days} day${l.days === 1 ? "" : "s"} listed</small></td><td class="pr">${money(l.price)}<small>×${l.quantity}</small></td></tr>`).join("")}</tbody></table>`
       : `<p class="empty">No listings yet. List boxes at your own price and they sell over the next few days, minus a 13% fee. Price near market and they move fast.</p>`)
       + `<button type="button" class="btn primary wide" onclick="openListingsSheet('online')">MANAGE LISTINGS</button>`;
     return;
@@ -344,7 +349,7 @@ function renderCounter() {
   }
   const shelf = state.shopShelf;
   body.innerHTML = (shelf.length
-    ? `<table class="mk">${shelf.map(l => `<tr><td class="nm">${esc(l.product)}<small>on shelf ${l.days} day${l.days === 1 ? "" : "s"}</small></td><td class="pr">${money(l.price)}<small>×${l.quantity}</small></td></tr>`).join("")}</table>`
+    ? `<table class="mk">${MK_HEAD2}<tbody>${shelf.map(l => `<tr><td class="nm">${esc(l.product)}<small>on shelf ${l.days} day${l.days === 1 ? "" : "s"}</small></td><td class="pr">${money(l.price)}<small>×${l.quantity}</small></td></tr>`).join("")}</tbody></table>`
     : `<p class="empty">Empty shelves. Stock boxes from your stash and set your price. No fees, and customers walk in every day.</p>`)
     + `<button type="button" class="btn primary wide" onclick="openListingsSheet('shop')">STOCK SHELVES</button>`;
 }

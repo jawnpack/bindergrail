@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Button from "@/components/ui/Button";
 import Wordmark from "@/components/ui/Wordmark";
+import SkipLink from "@/components/ui/SkipLink";
 import MenuToggle from "@/components/MenuToggle";
 import { NAV_ITEMS, SIGNUP, type NavKey } from "@/components/nav-items";
 
@@ -17,12 +18,7 @@ export default function SiteHeader({ current }: { current?: NavKey }) {
   const section = current && current !== "about" ? NAV_ITEMS.find((i) => i.key === current)?.label : undefined;
   return (
     <header data-print="hide" className="relative border-b border-line bg-bg">
-      <a
-        href="#main"
-        className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:inline-flex focus:min-h-11 focus:items-center focus:rounded-2 focus:bg-bg focus:px-4 focus:text-ui focus:text-fg"
-      >
-        Skip to content
-      </a>
+      <SkipLink />
       <div className="mx-auto flex h-(--header-h) w-full max-w-wide items-center justify-between gap-6 px-(--gutter)">
         {/* The section tag yields its room below 360px (wordmark, tag and
             Menu need ~357px) and from 1024 to 1279 (the nav needs it; the

@@ -54,7 +54,7 @@ Filter Search Console by page, query contains. Act per the house thresholds: low
 | grading | is grading pokemon cards worth it; psa vs cgc pokemon; psa grading cost; how long does psa grading take | newest page; sentence-case title, first full SEO cycle |
 | modern-vs-vintage | modern vs vintage pokemon cards; vintage pokemon cards investing | title now carries risk, supply, liquidity |
 | print-cycles | pokemon print cycles; pokemon reprints and prices; when to buy pokemon sealed | title lost "Understanding", gains "how reprints move prices" |
-| scalpers | beat pokemon scalpers; buy pokemon at msrp; pokemon restock alerts | title now "tools" |
+| scalpers | beat pokemon scalpers; buy pokemon at msrp; pokemon restock alerts | title now "Three ways to beat ... at retail prices" (updated 2026-12-12) |
 | deals | where to find good pokemon card deals; pokemon card deals; cheap pokemon cards | dropped "Actually" and "(Ranked)" |
 | collect-2026, evaluate | how to collect pokemon cards in 2026; how to evaluate a new pokemon set; is this pokemon set worth it | low risk, regression check only |
 

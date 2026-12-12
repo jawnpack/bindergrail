@@ -72,7 +72,7 @@ a { color: var(--accent-text); }
   outline-offset: 2px;
 }
 /* Mono caps label: the one shape for small headings and tags. */
-.places-group h3, #feed h3, .sheet-section h3, .inv th, .form-grid label, #tb-day, .tb-more-label {
+.places-group h3, #feed h3, .sheet-section h3, .inv th, .mk th, .form-grid label, #tb-day, .tb-more-label {
   font-family: var(--font-mono);
   font-size: var(--fs-label);
   font-weight: 500;
@@ -173,6 +173,10 @@ a { color: var(--accent-text); }
 }
 .mk .act { text-align: right; white-space: nowrap; }
 .mk .mystery td { background: var(--soft); }
+.mk th { text-align: left; color: var(--muted); padding: 6px 4px; border-bottom: 1px solid var(--line-strong); }
+.mk th.num { text-align: right; padding-right: 8px; }
+/* Visually hidden, still read by screen readers (e.g. the "Actions" column header). */
+.vh { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 
 .btn {
   font-size: var(--fs-label); font-family: var(--font-mono); font-weight: 500;
