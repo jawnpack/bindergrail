@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { getAllPosts } from "@/lib/posts";
 import { NEWSLETTER_CADENCE, NEWSLETTER_URL } from "@/lib/site-config";
 import JsonLd from "@/components/JsonLd";
@@ -19,6 +18,7 @@ import NumberedList from "@/components/hub/NumberedList";
 import Qualifier from "@/components/hub/Qualifier";
 import StatStrip from "@/components/hub/StatStrip";
 import TwoTone from "@/components/hub/TwoTone";
+import DashboardShot from "@/components/hub/DashboardShot";
 import { cumulativeByMonth, formatPostDate } from "@/components/hub/post-stats";
 
 export const metadata: Metadata = pageMetadata({
@@ -143,7 +143,7 @@ export default function HomePage() {
               headingLevel="h3"
               label="Read"
               title="Common Rare"
-              description={`The ${NEWSLETTER_CADENCE} newsletter from the author of these guides. Free.`}
+              description="A newsletter from the author of these guides. Free."
               href="/newsletter"
               prefetch={false}
               status={<StatusBadge status="live" label={cadence} />}
@@ -175,7 +175,7 @@ export default function HomePage() {
               description="Free browser games about the hobby. Start with The Cardboard Flip."
               href="/arcade"
               prefetch={false}
-              status={<StatusBadge status="new" />}
+              status={<StatusBadge status="live" />}
             />
             <IndexBlock
               n={6}
@@ -230,16 +230,7 @@ export default function HomePage() {
           </Button>
         </div>
         <figure className="mt-(--space-8)">
-          <div className="overflow-hidden rounded-3 border border-line">
-            <Image
-              src="/images/pocket-money/pm-dashboard-desktop.png"
-              alt="The Pocket Money dashboard showing a monthly budget, a wallet split into stashes, holds, an active grail, and a transaction log"
-              width={1328}
-              height={699}
-              sizes="(max-width: 1024px) 100vw, 900px"
-              className="h-auto w-full"
-            />
-          </div>
+          <DashboardShot />
           <figcaption className="mt-(--space-3) font-mono text-meta text-fg-muted">
             Pocket Money dashboard: budget, stashes, holds, and grail
           </figcaption>

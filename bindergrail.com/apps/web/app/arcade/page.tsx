@@ -104,7 +104,7 @@ export default function ArcadeLobby() {
 
       <Band labelledBy="games-newsletter" rhythm="tight">
         <Container width="wide" className="grid items-end gap-6 md:grid-cols-12">
-          <div className="md:col-span-8">
+          <div className="md:col-span-7 lg:col-span-8">
             <h2 id="games-newsletter" className="text-title-s text-fg">
               Between games
             </h2>
@@ -113,7 +113,7 @@ export default function ArcadeLobby() {
               Pokémon TCG product.
             </p>
           </div>
-          <div className="md:col-span-4 md:justify-self-end">
+          <div className="md:col-span-5 md:justify-self-end lg:col-span-4">
             <Button href={NEWSLETTER_URL} variant="secondary" arrow>
               Read {NEWSLETTER_NAME}
             </Button>

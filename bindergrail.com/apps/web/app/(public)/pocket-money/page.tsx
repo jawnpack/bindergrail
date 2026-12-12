@@ -124,7 +124,7 @@ export default function PocketMoneyPage() {
         title="Questions collectors ask"
         aside={
           <Button href={APP_SIGNUP_URL} variant="quiet" className="text-accent-text">
-            Start budgeting free
+            Start tracking free
           </Button>
         }
       >

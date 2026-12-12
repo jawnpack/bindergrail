@@ -12,7 +12,7 @@ const L = {
   body: "Read the vendor. Talk the price down. Take the deal or walk before someone gets annoyed enough to throw you out.",
   vendors: "The vendors",
   start: "Start haggling",
-  scoring: "Your score is the money you save before you're thrown out.",
+  scoring: "Your score is the total you save off asking prices in one run.",
 };
 
 const VENDOR_ORDER: VendorId[] = ["friendly", "busy", "tough"];

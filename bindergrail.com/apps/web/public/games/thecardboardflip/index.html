@@ -4,14 +4,24 @@
   <base href="/games/thecardboardflip/">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>The Cardboard Flip</title>
-  <meta name="description" content="$1,500. 30 days. Flip sealed trading card product, read the rumors, and open your own card shop.">
-  <meta property="og:title" content="The Cardboard Flip">
-  <meta property="og:description" content="$1,500. 30 days. Read the rumors, flip the hype, and open your own card shop. How fast can you do it?">
+  <title>The Cardboard Flip: free card-shop flipping game | Binder Grail</title>
+  <meta name="description" content="A free 30-day flipping challenge in your browser. Start with $1,500, read the rumors, trade sealed trading card product and open your own card shop.">
+  <meta property="og:site_name" content="Binder Grail">
+  <meta property="og:title" content="The Cardboard Flip: free card-shop flipping game | Binder Grail">
+  <meta property="og:description" content="A free 30-day flipping challenge in your browser. Start with $1,500, read the rumors, trade sealed trading card product and open your own card shop.">
   <meta property="og:type" content="website">
-  <meta name="twitter:card" content="summary">
   <meta property="og:url" content="https://bindergrail.com/games/thecardboardflip">
+  <!-- Absolute URLs: the <base> tag above would otherwise resolve relative paths under /games/thecardboardflip/. -->
+  <meta property="og:image" content="https://bindergrail.com/api/og?variant=arcade&amp;title=The+Cardboard+Flip">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The Cardboard Flip, a free 30-day card-shop flipping game from Binder Grail">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="The Cardboard Flip: free card-shop flipping game | Binder Grail">
+  <meta name="twitter:description" content="A free 30-day flipping challenge in your browser. Start with $1,500, read the rumors, trade sealed trading card product and open your own card shop.">
+  <meta name="twitter:image" content="https://bindergrail.com/api/og?variant=arcade&amp;title=The+Cardboard+Flip">
   <link rel="canonical" href="https://bindergrail.com/games/thecardboardflip">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"The Cardboard Flip","url":"https://bindergrail.com/games/thecardboardflip","description":"A free 30-day flipping challenge in your browser. Start with $1,500, read the rumors, trade sealed trading card product and open your own card shop.","genre":"Simulation","gamePlatform":"Web browser","applicationCategory":"Game","operatingSystem":"Any (web browser)","playMode":"SinglePlayer","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Binder Grail","url":"https://bindergrail.com"}}</script>
   <script>window.GAME_HOME = { label: "All games", url: "https://bindergrail.com/arcade" };</script>
   <link rel="preload" href="css/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <!-- tokens.css is generated (node scripts/contrast.mjs --emit-flip); load it first. -->
@@ -37,6 +47,9 @@
   <!-- Google Tag Manager (noscript) -->
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WB2SCKMX" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
+  <!-- Visually hidden page heading for crawlers and screen readers; the game draws its own UI. -->
+  <h1 style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">The Cardboard Flip</h1>
+
   <!-- Thin site header: back to Binder Grail and the games index. -->
   <nav id="sitebar" aria-label="Site">
     <a class="sb-home" href="/">Binder Grail</a>
@@ -59,7 +72,10 @@
 
   <!-- Locations on the left, the counter for where you are on the right -->
   <main id="board">
-    <nav id="places" aria-label="Locations"></nav>
+    <!-- Visually hidden h2 so the place-group h3s (BUY, SELL) sit under an h2
+         (heading order h1 > h2 > h3). Absolute, so it takes no grid or flex slot. -->
+    <h2 id="places-title" style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">Locations</h2>
+    <nav id="places" aria-labelledby="places-title"></nav>
     <section id="counter" aria-live="polite">
       <div id="counter-head">
         <h2 id="here">Local Game Store</h2>

@@ -49,6 +49,7 @@ export default async function GutCheckPracticePage() {
       }
       howToPlay={HOW_TO_PLAY}
       keys={KEYS}
+      coming={cards.length === 0}
     >
       {cards.length > 0 ? (
         <GutCheckGame cards={cards} challengeDate={null} puzzleNumber={number} mode="practice" />

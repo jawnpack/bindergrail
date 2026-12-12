@@ -55,7 +55,7 @@ export default function Outline({ items, label }: { items: OutlineItem[]; label:
                 <span aria-hidden="true" className="figures shrink-0 font-mono">
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <span className="text-pretty">{it.text}</span>
+                <span className="text-balance">{it.text}</span>
               </a>
             </li>
           );

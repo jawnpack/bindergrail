@@ -5,7 +5,7 @@ import { NEWSLETTER_CADENCE, NEWSLETTER_NAME } from "@/lib/site-config";
 // (revamp decision 4). Server shell; the form is the only client leaf.
 export default function NewsletterSignup() {
   return (
-    <section aria-labelledby="newsletter-title" className="border-t border-line pt-(--space-7)">
+    <section data-print="hide" aria-labelledby="newsletter-title" className="border-t border-line pt-(--space-7)">
       <p className="mb-(--space-4) font-mono text-caps uppercase text-fg-muted">
         {NEWSLETTER_NAME} newsletter
       </p>

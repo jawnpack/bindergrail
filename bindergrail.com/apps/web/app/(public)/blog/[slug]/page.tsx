@@ -134,7 +134,10 @@ export default async function BlogPostPage({
         {/* Reader grid: one column at the measure; at 1280px+ the outline
             takes the left margin and the column stays centred. */}
         <div className="mx-auto max-w-measure xl:grid xl:max-w-wide xl:grid-cols-[minmax(0,1fr)_minmax(0,var(--measure))_minmax(0,1fr)] xl:gap-x-(--space-8)">
-          <div className="xl:col-start-2">
+          {/* Source order: head, outline, body. Screen readers meet the h1
+              first and keyboard users reach the outline before the text;
+              the grid puts the outline in the left margin beside both. */}
+          <div className="xl:col-start-2 xl:row-start-1">
             <ArticleHero
               title={meta.title}
               lede={meta.description}
@@ -142,13 +145,23 @@ export default async function BlogPostPage({
               meta={[
                 { label: "Published", value: formatDate(meta.date), dateTime: meta.date },
                 ...(meta.updated && updatedLabel
-                  ? [{ label: "Updated", value: `Updated ${updatedLabel}`, dateTime: meta.updated }]
+                  ? [{ label: "Updated", showLabel: true, value: updatedLabel, dateTime: meta.updated }]
                   : []),
                 { label: "Reading time", value: `${readingMinutes(content)} min read` },
                 { label: "Tag", value: meta.tag },
               ]}
             />
+          </div>
 
+          {outline.length > 1 ? (
+            <aside data-print="hide" className="hidden xl:col-start-1 xl:row-span-2 xl:row-start-1 xl:block xl:justify-self-end">
+              <div className="sticky top-(--space-8) mt-(--space-10) -mx-1 max-h-[calc(100dvh-2*var(--space-8))] w-62 overflow-y-auto overscroll-contain px-1 pb-1">
+                <Outline items={outline} label="On this page" />
+              </div>
+            </aside>
+          ) : null}
+
+          <div className="xl:col-start-2 xl:row-start-2">
             <article className="[&>h2:first-child]:mt-0">
               <MDXRemote source={content} components={mdxComponents} />
             </article>
@@ -158,14 +171,6 @@ export default async function BlogPostPage({
               <NewsletterSignup />
             </div>
           </div>
-
-          {outline.length > 1 ? (
-            <aside className="hidden xl:col-start-1 xl:row-start-1 xl:block xl:justify-self-end">
-              <div className="sticky top-(--space-8) mt-(--space-10) w-60">
-                <Outline items={outline} label="On this page" />
-              </div>
-            </aside>
-          ) : null}
         </div>
       </div>
     </>

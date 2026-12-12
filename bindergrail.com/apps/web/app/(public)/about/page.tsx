@@ -112,7 +112,7 @@ export default function AboutPage() {
               description="Free browser games about the hobby. Start with The Cardboard Flip."
               href="/arcade"
               prefetch={false}
-              status={<StatusBadge status="new" />}
+              status={<StatusBadge status="live" />}
             />
           </IndexGrid>
         }

@@ -22,7 +22,7 @@ export default function ProductStatement() {
           arrow
           className="[&>span[aria-hidden]]:transition-transform [&>span[aria-hidden]]:duration-(--motion-fast) [&>span[aria-hidden]]:ease-system hover:[&>span[aria-hidden]]:translate-x-0.5"
         >
-          Create your free account
+          Start tracking free
         </Button>
         <SmartLink href={APP_LOGIN_URL} className={quietLinkClass}>
           <span className="link-underline">Returning? Sign in</span>

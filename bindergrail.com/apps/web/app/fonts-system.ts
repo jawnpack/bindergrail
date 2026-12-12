@@ -16,14 +16,16 @@ const inter = Inter({
   display: "swap",
 });
 
-// Mono sets small single-line labels only, so a late swap cannot shift
-// layout: not preloaded.
+// Preloaded since pass 3 (Dec 2026). It was not, on the theory that mono
+// only sets single-line labels; but at 375 a hero kicker wraps to two lines
+// in the fallback and to one in JetBrains Mono, so the late swap moved the
+// whole hero (home CLS 0.035 locally on a throttled cold load; prod mobile
+// CLS on /pocket-money was 0.102). Cost: two more preloaded woff2 per route.
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
   weight: ["400", "500"],
   variable: "--font-jetbrains-mono",
   display: "swap",
-  preload: false,
 });
 
 // Sets the v2 font variables on a migrated surface's layout wrapper.

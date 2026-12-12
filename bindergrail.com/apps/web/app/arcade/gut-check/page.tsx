@@ -53,8 +53,10 @@ export default async function GutCheckPage() {
             ? "Five graded cards a day, shown raw. Call each grade, then see what the graders saw."
             : "Coming soon: five graded cards a day, shown raw. Call each grade, then see what the graders saw."
         }
-        howToPlay={HOW_TO_PLAY}
+        // Pre-launch, "How it will work" below carries the rules.
+        howToPlay={play ? HOW_TO_PLAY : undefined}
         keys={KEYS}
+        coming={!play}
       >
         {play ? (
           <GutCheckGame

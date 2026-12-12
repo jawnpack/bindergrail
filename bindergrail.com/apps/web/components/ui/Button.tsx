@@ -8,6 +8,8 @@ import SmartLink from "./SmartLink";
 //  secondary  --line-strong boundary (>= 4.09:1), --fg text, raised on hover
 //  quiet      text + arrow, underline on hover. Inherits its color, so set
 //             one with className (text-fg, text-accent-text).
+// Labels never wrap (pass 3): a two-line button reads as two buttons.
+// Keep labels within the copy slot (24 chars) so they fit at 320px.
 type Variant = "primary" | "secondary" | "quiet";
 
 const VARIANT: Record<Variant, string> = {
@@ -17,7 +19,7 @@ const VARIANT: Record<Variant, string> = {
 };
 
 const BASE =
-  "inline-flex min-h-11 items-center justify-center gap-2 rounded-2 text-ui font-medium " +
+  "inline-flex min-h-11 items-center justify-center gap-2 rounded-2 text-ui font-medium whitespace-nowrap " +
   "transition-[background-color,border-color,color] duration-(--motion-fast) ease-system";
 
 export default function Button({

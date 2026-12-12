@@ -3,7 +3,6 @@ import { pageMetadata } from "@/lib/seo/metadata";
 import { buildGameJsonLd } from "@/lib/seo/json-ld";
 import Band from "@/components/ui/Band";
 import Container from "@/components/ui/Container";
-import SpecList from "@/components/ui/SpecList";
 import GameScreen from "@/components/games/GameScreen";
 import TableTalkGame from "@/components/games/table-talk/TableTalkGame";
 import JsonLd from "@/components/JsonLd";
@@ -21,20 +20,13 @@ export const metadata: Metadata = pageMetadata({
 const HOW_TO_PLAY = [
   "A vendor offers a card at their asking price.",
   "Use tactics to talk the price down. Watch how they react.",
-  "Take the deal or walk away, but don't get thrown out.",
+  "Take the deal or walk away before the vendor loses patience.",
 ];
 
 const KEYS = [
   { key: "Tab", action: "Move between tactics" },
   { key: "Enter", action: "Choose" },
   { key: "Esc", action: "Back to games" },
-];
-
-// Vendor notes: term max 24, detail max 70.
-const VENDOR_NOTES = [
-  { term: "The Friendly Collector", detail: "Loves the hobby. Build rapport before you push." },
-  { term: "The Busy Dealer", detail: "Distracted and time-pressed. Strike fast, keep it moving." },
-  { term: "The Tough Negotiator", detail: "Knows every comp. Subtlety works; bullying backfires." },
 ];
 
 // Fully static; the game is one client island.
@@ -66,12 +58,6 @@ export default function TableTalkPage() {
                 tactic, and know when to take the deal or walk. Push too hard and they&apos;ll have
                 you thrown out of the show.
               </p>
-            </section>
-            <section aria-labelledby="table-talk-vendors">
-              <h2 id="table-talk-vendors" className="mb-3 font-mono text-caps uppercase text-fg-muted">
-                The vendors
-              </h2>
-              <SpecList items={VENDOR_NOTES} />
             </section>
             <section aria-labelledby="table-talk-scoring">
               <h2 id="table-talk-scoring" className="font-mono text-caps uppercase text-fg-muted">

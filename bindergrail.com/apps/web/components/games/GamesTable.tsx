@@ -8,8 +8,10 @@ import BestRun from "./BestRun";
 import DailyPlayed from "./DailyPlayed";
 
 // The games index (template "Index table", design-system.md section 4): one
-// row per game. At 375 the row keeps name, status and the play link; type,
-// today and best join from sm/md up instead of scrolling sideways.
+// row per game. Below sm the row is number, game and the play link, with the
+// status badge folded under the one-liner (its own column would squeeze the
+// game cell to ~100px); status, today, type and best get columns from sm/lg
+// up instead of scrolling sideways. Only one badge is ever displayed.
 // Display strings: headers max 10, cells max 14.
 const L = {
   caption: "All games",
@@ -78,6 +80,9 @@ export default function GamesTable({ number, dateET }: { number: number; dateET:
         <span className="flex flex-col gap-1">
           <span className="text-ui font-medium text-fg">{g.name}</span>
           <span className="max-w-measure-card text-meta text-pretty text-fg-muted">{g.oneLiner}</span>
+          <span className="mt-1 sm:hidden">
+            <StatusBadge status={g.status} label={STATUS_LABEL[g.status]} />
+          </span>
         </span>
       ),
     },
@@ -93,6 +98,7 @@ export default function GamesTable({ number, dateET }: { number: number; dateET:
     {
       key: "status",
       header: L.status,
+      hideBelow: "sm",
       className: "w-px whitespace-nowrap",
       cell: (g) => <StatusBadge status={g.status} label={STATUS_LABEL[g.status]} />,
     },

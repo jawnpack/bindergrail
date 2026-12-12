@@ -27,9 +27,10 @@ const COLUMNS: Column<PostMeta>[] = [
       <Link
         href={`/blog/${p.slug}`}
         prefetch={false}
-        className="text-fg after:absolute after:inset-0 after:content-[''] hover:text-accent-text"
+        // Block, so the title balances (text-wrap acts on block boxes only).
+        className="block text-balance text-fg after:absolute after:inset-0 after:content-[''] hover:text-accent-text"
       >
-        <span className="link-underline text-pretty">{p.title}</span>
+        <span className="link-underline">{p.title}</span>
       </Link>
     ),
   },

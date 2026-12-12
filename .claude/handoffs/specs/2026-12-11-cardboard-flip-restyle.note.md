@@ -45,3 +45,8 @@ node scripts/contrast.mjs --emit-flip
 
 - Cut-scene and tutorial strings in `js/intro.js` and `js/game.js` contain em dashes and emoji (for example "HEAT KICKS — the last sneaker spot"), and the end screen in `index.html` shows "—" placeholders. They are game content in tcgscalper; fix them there (copywriter) and copy `js/` over.
 - Keyboard focus is not trapped inside the game's sheets and modals (it reaches the board behind). That is game logic (`js/game.js`); fix in tcgscalper if wanted.
+
+## Addendum, design pass 3 (2026-12-12)
+
+- Done here (HTML and CSS only): a visually hidden `h2` "Locations" before `#places` (heading order h1 > h2 > h3), `color-scheme: light`, and `h1, th, strong, b` at weight 500 in `gamestyle.css`.
+- **To do in the tcgscalper source (JS templates):** the market tables (`<table class="mk">` in `js/game.js`, market, online listings and shop shelf) have no header cells. Add `<thead><tr><th scope="col">Box</th><th scope="col">Price</th><th scope="col"><span class="vh">Actions</span></th></tr></thead>` (two columns for the listing tables), then rebuild `game.bundle.js`. Mirror the same change here.

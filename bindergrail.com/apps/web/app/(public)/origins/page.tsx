@@ -55,9 +55,14 @@ export default function OriginsPage() {
                 lead="Origins will track every card you own: condition, price paid, and grading status. Join the waitlist to hear when it opens."
               />
 
-              <div className="mt-(--space-7) md:mt-(--space-8)">
+              {/* One h2 for the outline, hidden: the Single focus template
+                  shows no heading between claim and form. Slot max 40. */}
+              <section aria-labelledby="origins-join" className="mt-(--space-7) md:mt-(--space-8)">
+                <h2 id="origins-join" className="sr-only">
+                  Join the Origins waitlist
+                </h2>
                 <WaitlistForm app="origins" />
-              </div>
+              </section>
 
               <div className="mt-(--space-7)">
                 <OriginsStatusLine

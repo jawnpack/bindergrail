@@ -14,8 +14,16 @@ import MoreGames from "./MoreGames";
 // column stacks under the panel, so rules are never hidden on a phone.
 // Server component; the game itself is the client island passed as children.
 
-// Labels max 16.
-const L = { back: "All games", rules: "How to play", keys: "Keyboard", more: "More games" };
+// Labels max 16. An unlaunched game ("coming") titles its rules in the
+// future tense and hides the keyboard list (there is nothing to press yet).
+// Omit `howToPlay` when the page explains the rules itself.
+const L = {
+  back: "All games",
+  rules: "How to play",
+  rulesComing: "How it will play",
+  keys: "Keyboard",
+  more: "More games",
+};
 
 export default function GameScreen({
   id,
@@ -24,14 +32,16 @@ export default function GameScreen({
   lead,
   howToPlay,
   keys,
+  coming = false,
   children,
 }: {
   id: string;
   kicker: string;
   title: string;
   lead?: string;
-  howToPlay: string[];
+  howToPlay?: string[];
   keys: GameKey[];
+  coming?: boolean;
   children: ReactNode;
 }) {
   return (
@@ -63,18 +73,22 @@ export default function GameScreen({
           </section>
 
           <aside className="flex flex-col gap-10 lg:col-span-4">
-            <div>
-              <h2 id={`${id}-rules`} className="mb-3 font-mono text-caps uppercase text-fg-muted">
-                {L.rules}
-              </h2>
-              <GameRules steps={howToPlay} labelId={`${id}-rules`} />
-            </div>
-            <div className="hidden md:block">
-              <h2 id={`${id}-keys`} className="mb-4 font-mono text-caps uppercase text-fg-muted">
-                {L.keys}
-              </h2>
-              <GameKeyList keys={keys} labelId={`${id}-keys`} />
-            </div>
+            {howToPlay && howToPlay.length > 0 ? (
+              <div>
+                <h2 id={`${id}-rules`} className="mb-3 font-mono text-caps uppercase text-fg-muted">
+                  {coming ? L.rulesComing : L.rules}
+                </h2>
+                <GameRules steps={howToPlay} labelId={`${id}-rules`} />
+              </div>
+            ) : null}
+            {coming ? null : (
+              <div className="hidden md:block">
+                <h2 id={`${id}-keys`} className="mb-4 font-mono text-caps uppercase text-fg-muted">
+                  {L.keys}
+                </h2>
+                <GameKeyList keys={keys} labelId={`${id}-keys`} />
+              </div>
+            )}
             <div>
               <h2 id={`${id}-more`} className="mb-3 font-mono text-caps uppercase text-fg-muted">
                 {L.more}

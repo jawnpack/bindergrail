@@ -47,7 +47,7 @@ const COLUMNS: { title: string; links: FooterLink[] }[] = [
 
 export default function Footer() {
   return (
-    <footer className="mt-auto border-t border-line bg-bg-raised">
+    <footer data-print="hide" className="mt-auto border-t border-line bg-bg-raised">
       <div className="mx-auto w-full max-w-wide px-(--gutter) py-(--section-y-tight)">
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-4">

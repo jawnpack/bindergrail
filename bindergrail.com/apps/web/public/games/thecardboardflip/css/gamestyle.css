@@ -61,8 +61,11 @@ body {
 ::selection { background: var(--soft); }
 button { font-family: inherit; color: inherit; font-weight: 500; }
 button:disabled { opacity: .45; cursor: default; }
+/* Light only, like the site: native controls never render dark. */
+:root { color-scheme: light; }
 h2, h3 { margin: 0; font-weight: 500; }
-strong, b { font-weight: 500; }
+/* No browser-default bold anywhere (house rule: 400 and 500 only). */
+h1, th, strong, b { font-weight: 500; }
 a { color: var(--accent-text); }
 :where(a, button, input, select, textarea, [tabindex]):focus-visible {
   outline: 2px solid var(--focus-ring);

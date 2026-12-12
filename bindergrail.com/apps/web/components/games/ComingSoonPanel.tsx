@@ -8,7 +8,7 @@ import StatusBadge from "@/components/ui/StatusBadge";
 // Labels: status max 10, body max 60, link max 40.
 const L = {
   status: "Coming",
-  body: "Not live yet. It is still in development.",
+  body: "Still in development.",
   link: "Play The Cardboard Flip while you wait",
 };
 
@@ -25,7 +25,7 @@ export default function ComingSoonPanel({
     <div className="flex w-full max-w-measure grow flex-col gap-8 p-6 sm:p-10">
       <div className="flex flex-wrap items-center gap-3">
         <StatusBadge status="soon" label={L.status} />
-        <span className="figures font-mono text-meta text-fg-muted">{tagline}</span>
+        <span className="figures font-mono text-meta text-pretty text-fg-muted">{tagline}</span>
       </div>
       {/* The page h1 already names the game, so the panel heading is for
           assistive tech only (the preview itself is aria-hidden). */}

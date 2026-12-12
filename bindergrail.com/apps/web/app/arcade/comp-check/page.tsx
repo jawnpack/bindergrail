@@ -56,6 +56,7 @@ export default function CompCheckPage() {
       lead="Coming soon: a daily chain of real Pokémon card sales. Call whether the next one sold for more or less."
       howToPlay={HOW_TO_PLAY}
       keys={KEYS}
+      coming
     >
       <ComingSoonPanel name="Comp Check" tagline="10-card chain a day, when it opens" preview={<CompPreview />} />
     </GameScreen>

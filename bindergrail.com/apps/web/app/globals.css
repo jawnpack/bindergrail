@@ -152,9 +152,26 @@
   }
 
   html {
+    /* Light only (pass 3): native controls, scrollbars and autofill never
+       switch to a dark rendering under an OS dark theme. */
+    color-scheme: light;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
     background-color: var(--neutral-25);
     color: var(--neutral-900);
     font-family: var(--font-family-sans);
+  }
+  /* Default wraps (pass 3): headings balance, running text avoids a
+     one-word last line. Zero specificity, so a class always wins. */
+  :where(h1, h2, h3, h4, figcaption) {
+    text-wrap: balance;
+  }
+  :where(p, li, dd, dt, blockquote, td) {
+    text-wrap: pretty;
+  }
+  /* Fragment jumps land with air above the target. */
+  :where([id]) {
+    scroll-margin-top: var(--space-6);
   }
   body {
     font-size: var(--fs-ui);
@@ -188,6 +205,8 @@
   font-family: var(--font-family-sans);
   background-color: var(--bg);
   color: var(--fg);
+  /* Native checkboxes, radios and range inputs take the section accent. */
+  accent-color: var(--accent);
 }
 [data-surface] ::selection {
   background-color: var(--bg-selected);
@@ -411,6 +430,25 @@
   --shadow-overlay: var(--elevation-overlay);
 }
 /* ═══ end DESIGN SYSTEM v2 ═══════════════════════════════════════════ */
+
+/* ─── Print (pass 3): the page's content on plain paper ───────────── */
+@media print {
+  [data-surface] {
+    --bg: transparent;
+    --bg-band: transparent;
+    --bg-raised: transparent;
+  }
+  /* Chrome, menus, margin outline and sign-up asks do not print. */
+  [data-print="hide"] {
+    display: none !important;
+  }
+  /* Running-text links print their destination. */
+  article a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.85em;
+    color: var(--fg-muted);
+  }
+}
 
 /* ─── Reduced motion: everything off ─────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
