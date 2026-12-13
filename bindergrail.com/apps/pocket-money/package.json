@@ -7,7 +7,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test:wallet": "node --test lib/pocket-money/wallet.test.ts"
+    "test:wallet": "node --test lib/pocket-money/wallet.test.ts",
+    "test:tester": "node --test lib/pocket-money/tester.test.ts",
+    "test:spendable": "node --test lib/pocket-money/spendable.test.ts"
   },
   "dependencies": {
     "@bindergrail/database": "*",

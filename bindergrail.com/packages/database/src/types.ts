@@ -232,18 +232,98 @@ export type Database = {
         }
         Relationships: []
       }
+      pm_recurring: {
+        Row: {
+          id: string
+          user_id: string
+          name: string
+          amount: number
+          tag: string | null
+          note: string | null
+          bucket_id: string | null
+          cadence: 'weekly' | 'monthly' | 'yearly'
+          anchor_date: string
+          active_from: string
+          auto_reserve: boolean
+          paused: boolean
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          user_id: string
+          name: string
+          amount: number
+          tag?: string | null
+          note?: string | null
+          bucket_id?: string | null
+          cadence: 'weekly' | 'monthly' | 'yearly'
+          anchor_date: string
+          active_from: string
+          auto_reserve?: boolean
+          paused?: boolean
+        }
+        Update: {
+          name?: string
+          amount?: number
+          tag?: string | null
+          note?: string | null
+          bucket_id?: string | null
+          cadence?: 'weekly' | 'monthly' | 'yearly'
+          anchor_date?: string
+          active_from?: string
+          auto_reserve?: boolean
+          paused?: boolean
+        }
+        Relationships: []
+      }
+      pm_recurring_occurrences: {
+        Row: {
+          id: string
+          user_id: string
+          recurring_id: string
+          due_date: string
+          status: 'reserved' | 'posted' | 'skipped'
+          amount: number
+          bucket_id: string | null
+          transaction_id: string | null
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          user_id: string
+          recurring_id: string
+          due_date: string
+          status: 'reserved' | 'posted' | 'skipped'
+          amount: number
+          bucket_id?: string | null
+          transaction_id?: string | null
+        }
+        Update: {
+          status?: 'reserved' | 'posted' | 'skipped'
+          amount?: number
+          bucket_id?: string | null
+          transaction_id?: string | null
+        }
+        Relationships: []
+      }
       pm_user_settings: {
         Row: {
           user_id: string
           cash_reserve: number
           updated_at: string
+          onboarded_at: string | null
+          timezone: string | null
         }
         Insert: {
           user_id: string
           cash_reserve?: number
+          onboarded_at?: string | null
+          timezone?: string | null
         }
         Update: {
           cash_reserve?: number
+          onboarded_at?: string | null
+          timezone?: string | null
         }
         Relationships: []
       }
@@ -271,7 +351,19 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      pm_post_occurrence: {
+        Args: {
+          p_recurring_id: string
+          p_due_date: string
+          p_date: string
+          p_amount?: number | null
+        }
+        Returns: string
+      }
+      pm_complete_hold: {
+        Args: { p_hold_id: string; p_date: string }
+        Returns: string
+      }
     }
     Enums: {
       [_ in never]: never
