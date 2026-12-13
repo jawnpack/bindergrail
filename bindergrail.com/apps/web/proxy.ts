@@ -39,15 +39,6 @@ export async function proxy(request: NextRequest) {
   } = await supabase.auth.getUser();
 
   const pathname = request.nextUrl.pathname;
-  const hostname = request.headers.get("host") ?? "";
-
-  // Subdomain routing — origins.bindergrail.com serves the Origins landing
-  // page from this app. (pocketmoney.bindergrail.com is its own Vercel app.)
-  if (hostname.startsWith("origins.")) {
-    const url = request.nextUrl.clone();
-    url.pathname = "/origins";
-    return NextResponse.rewrite(url);
-  }
 
   // Protect /account and /newsletter/[id] — redirect to /login if not authenticated
   // Note: /newsletter index is public; only sub-routes (individual issues) are protected

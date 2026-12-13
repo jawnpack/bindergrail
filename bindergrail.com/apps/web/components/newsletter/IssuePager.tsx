@@ -1,0 +1,71 @@
+import Link from "next/link";
+import type { Issue } from "@/lib/beehiiv";
+import { formatIssueNumber, formatShortDate, issueDateTime } from "./format";
+
+// Previous (older) and next (newer) issue, as two cards. A missing neighbor becomes a link back to the archive, so there
+// is never a hole. The whole card is the link's hit area.
+type Cell =
+  | { kind: "issue"; issue: Issue; label: string; dir: "prev" | "next" }
+  | { kind: "archive"; label: string };
+
+function PagerCell({ cell }: { cell: Cell }) {
+  const next = cell.kind === "issue" && cell.dir === "next";
+  return (
+    <li
+      className={`card relative flex flex-col gap-(--space-2) p-(--space-5) transition-[background-color] duration-(--motion-fast) ease-system hover:bg-bg-raised md:p-(--space-6) ${next ? "sm:items-end sm:text-right" : ""}`}
+    >
+      <span className="text-label text-fg-muted">
+        {cell.kind === "issue" && cell.dir === "prev" ? <span aria-hidden="true">← </span> : null}
+        {cell.label}
+        {next ? <span aria-hidden="true"> →</span> : null}
+      </span>
+      {cell.kind === "issue" ? (
+        <>
+          <Link
+            href={`/newsletter/${cell.issue.id}`}
+            prefetch={false}
+            className="text-ui text-pretty text-fg after:absolute after:inset-0 after:content-['']"
+          >
+            <span className="link-underline">{cell.issue.title}</span>
+          </Link>
+          <span className="figures text-meta text-fg-muted">
+            No. {formatIssueNumber(cell.issue.number)} ·{" "}
+            <time dateTime={issueDateTime(cell.issue.date)}>{formatShortDate(cell.issue.date)}</time>
+          </span>
+        </>
+      ) : (
+        <Link
+          href="/newsletter"
+          className="text-ui text-fg after:absolute after:inset-0 after:content-['']"
+        >
+          <span className="link-underline">Back to every issue</span>
+        </Link>
+      )}
+    </li>
+  );
+}
+
+export default function IssuePager({ older, newer }: { older?: Issue; newer?: Issue }) {
+  const cells: Cell[] = [
+    older
+      ? { kind: "issue", issue: older, label: "Previous issue", dir: "prev" }
+      : { kind: "archive", label: "Archive" },
+    newer
+      ? { kind: "issue", issue: newer, label: "Next issue", dir: "next" }
+      : { kind: "archive", label: "Archive" },
+  ];
+  // Two archive cells say the same thing twice: keep one.
+  const shown = !older && !newer ? cells.slice(0, 1) : cells;
+
+  return (
+    <nav aria-label="More issues" className="max-w-prose">
+      <ul
+        className={`grid grid-cols-1 gap-3 ${shown.length > 1 ? "sm:grid-cols-2" : ""}`}
+      >
+        {shown.map((cell, i) => (
+          <PagerCell key={i} cell={cell} />
+        ))}
+      </ul>
+    </nav>
+  );
+}

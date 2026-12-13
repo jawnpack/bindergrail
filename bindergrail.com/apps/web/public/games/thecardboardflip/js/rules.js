@@ -1,4 +1,4 @@
-// rules.js — rent, debt, shop goal, ripping and Grail odds.
+// rules.js: rent, debt, shop goal, ripping and Grail odds.
 // Shared by the game (js/game.js) and the balance simulator (tools/simulate.js).
 // Every number a designer might tune lives in RULES.
 

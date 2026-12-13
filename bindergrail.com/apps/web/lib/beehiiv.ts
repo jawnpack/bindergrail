@@ -2,6 +2,14 @@ const BASE = "https://api.beehiiv.com/v2";
 const PUB = process.env.BEEHIIV_PUBLICATION_ID!;
 const KEY = process.env.BEEHIIV_API_KEY!;
 
+/** Upper bound for any single Beehiiv call. Routes and login must never hang on it. */
+export const BEEHIIV_TIMEOUT_MS = 8000;
+
+/** fetch with a hard timeout. Rejects with a TimeoutError when Beehiiv stalls. */
+function beehiivFetch(url: string, init: RequestInit = {}): Promise<Response> {
+  return fetch(url, { ...init, signal: AbortSignal.timeout(BEEHIIV_TIMEOUT_MS) });
+}
+
 // ─── Types ────────────────────────────────────────────────────────────────────
 
 export type Issue = {
@@ -29,8 +37,20 @@ function isConfigured() {
   return Boolean(process.env.BEEHIIV_API_KEY && process.env.BEEHIIV_PUBLICATION_ID);
 }
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-function detectTag(post: any): Issue["tag"] {
+/** The subset of a Beehiiv post (list endpoint) this module reads. */
+type BeehiivPostSummary = {
+  id: string;
+  title: string;
+  subtitle?: string | null;
+  preview_text?: string | null;
+  meta_default_description?: string | null;
+  /** Unix timestamp (seconds) */
+  publish_date: number;
+};
+
+type BeehiivPostsResponse = { data?: BeehiivPostSummary[] };
+
+function detectTag(post: BeehiivPostSummary): Issue["tag"] {
   const desc: string =
     (post.meta_default_description ?? post.subtitle ?? post.preview_text ?? "").toLowerCase();
   if (desc.includes("advice") || desc.includes("tip")) return "Advice";
@@ -55,7 +75,7 @@ export async function getIssues(): Promise<Issue[]> {
   if (!isConfigured()) return [];
 
   try {
-    const res = await fetch(
+    const res = await beehiivFetch(
       `${BASE}/publications/${PUB}/posts?status=confirmed&platform=both&limit=100&order_by=publish_date&direction=desc`,
       {
         headers: { Authorization: `Bearer ${KEY}` },
@@ -63,12 +83,11 @@ export async function getIssues(): Promise<Issue[]> {
       }
     );
     if (!res.ok) return [];
-    const data = await res.json();
+    const data = (await res.json()) as BeehiivPostsResponse;
     const posts = data.data ?? [];
 
     return posts.map(
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      (post: any, index: number): Issue => ({
+      (post, index): Issue => ({
         id: post.id as string,
         title: post.title as string,
         subtitle: (post.subtitle ?? post.preview_text ?? "") as string,
@@ -87,7 +106,7 @@ export async function getIssue(id: string): Promise<IssueDetail | null> {
   if (!isConfigured()) return null;
 
   try {
-    const res = await fetch(
+    const res = await beehiivFetch(
       `${BASE}/publications/${PUB}/posts/${id}?expand[]=free_email_content`,
       {
         headers: { Authorization: `Bearer ${KEY}` },
@@ -121,7 +140,7 @@ export async function subscribeToBeehiiv(
   email: string,
   utmSource: string = "site"
 ): Promise<string | undefined> {
-  const res = await fetch(`${BASE}/publications/${PUB}/subscriptions`, {
+  const res = await beehiivFetch(`${BASE}/publications/${PUB}/subscriptions`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -134,36 +153,51 @@ export async function subscribeToBeehiiv(
       utm_source: utmSource,
     }),
   });
-  const data = await res.json();
-  return data.data?.id as string | undefined;
+  // A failed upstream call must surface: callers report failure instead of
+  // telling the visitor they are subscribed. Status only, never the body.
+  if (!res.ok) throw new Error(`Beehiiv subscribe failed: ${res.status}`);
+  const data = (await res.json()) as { data?: { id?: string } };
+  return data.data?.id;
 }
 
 /**
- * Look up a Beehiiv subscription by email. Returns the subscriber id and
- * whether it's currently active, or null if the email isn't a subscriber.
- * The id is returned even for inactive subscriptions so a later re-subscribe
- * can reuse it; `active` reflects real subscription status.
+ * Outcome of a Beehiiv lookup by email. Only "found" and "not_found" are
+ * positive answers from Beehiiv; "unknown" means we could not tell (missing
+ * keys, timeout, 429, 5xx, bad payload) and callers must NOT write state.
  */
-export async function getBeehiivSubscription(
-  email: string
-): Promise<{ id: string; active: boolean } | null> {
-  if (!isConfigured()) return null;
-  const res = await fetch(
-    `${BASE}/publications/${PUB}/subscriptions/by_email/${encodeURIComponent(email)}`,
-    { headers: { Authorization: `Bearer ${KEY}` } }
-  );
-  if (!res.ok) return null; // 404 = not a subscriber
-  const data = await res.json();
-  const sub = data.data;
-  if (!sub?.id) return null;
-  return { id: sub.id as string, active: sub.status === "active" };
+export type BeehiivLookup =
+  | { status: "found"; id: string; active: boolean }
+  | { status: "not_found" }
+  | { status: "unknown" };
+
+/**
+ * Look up a Beehiiv subscription by email. The id is returned even for
+ * inactive subscriptions so a later re-subscribe can reuse it; `active`
+ * reflects real subscription status. Never throws.
+ */
+export async function lookupBeehiivSubscription(email: string): Promise<BeehiivLookup> {
+  if (!isConfigured()) return { status: "unknown" };
+  try {
+    const res = await beehiivFetch(
+      `${BASE}/publications/${PUB}/subscriptions/by_email/${encodeURIComponent(email)}`,
+      { headers: { Authorization: `Bearer ${KEY}` } }
+    );
+    if (res.status === 404) return { status: "not_found" };
+    if (!res.ok) return { status: "unknown" };
+    const data = (await res.json()) as { data?: { id?: unknown; status?: unknown } };
+    const sub = data.data;
+    if (!sub || typeof sub.id !== "string" || !sub.id) return { status: "unknown" };
+    return { status: "found", id: sub.id, active: sub.status === "active" };
+  } catch {
+    return { status: "unknown" };
+  }
 }
 
 export async function updateBeehiivTag(
   subscriberId: string,
   plan: "free" | "premium" | "premium_waitlist"
 ): Promise<void> {
-  await fetch(`${BASE}/publications/${PUB}/subscriptions/${subscriberId}`, {
+  await beehiivFetch(`${BASE}/publications/${PUB}/subscriptions/${subscriberId}`, {
     method: "PATCH",
     headers: {
       "Content-Type": "application/json",
@@ -174,7 +208,7 @@ export async function updateBeehiivTag(
 }
 
 export async function unsubscribeFromBeehiiv(subscriberId: string): Promise<void> {
-  await fetch(`${BASE}/publications/${PUB}/subscriptions/${subscriberId}`, {
+  await beehiivFetch(`${BASE}/publications/${PUB}/subscriptions/${subscriberId}`, {
     method: "PATCH",
     headers: {
       "Content-Type": "application/json",
@@ -185,7 +219,7 @@ export async function unsubscribeFromBeehiiv(subscriberId: string): Promise<void
 }
 
 export async function resubscribeToBeehiiv(subscriberId: string): Promise<void> {
-  await fetch(`${BASE}/publications/${PUB}/subscriptions/${subscriberId}`, {
+  await beehiivFetch(`${BASE}/publications/${PUB}/subscriptions/${subscriberId}`, {
     method: "PATCH",
     headers: {
       "Content-Type": "application/json",

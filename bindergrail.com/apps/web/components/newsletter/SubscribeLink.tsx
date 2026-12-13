@@ -1,0 +1,26 @@
+import Button from "@/components/ui/Button";
+import { NEWSLETTER_CADENCE, NEWSLETTER_URL } from "@/lib/site-config";
+
+// The honest subscribe prompt: a link to the Common Rare newsletter on
+// Beehiiv (commonrare.bindergrail.com), with a note saying where it
+// goes and how often it sends. Cadence comes from lib/site-config only.
+const HOST = new URL(NEWSLETTER_URL).host;
+
+export default function SubscribeLink({
+  variant = "secondary",
+  className = "",
+}: {
+  variant?: "primary" | "secondary";
+  className?: string;
+}) {
+  return (
+    <div className={`flex flex-col items-start gap-(--space-3) ${className}`}>
+      <Button href={NEWSLETTER_URL} variant={variant} arrow>
+        Subscribe free
+      </Button>
+      <p className="note text-fg-muted">
+        Email from {HOST}. Free, {NEWSLETTER_CADENCE}.
+      </p>
+    </div>
+  );
+}

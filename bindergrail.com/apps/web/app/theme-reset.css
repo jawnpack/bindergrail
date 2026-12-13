@@ -1,0 +1,7 @@
+/* Imported first, right after Tailwind: removes the default text-xs..9xl
+   steps so nothing can drift off the v2 scale. A namespace reset only
+   clears what was defined before it, so it must stay ahead of every other
+   @theme (the DESIGN SYSTEM v2 block in globals.css). */
+@theme {
+  --text-*: initial;
+}

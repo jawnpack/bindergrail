@@ -1,22 +1,32 @@
 import type { Metadata } from "next";
+import JsonLd from "@/components/JsonLd";
+import { pageMetadata } from "@/lib/seo/metadata";
+import { buildWebPageJsonLd } from "@/lib/seo/json-ld";
+import SiteFrame from "@/components/ui/SiteFrame";
+import { systemFontClass } from "@/app/fonts-system";
 
-export const metadata: Metadata = {
-  title: "Go Premium — Common Rare by Binder Grail",
-  description:
-    "Exclusive sleeper card coverage, key buying moments, and market alerts — premium Pokémon TCG analysis delivered every week.",
-  alternates: { canonical: "https://bindergrail.com/upgrade" },
-  openGraph: {
-    type: "website",
-    siteName: "Binder Grail",
-    title: "Go Premium — Common Rare by Binder Grail",
-    description:
-      "Exclusive sleeper card coverage, key buying moments, and market alerts — premium Pokémon TCG analysis delivered every week.",
-    url: "https://bindergrail.com/upgrade",
-    images: [{ url: "/images/binder_grail_logo.png", width: 511, height: 234 }],
-  },
-  twitter: { card: "summary_large_image" },
-};
+const DESCRIPTION =
+  "Common Rare Premium is not on sale yet. Join the free waitlist to hear when it opens: the full Sleeper List, PSA population data, and market alerts.";
 
+export const metadata: Metadata = pageMetadata({
+  title: "Common Rare Premium waitlist: deeper Pokémon TCG data",
+  description: DESCRIPTION,
+  path: "/upgrade",
+  og: { variant: "newsletter", title: "Common Rare Premium waitlist" },
+});
+
+// Hub section (upgrade): palette "hub" (specs/2026-12-11-revamp-shell-and-kit.design-spec.md).
 export default function UpgradeLayout({ children }: { children: React.ReactNode }) {
-  return <>{children}</>;
+  return (
+    <SiteFrame surface="hub" className={systemFontClass}>
+      <JsonLd
+        data={buildWebPageJsonLd({
+          name: "Common Rare Premium waitlist",
+          path: "/upgrade",
+          description: DESCRIPTION,
+        })}
+      />
+      {children}
+    </SiteFrame>
+  );
 }

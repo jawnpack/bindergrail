@@ -1,21 +1,11 @@
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
-import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
-import { getIssue } from "@/lib/beehiiv";
-import Band from "@/components/ui/Band";
-import Kicker from "@/components/ui/Kicker";
-import Button from "@/components/ui/Button";
+import { getIssue, getIssues } from "@/lib/beehiiv";
+import IssueView from "@/components/newsletter/IssueView";
+import { findNeighbors } from "@/components/newsletter/format";
 
 export const dynamic = "force-dynamic";
-
-function formatDate(unix: number) {
-  return new Date(unix * 1000).toLocaleDateString("en-US", {
-    month: "long",
-    day: "numeric",
-    year: "numeric",
-  });
-}
 
 export async function generateMetadata({
   params,
@@ -24,13 +14,15 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { id } = await params;
   const issue = await getIssue(id);
-  if (!issue) return { title: "Issue Not Found" };
+  if (!issue) return { title: "Issue not found" };
   return {
-    title: `${issue.title} | Common Rare`,
+    title: issue.title,
     robots: { index: false, follow: false },
   };
 }
 
+// Auth gate and data only. The list (cached for an hour in lib/beehiiv)
+// supplies the issue number and the previous/next neighbors.
 export default async function NewsletterIssuePage({
   params,
 }: {
@@ -47,50 +39,8 @@ export default async function NewsletterIssuePage({
     redirect("/login");
   }
 
-  const issue = await getIssue(id);
+  const [issue, issues] = await Promise.all([getIssue(id), getIssues()]);
   if (!issue) notFound();
 
-  return (
-    <>
-      <Band surface="ink" rule={false} reveal={false} rhythm="tight">
-        <div className="mx-auto max-w-prose px-(--gutter) md:px-0">
-          <Link
-            href="/newsletter"
-            className="mb-6 inline-flex min-h-11 items-center gap-2 text-meta text-on-ink-muted hover:text-on-ink"
-          >
-            <span aria-hidden="true">←</span> <span className="link-grow">Archive</span>
-          </Link>
-          <Kicker surface="ink" className="mb-4">
-            Common Rare
-          </Kicker>
-          <h1 className="font-serif text-display-l text-balance text-on-ink">{issue.title}</h1>
-          <time
-            className="figures mt-5 block text-meta text-on-ink-muted"
-            dateTime={new Date(issue.date * 1000).toISOString()}
-          >
-            {formatDate(issue.date)}
-          </time>
-        </div>
-      </Band>
-
-      <main className="flex-1 bg-cream px-(--gutter) py-(--band-y-tight)">
-        <article
-          className="prose mx-auto max-w-measure"
-          dangerouslySetInnerHTML={{ __html: issue.content }}
-        />
-      </main>
-
-      <Band surface="ink" rhythm="tight">
-        <div className="mx-auto max-w-prose px-(--gutter) text-center md:px-0">
-          <Kicker surface="ink" className="mb-3">
-            Common Rare
-          </Kicker>
-          <p className="mb-6 font-serif text-display-m text-on-ink">Get every issue in your inbox.</p>
-          <Button href="/newsletter" variant="primary">
-            Browse the archive
-          </Button>
-        </div>
-      </Band>
-    </>
-  );
+  return <IssueView issue={issue} neighbors={findNeighbors(issues, id)} />;
 }

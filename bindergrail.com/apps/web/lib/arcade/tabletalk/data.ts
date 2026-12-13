@@ -50,7 +50,7 @@ export const TACTICS: Record<TacticId, TacticConfig> = {
   lowball: {
     id: "lowball",
     label: "Lowball",
-    hint: "Big swing — big risk.",
+    hint: "Big swing, big risk.",
     priceMove: [-0.26, -0.1],
     mood: [12, 26],
   },
@@ -71,7 +71,7 @@ export const TACTICS: Record<TacticId, TacticConfig> = {
   walk_bluff: {
     id: "walk_bluff",
     label: "Pretend to walk",
-    hint: "Might snap a discount — or snap them.",
+    hint: "Might snap a discount. Might snap them.",
     priceMove: [-0.2, 0],
     mood: [3, 10],
   },
@@ -129,7 +129,7 @@ export const VENDORS: Record<VendorId, VendorConfig> = {
       cash: { priceMult: 0.9, moodMult: 1.0 },
     },
     reactions: {
-      open: ["“Oh, this one's a favorite of mine.”", "“Great eye — want to hear the story on it?”"],
+      open: ["“Oh, this one's a favorite of mine.”", "“Great eye. Want to hear the story on it?”"],
       priceDownBig: ["He grins. “Alright, you talked me into it.”", "“For you? Sure, I can do that.”"],
       priceDownSmall: ["“Yeah, I can come down a little.”", "He nods. “That's fair.”"],
       noMove: ["“Let me think about it...”", "He tilts his head. “Maybe.”"],

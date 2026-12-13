@@ -4,6 +4,24 @@ const nextConfig: NextConfig = {
   reactCompiler: true,
   async redirects() {
     return [
+      // Apex is the canonical host. Fallback for when the Vercel dashboard
+      // does not redirect www; matches only the www host, so subdomains
+      // (pocketmoney.), previews and localhost are untouched.
+      // Remove it if the dashboard ever redirects apex to www (loop).
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "www.bindergrail.com" }],
+        destination: "https://bindergrail.com/:path*",
+        permanent: true,
+      },
+      // Origins was retired (Dec 2026): its page and subdomain go home.
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "origins.bindergrail.com" }],
+        destination: "https://bindergrail.com",
+        permanent: true,
+      },
+      { source: "/origins", destination: "/", permanent: true },
       // Consolidated posts (July 2026): older overlapping guides merged
       // into their newer, more comprehensive versions.
       {

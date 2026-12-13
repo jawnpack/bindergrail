@@ -1,24 +1,25 @@
-import Link from "next/link";
 import type { ReactNode } from "react";
+import SmartLink from "./SmartLink";
 
-// Four variants, all 44px+ tall with the global focus ring. Hover changes
-// background/border only — never a transform.
-//  primary        amber-bright fill, ink text (6.1:1) — for dark surfaces
-//  primary-light  amber-deep fill, cream text (5.3:1) — for cream/parchment
-//  secondary      transparent, 1px hairline in the current color; amber on hover
-//  quiet          text + arrow; underline grows on hover
-type Variant = "primary" | "primary-light" | "secondary" | "quiet";
+// Three variants, all at least 44px tall with the global focus ring. Hover
+// changes color only, never position.
+//  primary    --accent fill, --accent-fg text. One per view region.
+//  secondary  white pill with the card shadow, --fg text.
+//  quiet      text + arrow, underline on hover. Inherits its color, so set
+//             one with className (text-fg, text-accent-text).
+// Labels never wrap: a two-line button reads as two buttons.
+// Keep labels within the copy slot (24 chars) so they fit at 320px.
+type Variant = "primary" | "secondary" | "quiet";
 
 const VARIANT: Record<Variant, string> = {
-  primary: "bg-amber-bright text-ink hover:bg-amber-bright-hover px-5",
-  "primary-light": "bg-amber-deep text-cream hover:bg-amber-deep-hover px-5",
-  secondary: "border border-current/30 hover:border-amber px-5",
-  quiet: "px-0 gap-2",
+  primary: "min-h-12 bg-accent text-accent-fg hover:bg-accent-hover px-6",
+  secondary: "min-h-12 bg-surface text-fg shadow-card hover:bg-bg-raised px-6",
+  quiet: "min-h-11 px-0",
 };
 
 const BASE =
-  "inline-flex min-h-11 items-center justify-center gap-2 rounded-sm text-ui font-medium " +
-  "transition-[background-color,border-color] duration-(--dur-fast) ease-almanac";
+  "inline-flex items-center justify-center gap-2 rounded-2 text-ui font-bold whitespace-nowrap " +
+  "transition-[background-color,color] duration-(--motion-fast) ease-system";
 
 export default function Button({
   href,
@@ -45,22 +46,16 @@ export default function Button({
   const cls = `${BASE} ${VARIANT[variant]} ${disabled ? "opacity-60 pointer-events-none" : ""} ${className}`;
   const inner = (
     <>
-      <span className={quiet ? "link-grow" : ""}>{children}</span>
+      <span className={quiet ? "link-underline" : ""}>{children}</span>
       {arrow || quiet ? <span aria-hidden="true">→</span> : null}
     </>
   );
 
   if (href) {
-    // External links and the static games (/games/*, plain HTML) use <a>.
-    const native = /^(https?:|mailto:)/.test(href) || href.startsWith("/games/");
-    return native ? (
-      <a href={href} className={cls}>
+    return (
+      <SmartLink href={href} prefetch={prefetch} className={cls}>
         {inner}
-      </a>
-    ) : (
-      <Link href={href} prefetch={prefetch} className={cls}>
-        {inner}
-      </Link>
+      </SmartLink>
     );
   }
   return (

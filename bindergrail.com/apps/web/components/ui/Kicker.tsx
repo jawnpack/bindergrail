@@ -1,20 +1,14 @@
 import type { ReactNode } from "react";
-import { AMBER_TEXT, type Surface } from "./surface";
 
-// The one kicker style: label step, caps, 0.12em tracking, amber text in the
-// tone that passes on its surface.
+// The section name above a page heading: bold label in the section's accent.
 export default function Kicker({
-  surface = "cream",
   as: Tag = "p",
   className = "",
   children,
 }: {
-  surface?: Surface;
   as?: "p" | "span" | "div";
   className?: string;
   children: ReactNode;
 }) {
-  return (
-    <Tag className={`text-label uppercase ${AMBER_TEXT[surface]} ${className}`}>{children}</Tag>
-  );
+  return <Tag className={`text-meta font-bold text-accent-text ${className}`}>{children}</Tag>;
 }

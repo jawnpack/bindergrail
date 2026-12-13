@@ -1,0 +1,30 @@
+{
+ "newsletter-375": {
+  "overflow": 0,
+  "minFont": 12,
+  "maxW": 500,
+  "small": [],
+  "h": 2293
+ },
+ "newsletter-768": {
+  "overflow": 0,
+  "minFont": 12,
+  "maxW": 500,
+  "small": [],
+  "h": 2015
+ },
+ "newsletter-1024": {
+  "overflow": 0,
+  "minFont": 12,
+  "maxW": 500,
+  "small": [],
+  "h": 1855
+ },
+ "newsletter-1440": {
+  "overflow": 0,
+  "minFont": 12,
+  "maxW": 500,
+  "small": [],
+  "h": 1951
+ }
+}

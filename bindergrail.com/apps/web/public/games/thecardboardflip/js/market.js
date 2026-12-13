@@ -1,4 +1,4 @@
-// market.js — seeded market + rumor engine.
+// market.js: seeded market + rumor engine.
 //
 // How prices work (one sentence): every product has a hidden TRUE VALUE that
 // drifts a little each day, events bend that value up or down on a fixed
@@ -26,7 +26,7 @@
   "use strict";
 
   // ---------------------------------------------------------------------------
-  // Tuning knobs — everything a designer should touch lives here.
+  // Tuning knobs: everything a designer should touch lives here.
   // ---------------------------------------------------------------------------
   const DAYS = 30;       // main game
   const HORIZON = 120;   // market keeps running for the post-game Grail hunt
@@ -53,8 +53,8 @@
 
   // markup: multiplier on true value (a number, or one per tier). noise: +/- daily wiggle.
   // stock: [min, max] boxes per product per day (buy side).
-  // depth: sell side only — each box you sell here today knocks the price down.
-  // openDays: optional — which days a location is open (day 1 = Monday).
+  // depth: sell side only. Each box you sell here today knocks the price down.
+  // openDays: optional, which days a location is open (day 1 = Monday).
   const weekends = d => d % 7 === 6 || d % 7 === 0;
   const LOCATIONS = {
     "Local Game Store": { side: "buy",  markup: 1.00, noise: 0.03, stock: [8, 12] },
@@ -69,7 +69,7 @@
   // The Convention crowd trades on news: it overreacts to confirmed events
   // (eventAmp stretches each event's curve) and moves on RUMORS before anything
   // is confirmed (rumorReact, from the rumor day until the event starts or the
-  // rumor is debunked) — fake ones included. Leakers move the crowd more than creators.
+  // rumor is debunked), fake ones included. Leakers move the crowd more than creators.
   const CROWD = {
     eventAmp:   { oop: 1.9, reprint: 1.9, crunch: 1.4, hype: 1.2 },
     rumorReact: { oop: 0.32, reprint: -0.3, crunch: 0.15, hype: 0.1 },
@@ -123,38 +123,38 @@
   const HEADLINES = {
     rumor: {
       hype: {
-        leaker:  p => `🔎 LEAKER: A mega-streamer is opening a case of ${p} live this week.`,
-        creator: p => `📣 CREATOR: ${p} is about to go CRAZY. Trust me.`
+        leaker:  p => `LEAKER: A mega-streamer is opening a case of ${p} live this week.`,
+        creator: p => `CREATOR: ${p} is about to go CRAZY. Trust me.`
       },
       oop: {
-        leaker:  p => `🔎 LEAKER: Distributor emails say ${p} is getting its final print run.`,
-        creator: p => `📣 CREATOR: I'm hearing ${p} is going out of print!!`
+        leaker:  p => `LEAKER: Distributor emails say ${p} is getting its final print run.`,
+        creator: p => `CREATOR: I'm hearing ${p} is going out of print!!`
       },
       reprint: {
-        leaker:  p => `🔎 LEAKER: A shipping manifest shows a huge reprint of ${p}.`,
-        creator: p => `📣 CREATOR: ${p} reprint incoming? Don't get stuck holding.`
+        leaker:  p => `LEAKER: A shipping manifest shows a huge reprint of ${p}.`,
+        creator: p => `CREATOR: ${p} reprint incoming? Don't get stuck holding.`
       },
       crunch: {
-        leaker:  p => `🔎 LEAKER: Distributors are short on ${p} this week.`,
-        creator: p => `📣 CREATOR: ${p} is about to be impossible to find.`
+        leaker:  p => `LEAKER: Distributors are short on ${p} this week.`,
+        creator: p => `CREATOR: ${p} is about to be impossible to find.`
       }
     },
     start: {
-      hype:    p => `📰 NEWS: ${p} got opened live to 2M viewers. Buyers are going wild.`,
-      oop:     p => `📰 CONFIRMED: ${p} is officially out of print.`,
-      reprint: p => `📰 NEWS: Reprints of ${p} are hitting shelves everywhere.`,
-      crunch:  p => `📰 NEWS: ${p} shipments are delayed. Shelves are bare.`
+      hype:    p => `NEWS: ${p} got opened live to 2M viewers. Buyers are going wild.`,
+      oop:     p => `CONFIRMED: ${p} is officially out of print.`,
+      reprint: p => `NEWS: Reprints of ${p} are hitting shelves everywhere.`,
+      crunch:  p => `NEWS: ${p} shipments are delayed. Shelves are bare.`
     },
     followUp: {
-      hype:   { day: 3, text: p => `📉 Hype on ${p} is fading. Sellers are dumping.` },
-      crunch: { day: 4, text: p => `📦 ${p} shipments are back on track.` }
+      hype:   { day: 3, text: p => `Hype on ${p} is fading. Sellers are dumping.` },
+      crunch: { day: 4, text: p => `${p} shipments are back on track.` }
     },
-    debunk: p => `🧢 That ${p} rumor? Total cap. Nothing happened.`,
+    debunk: p => `That ${p} rumor? Total cap. Nothing happened.`,
     quiet: "No news today..."
   };
 
   // ---------------------------------------------------------------------------
-  // Seeded RNG (mulberry32) — tiny, fast, good enough for games.
+  // Seeded RNG (mulberry32): tiny, fast, good enough for games.
   // ---------------------------------------------------------------------------
   function hashSeed(str) {
     let h = 1779033703 ^ str.length;
@@ -326,7 +326,7 @@
   // ---------------------------------------------------------------------------
   // Public market object
   // ---------------------------------------------------------------------------
-  // opts: { mysteryChance, mysteryPrice } — mystery box days (seeded, so
+  // opts: { mysteryChance, mysteryPrice }: mystery box days (seeded, so
   // everyone on the same seed sees the same boxes; contents are per player).
   function create(seed, opts = {}) {
     seed = seed == null ? String(Math.floor(Math.random() * 1e9)) : String(seed);
@@ -423,7 +423,7 @@
 
       // For end-of-game share cards / charts. Hidden during play.
       valueHistory(p) { return series[p].value.slice(1, day + 1).map(v => Math.round(v)); },
-      // Debug/tuning only — reveals the plan. Don't show players.
+      // Debug/tuning only: reveals the plan. Don't show players.
       _plan: plan,
       _series: series
     };

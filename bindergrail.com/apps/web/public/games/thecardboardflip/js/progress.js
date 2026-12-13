@@ -1,4 +1,4 @@
-// progress.js — rent & debt, the shop goal, ripping, mystery boxes,
+// progress.js: rent & debt, the shop goal, ripping, mystery boxes,
 // the Grail post-game, and the two share moments.
 //
 // Loaded after game.js; uses its globals (state, market, render, products,
@@ -85,7 +85,7 @@ function economyTick() {
   if (state.debt > 0) {
     const interest = state.debt * RULES.debtRate;
     state.debt += interest;
-    msgs.push(`💸 Loan shark interest: +${usd(interest)} (you owe ${usd(state.debt)})`);
+    msgs.push(`Loan shark interest: +${usd(interest)} (you owe ${usd(state.debt)})`);
   }
   if (!state.shopOpen) {
     const rent = TCGRules.rentDue(state.day);
@@ -95,16 +95,16 @@ function economyTick() {
       const short = rent - paid;
       if (short > 0) {
         state.debt += short;
-        msgs.push(`🏠 Rent was ${usd(rent)}. You were ${usd(short)} short, and it went on your tab at ${RULES.debtRate * 100}% a day.`);
+        msgs.push(`Rent was ${usd(rent)}. You were ${usd(short)} short, and it went on your tab at ${RULES.debtRate * 100}% a day.`);
       } else {
-        msgs.push(`🏠 Paid rent: ${usd(rent)}.`);
+        msgs.push(`Paid rent: ${usd(rent)}.`);
       }
     }
   } else {
     const [lo, hi] = RULES.shopIncome;
     const income = Math.round(lo + Math.random() * (hi - lo));
     state.money += income;
-    msgs.push(`🏪 Walk-ins spent ${usd(income)} on singles and supplies.`);
+    msgs.push(`Walk-ins spent ${usd(income)} on singles and supplies.`);
   }
   if (state.debt > RULES.evictAt) state.evicted = true;
   return msgs;
@@ -128,7 +128,7 @@ function payDebt() {
   if (pay <= 0) return showNotification("No cash to pay with.", "error");
   state.money -= pay; state.debt -= pay;
   if (state.debt < 0.01) state.debt = 0;
-  showNotification(state.debt ? `Paid ${usd(pay)}. Still owe ${usd(state.debt)}.` : `Paid off the loan shark. 🙏`, "success");
+  showNotification(state.debt ? `Paid ${usd(pay)}. Still owe ${usd(state.debt)}.` : `Paid off the loan shark.`, "success");
   render();
 }
 
@@ -157,9 +157,9 @@ function ripBox(product) {
   gameStats.totalSold++;
   if (r.grail) return foundGrail("rip", product);
   if (r.god) {
-    showModalNotification(`<p>Every pack in this ${escapeHtml(product)} box hit.</p><p>You pulled <strong>${usd(r.cashBack)}</strong> in singles.</p>`, "⚡ GOD PACK ⚡");
+    showModalNotification(`<p>Every pack in this ${escapeHtml(product)} box hit.</p><p>You pulled <strong>${usd(r.cashBack)}</strong> in singles.</p>`, "GOD PACK");
   } else {
-    const verdict = r.cashBack >= value * 3 ? "🔥 MONSTER BOX" : r.cashBack >= value * 1.2 ? "Nice hits" : r.cashBack >= value * 0.65 ? "Decent" : "Bricked";
+    const verdict = r.cashBack >= value * 3 ? "MONSTER BOX" : r.cashBack >= value * 1.2 ? "Nice hits" : r.cashBack >= value * 0.65 ? "Decent" : "Bricked";
     showNotification(`Ripped ${product}: ${verdict}. Singles worth ${usd(r.cashBack)} (box was ~${usd(value)}). Box #${state.boxesRipped}.`, r.cashBack >= value ? "success" : "info");
   }
   render();
@@ -181,10 +181,10 @@ function buyMystery() {
   const text = {
     junk: `Junk. Bulk commons and a sticker. Worth ${usd(r.cashBack)}.`,
     decent: `Not bad! Some playables worth ${usd(r.cashBack)}.`,
-    big: `🔥 JACKPOT! A sealed vintage pack inside. Worth ${usd(r.cashBack)}!`,
-    god: `⚡ A GOD PACK was hiding in there! ${usd(r.cashBack)} in hits!`
+    big: `JACKPOT! A sealed vintage pack inside. Worth ${usd(r.cashBack)}!`,
+    god: `A GOD PACK was hiding in there! ${usd(r.cashBack)} in hits!`
   }[r.outcome];
-  showModalNotification(`<p>You paid ${usd(price)}.</p><p>${text}</p>`, "📦 MYSTERY BOX");
+  showModalNotification(`<p>You paid ${usd(price)}.</p><p>${text}</p>`, "MYSTERY BOX");
   render();
 }
 
@@ -266,10 +266,10 @@ async function shareRun(kind) {
 
 function momentHtml(kind) {
   const title = kind === "shop"
-    ? `<p style="font-size:1.2em">🏪 You opened your own card shop on <strong>DAY ${state.shopDay}</strong>.</p>
+    ? `<p style="font-size:1.2em">You opened your own card shop on <strong>DAY ${state.shopDay}</strong>.</p>
        <p>Rent is over. Walk-ins buy every day, and you can stock your own shelves at your own prices.</p>
        <p><strong>POST-GAME:</strong> hunt for <strong>${RULES.grailName}</strong>. RIP boxes (tap MORE up top), open mystery boxes, and pray for a god pack. Keep flipping to fund it. The hunt ends when you pull it or go broke.</p>`
-    : `<p style="font-size:1.2em">🏆 You pulled <strong>${RULES.grailName}</strong> on box <strong>#${state.grailBox}</strong>!</p>
+    : `<p style="font-size:1.2em">You pulled <strong>${RULES.grailName}</strong> on box <strong>#${state.grailBox}</strong>!</p>
        <p>${state.shopOpen ? "That's the whole game. Legend." : "Before you even opened a shop. Absolute lotto. Keep going for the shop!"}</p>`;
   return `${title}
     <pre class="share-preview">${escapeHtml(shareText(kind))}</pre>
@@ -306,8 +306,8 @@ function endRun(reason) {
     TCGRules.rankFor({ evicted: state.evicted, shopDay: state.shopDay, grailBox: state.grailBox, netWorth: netWorth() });
   document.getElementById("final-money").textContent = Math.round(netWorth()).toLocaleString();
   document.getElementById("final-days").textContent = Math.max(1, state.netWorthHistory.length);
-  document.getElementById("final-shop").textContent = state.shopDay ? `Day ${state.shopDay}` : "—";
-  document.getElementById("final-grail").textContent = state.grailBox ? `Box #${state.grailBox}` : "—";
+  document.getElementById("final-shop").textContent = state.shopDay ? `Day ${state.shopDay}` : "Never";
+  document.getElementById("final-grail").textContent = state.grailBox ? `Box #${state.grailBox}` : "Not pulled";
   document.getElementById("final-bought").textContent = gameStats.totalBought;
   document.getElementById("final-sold").textContent = gameStats.totalSold;
   document.getElementById("final-share").textContent = shareText("end");

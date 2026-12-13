@@ -1,32 +1,34 @@
 import type { Metadata } from "next";
-import { getAllPosts } from "@/lib/posts";
+import { getAllPosts, getPostBySlug } from "@/lib/posts";
 import BlogIndex from "./BlogIndex";
-import CardboardFlipBanner from "@/components/CardboardFlipBanner";
+import JsonLd from "@/components/JsonLd";
+import { readingMinutes } from "@/components/journal/text";
+import { pageMetadata } from "@/lib/seo/metadata";
+import { buildBlogIndexJsonLd } from "@/lib/seo/blog-index";
 
-export const metadata: Metadata = {
-  title: "All Posts — Pokémon TCG Guides & Market Analysis",
-  description:
-    "Pokémon TCG investing and collecting guides — sealed product strategy, grading, market timing, and more.",
-  alternates: { canonical: "https://bindergrail.com/blog" },
-  openGraph: {
-    type: "website",
-    siteName: "Binder Grail",
-    title: "All Posts — Pokémon TCG Guides & Market Analysis",
-    description:
-      "Pokémon TCG investing and collecting guides — sealed product strategy, grading, market timing, and more.",
-    url: "https://bindergrail.com/blog",
-    images: [
-      {
-        url: `/api/og?title=${encodeURIComponent("Pokémon TCG guides and market analysis")}`,
-        width: 1200,
-        height: 630,
-      },
-    ],
-  },
-  twitter: { card: "summary_large_image" },
-};
+const TITLE = "Pokémon TCG guides: collecting, grading, and sealed product";
+const DESC =
+  "Pokémon TCG guides on sealed product, grading, print cycles, and set releases. Frameworks, data, and tradeoffs, so you can make each call yourself.";
+
+export const metadata: Metadata = pageMetadata({
+  title: TITLE,
+  description: DESC,
+  path: "/blog",
+  og: { variant: "journal", title: "Pokémon TCG guides and market analysis" },
+});
 
 export default function BlogPage() {
   const posts = getAllPosts();
-  return <BlogIndex posts={posts} banner={<CardboardFlipBanner />} />;
+  const entries = posts.map((p) => ({
+    ...p,
+    minutes: readingMinutes(getPostBySlug(p.slug)?.content ?? ""),
+  }));
+  return (
+    <>
+      <JsonLd
+        data={buildBlogIndexJsonLd(posts, { name: TITLE, description: DESC })}
+      />
+      <BlogIndex entries={entries} />
+    </>
+  );
 }

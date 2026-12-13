@@ -1,69 +1,41 @@
-"use client";
-
-import { useState, useMemo, type ReactNode } from "react";
-import type { PostMeta } from "@/lib/posts";
 import Container from "@/components/ui/Container";
-import Card from "@/components/ui/Card";
-import FilterGroup from "@/components/ui/FilterGroup";
+import ArticleIndex from "@/components/journal/ArticleIndex";
+import TagFilter from "@/components/journal/TagFilter";
+import type { IndexEntry } from "@/components/journal/ArticleRow";
 
 const TAGS = ["All", "Market", "Advice"] as const;
+type Tag = (typeof TAGS)[number];
 
-function formatDate(d: string) {
-  return new Date(d).toLocaleDateString("en-US", {
-    month: "long",
-    day: "numeric",
-    year: "numeric",
-  });
-}
-
-export default function BlogIndex({ posts, banner }: { posts: PostMeta[]; banner?: ReactNode }) {
-  const [activeTag, setActiveTag] = useState<(typeof TAGS)[number]>("All");
-
-  const filtered = useMemo(
-    () => (activeTag === "All" ? posts : posts.filter((p) => p.tag === activeTag)),
-    [posts, activeTag]
-  );
+// /blog body: a tinted page head, then the guides as cards. Server component:
+// every card and link is in the HTML; TagFilter is the one client leaf and
+// only toggles visibility.
+export default function BlogIndex({ entries }: { entries: IndexEntry[] }) {
+  const counts = Object.fromEntries(
+    TAGS.map((t) => [t, t === "All" ? entries.length : entries.filter((e) => e.tag === t).length])
+  ) as Record<Tag, number>;
 
   return (
-    <main className="flex-1 bg-cream pt-(--band-y-tight) pb-(--band-y)">
-      <Container width="content">
-        <h1 className="mb-8 font-serif text-display-l text-on-cream">All posts</h1>
-
-        <FilterGroup
-          options={TAGS}
-          value={activeTag}
-          onChange={setActiveTag}
-          label="Filter posts by topic"
-          className="mb-10"
-        />
-
-        {banner && <div className="mb-8">{banner}</div>}
-
-        <ul className="grid grid-cols-1 gap-5 md:grid-cols-2">
-          {filtered.map((post) => (
-            <li key={post.slug}>
-              <Card href={`/blog/${post.slug}`} className="flex h-full flex-col p-6">
-                <span className="mb-3 flex items-center gap-4">
-                  <span
-                    className={`text-label uppercase ${post.tag === "Market" ? "text-amber-deep" : "text-on-cream-muted"}`}
-                  >
-                    {post.tag}
-                  </span>
-                  <time dateTime={post.date} className="figures text-meta text-on-cream-muted">
-                    {formatDate(post.date)}
-                  </time>
-                </span>
-                <h2 className="font-serif text-display-s text-balance text-on-cream">
-                  <span className="link-grow">{post.title}</span>
-                </h2>
-                <p className="mt-3 max-w-measure-card text-meta text-pretty text-on-cream-muted">
-                  {post.description}
-                </p>
-              </Card>
-            </li>
-          ))}
-        </ul>
+    <div className="flex-1 pb-(--section-y)">
+      <Container width="wide" className="pt-4 md:pt-6">
+        <header className="rounded-4 bg-bg-band p-6 md:p-10">
+          <h1 className="text-display text-fg">Guides</h1>
+          <p className="mt-3 max-w-measure-lead text-lead text-pretty text-fg-muted">
+            How to judge a set, a sealed box or a grading fee on your own. Read once, use it every
+            release.
+          </p>
+        </header>
       </Container>
-    </main>
+
+      <Container width="wide" className="pt-6">
+        <TagFilter
+          options={TAGS}
+          counts={counts}
+          label="Filter guides by topic"
+          noun={{ one: "guide", many: "guides" }}
+        >
+          <ArticleIndex entries={entries} />
+        </TagFilter>
+      </Container>
+    </div>
   );
 }

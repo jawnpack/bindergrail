@@ -1,4 +1,4 @@
-// intro.js — 16-bit arcade-style intro cut scene + first-run tutorial.
+// intro.js: intro cut scene + first-run tutorial.
 //
 // Flow: TAP TO START -> cut scene (7 scenes) -> title screen -> tutorial -> game.
 //
@@ -18,9 +18,9 @@
   // sfx: "rip" | "ding" | "bulb" sound played when the line starts.
   const SCENES = [
     {
-      place: "HEAT KICKS SNEAKERS — 11:47 PM",
+      place: "HEAT KICKS SNEAKERS, 11:47 PM",
       lines: [
-        { t: "HEAT KICKS — the last sneaker spot on the block — is closing for good." },
+        { t: "HEAT KICKS, the last sneaker spot on the block, is closing for good." },
         { who: "YOU", t: "Now that sneaker resale is dead... how will I pay my bills?" }
       ]
     },
@@ -52,14 +52,14 @@
       ]
     },
     {
-      place: "THE CARD SHOP — COUNTER",
+      place: "THE CARD SHOP COUNTER",
       lines: [
         { who: "SHOP OWNER", t: "Nice pull! We sell that exact card for $100 in the case." },
         { who: "YOU", t: "A HUNDRED?! I paid five bucks for the pack!" }
       ]
     },
     {
-      place: "THE CARD SHOP — COUNTER",
+      place: "THE CARD SHOP COUNTER",
       lines: [
         { t: "*DING*", sfx: "bulb" },
         { who: "YOU", t: "Buy low. Sell high. I already know this game..." }

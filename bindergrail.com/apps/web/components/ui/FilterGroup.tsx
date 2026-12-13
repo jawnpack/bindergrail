@@ -1,6 +1,6 @@
 "use client";
 
-// Topic filter: a row of toggle buttons (aria-pressed), 44px tall, label caps.
+// Topic filter: a row of pill toggle buttons (aria-pressed), 44px tall.
 export default function FilterGroup<T extends string>({
   options,
   value,
@@ -24,10 +24,8 @@ export default function FilterGroup<T extends string>({
             type="button"
             aria-pressed={on}
             onClick={() => onChange(t)}
-            className={`inline-flex min-h-11 items-center rounded-sm border px-4 text-label uppercase transition-colors duration-(--dur-fast) ${
-              on
-                ? "border-ink bg-ink text-on-ink"
-                : "border-cream-hairline bg-parchment text-on-cream-muted hover:border-amber hover:text-on-cream"
+            className={`inline-flex min-h-11 items-center rounded-full px-5 text-meta font-bold transition-[color,background-color] duration-(--motion-fast) ease-system ${
+              on ? "bg-accent text-accent-fg" : "bg-surface text-fg-muted shadow-card hover:text-fg"
             }`}
           >
             {t}
