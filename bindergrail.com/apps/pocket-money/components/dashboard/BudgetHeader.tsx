@@ -5,6 +5,8 @@ import { formatCurrency } from "@/lib/pocket-money/budget";
 interface BudgetHeaderProps {
   monthLabel: string;
   remaining: number;
+  /** When set, `remaining` is the spendable figure, net of this. */
+  committed?: number;
   spent: number;
   budget: number;
   currency: string;
@@ -21,6 +23,7 @@ interface BudgetHeaderProps {
 export default function BudgetHeader({
   monthLabel,
   remaining,
+  committed,
   spent,
   budget,
   currency,
@@ -120,7 +123,7 @@ export default function BudgetHeader({
               marginBottom: 3,
             }}
           >
-            remaining
+            {committed === undefined ? "remaining" : "spendable"}
           </p>
           <p
             style={{
@@ -142,6 +145,11 @@ export default function BudgetHeader({
           >
             {statusCopy}
           </p>
+          {committed !== undefined && committed > 0 && (
+            <p className="pm-hint">
+              {formatCurrency(committed, currency)} committed
+            </p>
+          )}
         </div>
 
         {/* Spent card */}

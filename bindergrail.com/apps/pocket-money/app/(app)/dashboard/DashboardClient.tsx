@@ -14,6 +14,14 @@ import EditBudgetForm from "@/components/forms/EditBudgetForm";
 import EditWalletForm from "@/components/forms/EditWalletForm";
 import ManageBucketsForm from "@/components/forms/ManageBucketsForm";
 import Toast from "@/components/forms/Toast";
+import ComingUp from "@/components/upcoming/ComingUp";
+import TimeZoneSync from "@/components/upcoming/TimeZoneSync";
+import {
+  committedForMonth,
+  getSpendable,
+  totalOf,
+} from "@/lib/pocket-money/spendable";
+import type { Occurrence, RecurringRule } from "@/lib/pocket-money/spendable";
 import type { WalletBreakdown } from "@/lib/pocket-money/wallet";
 import {
   calcMonthTotals,
@@ -89,6 +97,13 @@ interface DashboardClientProps {
   buckets: WalletBucket[];
   initialYear: number;
   initialMonth: number;
+  /** Set for testers only: turns on recurring charges and spendable. */
+  preview: {
+    today: string;
+    rules: RecurringRule[];
+    occurrences: Occurrence[];
+    timeZone: string | null;
+  } | null;
 }
 
 function getMonthLabel(year: number, month: number): string {
@@ -113,6 +128,7 @@ export default function DashboardClient({
   buckets,
   initialYear,
   initialMonth,
+  preview,
 }: DashboardClientProps) {
   const router = useRouter();
   const [selectedYear, setSelectedYear] = useState(initialYear);
@@ -173,7 +189,19 @@ export default function DashboardClient({
   const { spent, inflow } = calcMonthTotals(monthTxs);
   const remaining = getRemaining(budget, spent, inflow);
   const percent = getProgressPercent(spent, budget);
-  const status = getBudgetStatus(spent, budget);
+  const progressColor = getProgressColor(spent, budget);
+  const monthLabel = getMonthLabel(selectedYear, selectedMonth);
+  const committed = preview
+    ? totalOf(
+        committedForMonth(
+          { ...preview, holds },
+          `${selectedYear}-${String(selectedMonth).padStart(2, "0")}`
+        )
+      )
+    : undefined;
+  // Committed money counts toward the status, so it can't read healthy while
+  // spendable is negative.
+  const status = getBudgetStatus(spent + (committed ?? 0), budget);
   const statusCopy = getStatusCopy(status);
   const statusColor =
     status === "over"
@@ -181,8 +209,6 @@ export default function DashboardClient({
       : status === "warning"
       ? "var(--pm-amber-dark)"
       : "var(--pm-green-dark)";
-  const progressColor = getProgressColor(spent, budget);
-  const monthLabel = getMonthLabel(selectedYear, selectedMonth);
 
   function handleTxSuccess(name: string, type: string, destination?: string) {
     setShowAddTx(false);
@@ -241,11 +267,17 @@ export default function DashboardClient({
             displayName={displayName}
             avatarColor={avatarColor}
             active="dashboard"
+            showRecurring={preview !== null}
           />
 
           <BudgetHeader
             monthLabel={monthLabel}
-            remaining={remaining}
+            remaining={
+              committed === undefined
+                ? remaining
+                : getSpendable(budget, spent, inflow, committed)
+            }
+            committed={committed}
             spent={spent}
             budget={budget}
             currency={currency}
@@ -406,13 +438,30 @@ export default function DashboardClient({
             </Link>
           )}
 
-          <HoldsSection
-            holds={holds}
-            currency={currency}
-            userId={userId}
-            buckets={buckets}
-            onToast={(msg) => setToast(msg)}
-          />
+          {preview ? (
+            <>
+              <TimeZoneSync userId={userId} saved={preview.timeZone} />
+              <ComingUp
+                userId={userId}
+                currency={currency}
+                today={preview.today}
+                holds={holds}
+                rules={preview.rules}
+                occurrences={preview.occurrences}
+                buckets={buckets}
+                customTags={customTags}
+                onToast={(msg) => setToast(msg)}
+              />
+            </>
+          ) : (
+            <HoldsSection
+              holds={holds}
+              currency={currency}
+              userId={userId}
+              buckets={buckets}
+              onToast={(msg) => setToast(msg)}
+            />
+          )}
 
           </div>
 

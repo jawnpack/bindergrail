@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { formatCurrency } from "@/lib/pocket-money/budget";
+import { localToday } from "@/lib/pocket-money/today";
 
 interface AddFundsFormProps {
   userId: string;
@@ -46,7 +47,7 @@ export default function AddFundsForm({
   onClose,
   onSuccess,
 }: AddFundsFormProps) {
-  const today = new Date().toISOString().split("T")[0];
+  const today = localToday();
   const [mode, setMode] = useState<"add" | "take">("add");
   const [source, setSource] = useState<"wallet" | "sale">("wallet");
   const [amount, setAmount] = useState("");

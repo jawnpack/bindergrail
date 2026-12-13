@@ -12,7 +12,11 @@ import {
   getWishlistItems,
   getGrailFunds,
   getWalletBuckets,
+  getRecurringRules,
+  getOccurrences,
 } from "@/lib/pocket-money/queries";
+import { isTester } from "@/lib/pocket-money/tester";
+import { todayIn } from "@/lib/pocket-money/schedule";
 import {
   activeFunds,
   computeWallet,
@@ -31,9 +35,14 @@ export default async function DashboardPage() {
 
   if (!user) redirect("/login");
 
+  // Testers see the revamp, dated in their own time zone. Everyone else keeps
+  // the current app. The settings read comes first because it holds the zone.
+  const tester = isTester(user.id);
+  const settings = await getUserSettings(supabase, user.id);
   const now = new Date();
-  const initialYear = now.getFullYear();
-  const initialMonth = now.getMonth() + 1;
+  const today = todayIn(tester ? settings.timezone : null, now);
+  const initialYear = tester ? Number(today.slice(0, 4)) : now.getFullYear();
+  const initialMonth = tester ? Number(today.slice(5, 7)) : now.getMonth() + 1;
 
   // One parallel round trip. The current-month budget row is ensured (carrying
   // forward last month's amount) alongside the history fetch; if it was just
@@ -46,10 +55,11 @@ export default async function DashboardPage() {
     holds,
     grail,
     customTags,
-    settings,
     wishlistItems,
     grailFunds,
     walletBuckets,
+    rules,
+    occurrences,
   ] = await Promise.all([
     getOrCreateMonthlyBudget(supabase, user.id, initialYear, initialMonth),
     getUserProfile(supabase, user.id),
@@ -58,10 +68,11 @@ export default async function DashboardPage() {
     getPendingHolds(supabase, user.id),
     getActiveGrail(supabase, user.id),
     getCustomTags(supabase, user.id),
-    getUserSettings(supabase, user.id),
     getWishlistItems(supabase, user.id),
     getGrailFunds(supabase, user.id),
     getWalletBuckets(supabase, user.id),
+    tester ? getRecurringRules(supabase, user.id) : [],
+    tester ? getOccurrences(supabase, user.id) : [],
   ]);
 
   const allBudgets = budgetHistory.some(
@@ -115,6 +126,11 @@ export default async function DashboardPage() {
       }
       initialYear={initialYear}
       initialMonth={initialMonth}
+      preview={
+        tester
+          ? { today, rules, occurrences, timeZone: settings.timezone }
+          : null
+      }
     />
   );
 }

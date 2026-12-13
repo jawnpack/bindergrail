@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import AddHoldForm from "@/components/forms/AddHoldForm";
 import { formatCurrency } from "@/lib/pocket-money/budget";
+import { localToday } from "@/lib/pocket-money/today";
 
 interface Hold {
   id: string;
@@ -51,7 +52,7 @@ export default function HoldsSection({
 
   async function handleDone(hold: Hold) {
     setCompleting(hold.id);
-    const today = new Date().toISOString().split("T")[0];
+    const today = localToday();
 
     const { error: holdError } = await supabase
       .from("pm_holds")

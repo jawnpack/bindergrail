@@ -9,7 +9,8 @@ import { DEFAULT_AVATAR_COLOR } from "@/lib/pocket-money/avatar";
 interface TopbarProps {
   displayName: string | null;
   avatarColor?: string | null;
-  active?: "dashboard" | "wishlist";
+  active?: "dashboard" | "wishlist" | "recurring";
+  showRecurring?: boolean;
 }
 
 function getInitials(name: string | null): string {
@@ -43,7 +44,12 @@ function NavLink({
   );
 }
 
-export default function Topbar({ displayName, avatarColor, active }: TopbarProps) {
+export default function Topbar({
+  displayName,
+  avatarColor,
+  active,
+  showRecurring,
+}: TopbarProps) {
   const router = useRouter();
   const [menuOpen, setMenuOpen] = useState(false);
   const [signingOut, setSigningOut] = useState(false);
@@ -99,6 +105,13 @@ export default function Topbar({ displayName, avatarColor, active }: TopbarProps
           label="dashboard"
           isActive={active === "dashboard"}
         />
+        {showRecurring && (
+          <NavLink
+            href="/recurring"
+            label="recurring"
+            isActive={active === "recurring"}
+          />
+        )}
         <NavLink
           href="/wishlist"
           label="wishlist"

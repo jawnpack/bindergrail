@@ -78,3 +78,11 @@ export function todayIn(
     return format("UTC");
   }
 }
+
+/** "Dec 20". Formats the calendar date itself, in no particular time zone. */
+export const formatDay = (date: string) =>
+  new Date(toUtc(date)).toLocaleDateString("en-US", {
+    month: "short",
+    day: "numeric",
+    timeZone: "UTC",
+  });

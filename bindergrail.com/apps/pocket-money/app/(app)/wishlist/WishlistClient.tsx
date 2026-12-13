@@ -15,6 +15,7 @@ import { getTagStyle } from "@/lib/pocket-money/tags";
 import type { WishlistItemRow } from "@/lib/pocket-money/queries";
 
 interface WishlistClientProps {
+  showRecurring: boolean;
   userId: string;
   displayName: string | null;
   avatarColor: string | null;
@@ -49,6 +50,7 @@ function daysSince(iso: string): number {
 }
 
 export default function WishlistClient({
+  showRecurring,
   userId,
   displayName,
   avatarColor,
@@ -408,6 +410,7 @@ export default function WishlistClient({
     <div style={{ minHeight: "100vh", backgroundColor: "var(--pm-gray-bg)" }}>
       <div className="md:max-w-[600px] md:mx-auto" style={{ minHeight: "100vh" }}>
         <Topbar
+          showRecurring={showRecurring}
           displayName={displayName}
           avatarColor={avatarColor}
           active="wishlist"

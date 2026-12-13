@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import TagPicker from "@/components/forms/TagPicker";
+import { localToday } from "@/lib/pocket-money/today";
 
 export interface WishlistPickerItem {
   id: string;
@@ -55,7 +56,7 @@ export default function AddTransactionForm({
   onClose,
   onSuccess,
 }: AddTransactionFormProps) {
-  const today = new Date().toISOString().split("T")[0];
+  const today = localToday();
   const [name, setName] = useState("");
   const [amount, setAmount] = useState("");
   const [type, setType] = useState<"spend" | "return" | "sale">("spend");

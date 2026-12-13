@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { DEFAULT_TAGS } from "@/lib/pocket-money/tags";
+import { localToday } from "@/lib/pocket-money/today";
 
 interface BucketOption {
   id: string;
@@ -44,7 +45,7 @@ export default function AddHoldForm({
   onClose,
   onSuccess,
 }: AddHoldFormProps) {
-  const today = new Date().toISOString().split("T")[0];
+  const today = localToday();
   const [name, setName] = useState("");
   const [amount, setAmount] = useState("");
   const [dueDate, setDueDate] = useState(today);

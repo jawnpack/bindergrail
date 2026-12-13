@@ -153,6 +153,15 @@ export function totalOf(items: Array<{ amount: number }>): number {
   return items.reduce((sum, i) => sum + cents(i.amount), 0) / 100;
 }
 
+/** What active rules cost in an average month. */
+export function monthlyCost(rules: RecurringRule[]): number {
+  const perMonth = { weekly: 52 / 12, monthly: 1, yearly: 1 / 12 };
+  const total = rules
+    .filter((r) => !r.paused)
+    .reduce((sum, r) => sum + cents(r.amount) * perMonth[r.cadence], 0);
+  return Math.round(total) / 100;
+}
+
 export function getSpendable(
   budget: number,
   spent: number,

@@ -5,6 +5,7 @@ import {
   comingUp,
   committedForMonth,
   getSpendable,
+  monthlyCost,
   totalOf,
 } from "./spendable.ts";
 import type { RecurringRule, UpcomingInput } from "./spendable.ts";
@@ -169,4 +170,16 @@ test("weekly charges all count, and a paused rule counts none", () => {
   });
   assert.equal(committed(input({ rules: [weekly] })), 0.2);
   assert.equal(committed(input({ rules: [rule({ paused: true })] })), 0);
+});
+
+test("monthly cost averages every cadence and ignores paused rules", () => {
+  assert.equal(
+    monthlyCost([
+      rule({ amount: 12 }),
+      rule({ amount: 3, cadence: "weekly" }),
+      rule({ amount: 120, cadence: "yearly" }),
+      rule({ amount: 99, paused: true }),
+    ]),
+    35
+  );
 });

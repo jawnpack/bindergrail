@@ -107,6 +107,13 @@ export const config = {
       ],
     },
     {
+      source: "/recurring/:path*",
+      missing: [
+        { type: "header", key: "next-router-prefetch" },
+        { type: "header", key: "purpose", value: "prefetch" },
+      ],
+    },
+    {
       source: "/account/:path*",
       missing: [
         { type: "header", key: "next-router-prefetch" },

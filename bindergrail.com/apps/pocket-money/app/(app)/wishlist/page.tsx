@@ -8,6 +8,7 @@ import {
   getUserSettings,
 } from "@/lib/pocket-money/queries";
 import { activeFunds, reservedByItem } from "@/lib/pocket-money/wallet";
+import { isTester } from "@/lib/pocket-money/tester";
 import WishlistClient from "./WishlistClient";
 
 export const dynamic = "force-dynamic";
@@ -45,6 +46,7 @@ export default async function WishlistPage({
   return (
     <WishlistClient
       userId={user.id}
+      showRecurring={isTester(user.id)}
       displayName={profile.display_name}
       avatarColor={profile.avatar_color}
       currency={profile.currency}
