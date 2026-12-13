@@ -1,6 +1,6 @@
 import { test, mock } from "node:test";
 import assert from "node:assert/strict";
-import { newsletterPatchFromLookup } from "./auth-reconcile.ts";
+import { newsletterPatchFromLookup, shouldSubscribeNewAccount } from "./auth-reconcile.ts";
 import { lookupBeehiivSubscription } from "./beehiiv.ts";
 
 test("unknown lookup writes nothing", () => {
@@ -66,3 +66,14 @@ test("404 is not_found and 200 is found", withEnv(async () => {
   assert.deepEqual(await lookupBeehiivSubscription("a@b.co"), { status: "found", id: "s9", active: true });
   g.mock.restore();
 }));
+
+test("only a first sign-in with no Beehiiv record joins the newsletter", () => {
+  const now = "2026-12-13T12:00:00Z";
+  const fresh = { email_confirmed_at: now, last_sign_in_at: now };
+  const old = { email_confirmed_at: "2026-01-01T00:00:00Z", last_sign_in_at: now };
+  assert.equal(shouldSubscribeNewAccount({ status: "not_found" }, fresh), true);
+  assert.equal(shouldSubscribeNewAccount({ status: "not_found" }, old), false);
+  assert.equal(shouldSubscribeNewAccount({ status: "not_found" }, {}), false);
+  assert.equal(shouldSubscribeNewAccount({ status: "unknown" }, fresh), false);
+  assert.equal(shouldSubscribeNewAccount({ status: "found", id: "s", active: false }, fresh), false);
+});

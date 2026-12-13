@@ -21,6 +21,8 @@ export type Issue = {
   /** Chronological issue number — highest = most recent */
   number: number;
   tag: "Market" | "Advice" | "News";
+  /** The article on the Common Rare site; unset if Beehiiv sends none */
+  url?: string;
 };
 
 export type IssueDetail = {
@@ -46,6 +48,7 @@ type BeehiivPostSummary = {
   meta_default_description?: string | null;
   /** Unix timestamp (seconds) */
   publish_date: number;
+  web_url?: string | null;
 };
 
 type BeehiivPostsResponse = { data?: BeehiivPostSummary[] };
@@ -94,6 +97,7 @@ export async function getIssues(): Promise<Issue[]> {
         date: post.publish_date as number,
         number: posts.length - index, // highest number = most recent
         tag: detectTag(post),
+        url: post.web_url ?? undefined,
       })
     );
   } catch {

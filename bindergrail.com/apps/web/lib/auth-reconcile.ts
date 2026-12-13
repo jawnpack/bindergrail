@@ -21,3 +21,22 @@ export function newsletterPatchFromLookup(lookup: BeehiivLookup): NewsletterPatc
       return null;
   }
 }
+
+/** The cookie that remembers which issue to open after the magic link. */
+export const ISSUE_COOKIE = "bg_issue";
+
+/**
+ * A new account joins Common Rare (the sign-in pages say so). Only on the
+ * first sign-in, and only when Beehiiv positively has no record of the email,
+ * so someone who unsubscribed is never added back.
+ */
+export function shouldSubscribeNewAccount(
+  lookup: BeehiivLookup,
+  user: { email_confirmed_at?: string; last_sign_in_at?: string }
+): boolean {
+  if (lookup.status !== "not_found") return false;
+  const confirmed = Date.parse(user.email_confirmed_at ?? "");
+  const signedIn = Date.parse(user.last_sign_in_at ?? "");
+  // The first magic link confirms the email as it signs in (links last an hour).
+  return Math.abs(signedIn - confirmed) <= 60 * 60 * 1000;
+}

@@ -1,6 +1,11 @@
 import { createClient } from "@/lib/supabase/server";
-import { lookupBeehiivSubscription } from "@/lib/beehiiv";
-import { newsletterPatchFromLookup } from "@/lib/auth-reconcile";
+import { getIssues, lookupBeehiivSubscription, subscribeToBeehiiv } from "@/lib/beehiiv";
+import {
+  ISSUE_COOKIE,
+  newsletterPatchFromLookup,
+  shouldSubscribeNewAccount,
+} from "@/lib/auth-reconcile";
+import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 
 export async function GET(request: Request) {
@@ -20,12 +25,28 @@ export async function GET(request: Request) {
         try {
           // Only write when Beehiiv positively answers (found or 404). Missing
           // keys, timeouts, 429s and 5xx are "unknown": leave the row untouched.
-          const patch = newsletterPatchFromLookup(await lookupBeehiivSubscription(user.email));
+          const lookup = await lookupBeehiivSubscription(user.email);
+          let patch = newsletterPatchFromLookup(lookup);
+          if (shouldSubscribeNewAccount(lookup, user)) {
+            const id = await subscribeToBeehiiv(user.email, "signup");
+            patch = { beehiiv_subscriber_id: id ?? null, newsletter_subscribed: true };
+          }
           if (patch) {
             await supabase.from("users").update(patch).eq("id", user.id);
           }
         } catch {
           // Best-effort: never block login on a Beehiiv/DB hiccup.
+        }
+      }
+      // Someone who came to read an issue goes on to it. Only ids Beehiiv
+      // lists are followed, so the cookie cannot point anywhere else.
+      const cookieStore = await cookies();
+      const issueId = cookieStore.get(ISSUE_COOKIE)?.value;
+      if (issueId) {
+        cookieStore.delete(ISSUE_COOKIE);
+        const issue = (await getIssues()).find((i) => i.id === issueId);
+        if (issue) {
+          return NextResponse.redirect(issue.url ?? `${origin}/newsletter/${issue.id}`);
         }
       }
       return NextResponse.redirect(`${origin}/account`);

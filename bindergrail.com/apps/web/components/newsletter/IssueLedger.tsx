@@ -3,15 +3,18 @@ import type { Issue } from "@/lib/beehiiv";
 import { formatShortDate, groupByMonth, issueDateTime } from "./format";
 
 // The archive: one card per issue, grouped by month. The title link covers
-// the whole card.
+// the whole card. Signed in, it opens the article on Common Rare (the on-site
+// copy is the fallback); signed out, it asks the reader to log in first.
 export default function IssueLedger({
   issues,
   caption,
   empty,
+  locked,
 }: {
   issues: Issue[];
   caption: string;
   empty: string;
+  locked: boolean;
 }) {
   const groups = groupByMonth(issues);
 
@@ -34,7 +37,9 @@ export default function IssueLedger({
                 className="card relative flex flex-col gap-1 p-4 transition-[background-color] duration-(--motion-fast) ease-system hover:bg-bg-raised sm:px-5"
               >
                 <Link
-                  href={`/newsletter/${issue.id}`}
+                  href={
+                    locked ? `/login?issue=${issue.id}` : (issue.url ?? `/newsletter/${issue.id}`)
+                  }
                   prefetch={false}
                   className="text-ui font-bold text-pretty text-fg after:absolute after:inset-0 after:content-['']"
                 >
@@ -46,6 +51,7 @@ export default function IssueLedger({
                 <p className="figures text-meta text-fg-muted">
                   <span className="font-bold text-accent-text">{issue.tag}</span> ·{" "}
                   <time dateTime={issueDateTime(issue.date)}>{formatShortDate(issue.date)}</time>
+                  {locked ? " · Log in to see this article" : null}
                 </p>
               </li>
             ))}

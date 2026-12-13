@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { friendlyMagicLinkError, MAGIC_LINK_ERRORS } from "@/lib/auth-errors";
+import { ISSUE_COOKIE } from "@/lib/auth-reconcile";
 
 export type MagicLinkStatus = "idle" | "loading" | "sent" | "error";
 
@@ -11,7 +12,9 @@ export function useMagicLink() {
   const [status, setStatus] = useState<MagicLinkStatus>("idle");
   const [errorMsg, setErrorMsg] = useState("");
 
-  async function send(email: string) {
+  async function send(email: string, issueId?: string) {
+    // The link has to open in this browser, so a cookie can carry the issue.
+    document.cookie = `${ISSUE_COOKIE}=${encodeURIComponent(issueId ?? "")}; path=/; samesite=lax; max-age=${issueId ? 3600 : 0}`;
     setStatus("loading");
     setErrorMsg("");
 

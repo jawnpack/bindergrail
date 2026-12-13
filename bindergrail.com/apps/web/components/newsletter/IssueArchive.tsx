@@ -45,6 +45,7 @@ export default function IssueArchive({
         key={activeTag}
         issues={visibleBeforeGate}
         caption="Common Rare issues, newest first"
+        locked={!isLoggedIn}
         empty={`No ${activeTag} issues yet.`}
       />
 
