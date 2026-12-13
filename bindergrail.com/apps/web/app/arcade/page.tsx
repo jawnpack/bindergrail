@@ -7,12 +7,12 @@ import Button from "@/components/ui/Button";
 import JsonLd from "@/components/JsonLd";
 import { buildGamesCollectionJsonLd } from "@/lib/seo/json-ld";
 import GamesTable from "@/components/games/GamesTable";
+import GameShots from "@/components/games/GameShots";
 import { GAMES } from "@/components/games/catalog";
 import { dailySeed } from "@/lib/arcade/dailySeed";
 import { NEWSLETTER_NAME, NEWSLETTER_URL } from "@/lib/site-config";
 
-// Games lobby, template "Index table" (lane D spec,
-// .claude/handoffs/specs/2026-12-11-revamp-d-games.design-spec.md).
+// Games lobby: page head, the games table, house rules, newsletter line.
 // Static, regenerated every 5 minutes so the daily number and date roll over
 // shortly after midnight ET. The only client islands are the "Today" and
 // "Best" cells (localStorage and /api/arcade/me).
@@ -59,18 +59,15 @@ export default function ArcadeLobby() {
           })),
         )}
       />
-      {/* Rose header band (Index table signature); the table starts on the
-          plain ground right under it. */}
-      <Band rule={false} rhythm="tight" className="border-b border-line-band bg-bg-band">
+      <Band rhythm="none" className="pt-4 md:pt-6">
         <Container width="wide">
-          <div className="grid gap-8 md:grid-cols-12">
+          <div className="grid gap-6 rounded-4 bg-bg-band p-6 md:grid-cols-12 md:p-10">
             <SectionHeader
               as="h1"
               size="l"
               className="md:col-span-8"
-              kicker="Pokémon TCG · Free games"
               title="Games"
-              lead="Free browser games about the Pokémon TCG hobby. Run a card shop or haggle at a show. Daily grading and pricing games are coming."
+              lead="Practice the hobby without spending. Run a card shop or haggle at a show, free. Daily grading and pricing games are coming."
             />
             <MetaRow
               className="self-end md:col-span-4 md:justify-end"
@@ -83,9 +80,18 @@ export default function ArcadeLobby() {
         </Container>
       </Band>
 
-      <Band rhythm="tight" rule={false}>
+      <Band rhythm="tight">
         <Container width="wide">
           <GamesTable number={number} dateET={dateET} />
+        </Container>
+      </Band>
+
+      <Band labelledBy="games-shots">
+        <Container width="wide">
+          <h2 id="games-shots" className="mb-8 text-center text-title-m text-fg">
+            A look inside
+          </h2>
+          <GameShots />
         </Container>
       </Band>
 

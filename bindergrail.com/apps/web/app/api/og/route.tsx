@@ -2,8 +2,8 @@ import { ImageResponse } from "next/og";
 import { surfaces } from "@/lib/brand/og-tokens";
 import { OG_HEIGHT, OG_WIDTH, isOgVariant, type OgVariant } from "@/lib/seo/og";
 
-// Dynamic Open Graph images, 1200x630. Minimal light look on the section's
-// palette: tinted ground, hairline rules, one accent, no shadows. Colors come
+// Dynamic Open Graph images, 1200x630. The section's tinted panel with
+// the wordmark, a headline and one line. Colors come
 // from lib/brand/og-tokens.ts (generated from globals.css by
 // `node scripts/contrast.mjs --emit-og`); never type a literal here.
 //
@@ -11,9 +11,9 @@ import { OG_HEIGHT, OG_WIDTH, isOgVariant, type OgVariant } from "@/lib/seo/og";
 //   /api/og?variant=<section>[&title=...]         section card
 //   /api/og?title=...&tag=Market|Advice|News      article card (journal palette)
 //
-// Variants: home, hub, journal, newsletter, pocket-money, origins, arcade.
+// Variants: home, hub, journal, newsletter, pocket-money, arcade.
 
-const TAGLINE = "Budget the hobby. Keep the grail.";
+const TAGLINE = "For collectors with a life outside the hobby.";
 
 const SURFACE_OF: Record<OgVariant, keyof typeof surfaces> = {
   home: "hub",
@@ -21,7 +21,6 @@ const SURFACE_OF: Record<OgVariant, keyof typeof surfaces> = {
   journal: "journal",
   newsletter: "newsletter",
   "pocket-money": "pocket-money",
-  origins: "origins",
   arcade: "arcade",
 };
 
@@ -31,17 +30,15 @@ const SECTION_LABEL: Record<OgVariant, string> = {
   journal: "Guides",
   newsletter: "Common Rare",
   "pocket-money": "Pocket Money",
-  origins: "Origins",
   arcade: "Games",
 };
 
 const DEFAULT_TITLE: Record<OgVariant, string> = {
-  home: "Budget the hobby.",
+  home: "Collect smarter.",
   hub: "Binder Grail",
   journal: "Pokémon TCG guides",
   newsletter: "Common Rare",
   "pocket-money": "Pocket Money",
-  origins: "Origins",
   arcade: "Free Pokémon TCG games",
 };
 
@@ -50,8 +47,7 @@ const DEFAULT_SUB: Partial<Record<OgVariant, string>> = {
   hub: "Pokémon TCG tools and market analysis",
   journal: "Frameworks and data. You make the call.",
   newsletter: "Market moves and a plain take on every new product.",
-  "pocket-money": "A free hobby budget app. No bank linking, no ads.",
-  origins: "A collection tracker, coming soon.",
+  "pocket-money": "A free hobby budget app. No bank linking.",
   arcade: "Run a card shop. Haggle at a show.",
 };
 
@@ -83,12 +79,13 @@ export async function GET(request: Request) {
           flexDirection: "column",
           justifyContent: "space-between",
           backgroundColor: c["bg-band"],
-          borderTop: `10px solid ${c.accent}`,
-          padding: "56px 72px 56px",
+                    padding: "56px 72px 56px",
         }}
       >
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-          <div style={{ display: "flex", fontSize: 30, fontWeight: 500, color: c.fg }}>Binder Grail</div>
+          <div style={{ display: "flex", fontSize: 32, color: c.fg }}>
+            binder <span style={{ color: c.accent, marginLeft: 8 }}>grail</span>
+          </div>
           <div style={{ display: "flex", alignItems: "center" }}>
             {rawTag ? (
               <div
@@ -97,10 +94,9 @@ export async function GET(request: Request) {
                   fontSize: 22,
                   color: c["accent-text"],
                   backgroundColor: c["accent-tint"],
-                  border: `1px solid ${c.line}`,
                   padding: "6px 18px",
                   marginRight: 20,
-                  borderRadius: 4,
+                  borderRadius: 99,
                 }}
               >
                 {rawTag}
@@ -136,7 +132,7 @@ export async function GET(request: Request) {
                 letterSpacing: "-2px",
               }}
             >
-              Keep the grail.
+              Keep your evenings.
             </div>
           ) : null}
           {sub ? (
@@ -149,8 +145,6 @@ export async function GET(request: Request) {
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            borderTop: `1px solid ${c["line-band"]}`,
-            paddingTop: 24,
           }}
         >
           <div style={{ display: "flex", fontSize: 26, color: c["fg-muted"] }}>{TAGLINE}</div>

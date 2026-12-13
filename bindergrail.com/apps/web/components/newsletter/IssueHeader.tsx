@@ -34,9 +34,8 @@ export default function IssueHeader({
       <RailLayout
         railBelowLg="stack"
         rail={
-          <p className="flex gap-x-(--space-4) font-mono text-caps uppercase text-fg-muted lg:flex-col lg:pt-(--space-2)">
-            <span>Common Rare</span>
-            {number ? <span className="figures">No. {formatIssueNumber(number)}</span> : null}
+          <p className="text-meta font-bold text-accent-text">
+            Common Rare{number ? ` · No. ${formatIssueNumber(number)}` : ""}
           </p>
         }
       >

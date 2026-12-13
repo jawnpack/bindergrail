@@ -29,16 +29,16 @@ const KEYS = [
 // known sale, the unknown next sale, and the two calls. No motion.
 function CompPreview() {
   return (
-    <dl className="figures grid grid-cols-2 rounded-2 border border-line bg-bg font-mono">
-      <div className="border-r border-line p-4">
-        <dt className="text-caps uppercase text-fg-muted">Last sold</dt>
+    <dl className="card figures grid grid-cols-2 gap-x-4">
+      <div className="p-4">
+        <dt className="text-label text-fg-muted">Last sold</dt>
         <dd className="mt-2 text-title-m text-fg">$42.00</dd>
       </div>
       <div className="p-4">
-        <dt className="text-caps uppercase text-fg-muted">Next sold</dt>
+        <dt className="text-label text-fg-muted">Next sold</dt>
         <dd className="mt-2 text-title-m text-fg-muted">$??.??</dd>
       </div>
-      <div className="col-span-2 flex justify-between border-t border-line px-4 py-3 text-meta text-fg-muted">
+      <div className="col-span-2 flex justify-between px-4 pb-4 text-meta text-fg-muted">
         <span>↑ Higher</span>
         <span>↓ Lower</span>
       </div>

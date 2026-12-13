@@ -33,21 +33,13 @@ export default function IssueArchive({
 
   return (
     <>
-      <RailLayout
-        className="mb-(--space-7)"
-        rail={
-          <span aria-hidden="true" className="inline-flex min-h-11 items-center font-mono text-caps uppercase text-fg-muted">
-            Topic
-          </span>
-        }
-      >
-        <FilterGroup
-          options={TAGS}
-          value={activeTag}
-          onChange={setActiveTag}
-          label="Filter issues by topic"
-        />
-      </RailLayout>
+      <FilterGroup
+        options={TAGS}
+        value={activeTag}
+        onChange={setActiveTag}
+        label="Filter issues by topic"
+        className="mb-5"
+      />
 
       {/* key remounts the rows on a filter change so they fade in (160ms, off under reduced motion) */}
       <IssueLedger
@@ -58,7 +50,7 @@ export default function IssueArchive({
       />
 
       {showGate ? (
-        <RailLayout className="mt-(--space-6)">
+        <RailLayout className="mt-6">
           <IssueGate
             key={activeTag}
             lockedCount={lockedIssues.length}

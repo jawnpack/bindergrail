@@ -7,7 +7,7 @@ export type Meta = { value: string; dateTime?: string; label?: string; showLabel
 
 export default function MetaRow({ items, className = "" }: { items: Meta[]; className?: string }) {
   return (
-    <p className={`figures flex flex-wrap gap-x-5 gap-y-1 font-mono text-meta text-fg-muted ${className}`}>
+    <p className={`figures flex flex-wrap gap-x-5 gap-y-1 text-meta text-fg-muted ${className}`}>
       {items.map((m) => (
         <span key={m.label ?? m.value}>
           {m.label ? (

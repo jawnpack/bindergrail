@@ -8,7 +8,7 @@ export default function GameKeyList({ keys, labelId }: { keys: GameKey[]; labelI
       {keys.map((k) => (
         <div key={k.key} className="grid grid-cols-[4.5rem_minmax(0,1fr)] items-center gap-3">
           <dt>
-            <kbd className="inline-flex min-h-7 min-w-11 items-center justify-center rounded-1 border border-line-strong px-2 font-mono text-caps uppercase text-fg">
+            <kbd className="inline-flex min-h-7 min-w-11 items-center justify-center rounded-1 border border-line-strong px-2 text-label text-fg">
               {k.key}
             </kbd>
           </dt>

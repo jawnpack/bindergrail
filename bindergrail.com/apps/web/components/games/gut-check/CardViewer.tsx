@@ -35,7 +35,7 @@ export default function CardViewer({
 
   return (
     <div className="flex flex-col gap-3">
-      <div className="flex h-80 items-center justify-center rounded-2 border border-line bg-bg p-3">
+      <div className="flex h-80 items-center justify-center card p-3">
         {imgSrc ? (
           <button
             type="button"
@@ -49,7 +49,7 @@ export default function CardViewer({
             <img src={imgSrc} alt={alt} loading="lazy" className="h-full w-auto object-contain" />
           </button>
         ) : (
-          <span className="font-mono text-caps uppercase text-fg-muted">{L.pending}</span>
+          <span className="text-label text-fg-muted">{L.pending}</span>
         )}
       </div>
 
@@ -64,7 +64,7 @@ export default function CardViewer({
           <button
             type="button"
             onClick={() => setZoom(true)}
-            className="inline-flex min-h-11 items-center rounded-2 border border-line px-4 font-mono text-caps uppercase text-fg-muted transition-[border-color,color] duration-(--motion-fast) ease-system hover:border-line-strong hover:text-fg"
+            className="inline-flex min-h-11 items-center rounded-2 border border-line px-4 text-label text-fg-muted transition-[border-color,color] duration-(--motion-fast) ease-system hover:border-line-strong hover:text-fg"
           >
             {L.zoom}
           </button>

@@ -3,19 +3,19 @@ import type { PostMeta } from "@/lib/posts";
 import { formatDate } from "./text";
 
 // "Related reading" after the article body: 2 to 3 sibling articles as a
-// hairline list (tag and date in mono, title as the link). Server-rendered,
+// stack of cards (tag and date, title as the link). Server-rendered,
 // so every link is in the HTML. Picks come from related.ts.
 export default function RelatedReading({ posts }: { posts: PostMeta[] }) {
   if (posts.length === 0) return null;
   return (
     <section aria-labelledby="related-title" className="mb-(--space-8)">
-      <h2 id="related-title" className="mb-(--space-4) scroll-mt-(--space-7) font-mono text-caps uppercase text-fg-muted">
+      <h2 id="related-title" className="mb-(--space-4) scroll-mt-(--space-7) text-title-s text-fg">
         Read next
       </h2>
-      <ul className="border-t border-line">
+      <ul className="grid gap-2.5">
         {posts.map((p) => (
-          <li key={p.slug} className="group relative border-b border-line py-(--space-4)">
-            <p className="figures mb-1 flex gap-4 font-mono text-meta text-fg-muted">
+          <li key={p.slug} className="card group relative p-5">
+            <p className="figures mb-1 flex gap-4 text-meta text-fg-muted">
               <span>{p.tag}</span>
               <time dateTime={p.date}>{formatDate(p.date)}</time>
             </p>

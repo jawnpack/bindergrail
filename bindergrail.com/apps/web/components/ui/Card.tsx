@@ -1,9 +1,7 @@
 import type { ReactNode } from "react";
 import SmartLink from "./SmartLink";
 
-// A hairline block. No shadow, no lift: a linked card's boundary darkens to
-// --line-strong on hover. Prefer rows (DataTable, IndexBlock) over cards;
-// Card is for a single framed object (a featured item, a gate notice).
+// A white card. A linked card tints on hover.
 export default function Card({
   href,
   prefetch,
@@ -16,10 +14,8 @@ export default function Card({
   children: ReactNode;
 }) {
   const cls =
-    "block rounded-2 border border-line bg-bg " +
-    (href
-      ? "transition-[border-color] duration-(--motion-fast) ease-system hover:border-line-strong "
-      : "") +
+    "card block " +
+    (href ? "transition-[background-color] duration-(--motion-fast) ease-system hover:bg-bg-raised " : "") +
     className;
   if (!href) return <div className={cls}>{children}</div>;
   return (

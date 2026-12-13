@@ -22,11 +22,11 @@ export default function IssueGate({
               key={issue.id}
               className="grid grid-cols-[3.5rem_minmax(0,1fr)_auto] items-baseline border-b border-line px-(--space-5) py-(--space-4) last:border-b-0 sm:grid-cols-[4.5rem_minmax(0,1fr)_auto] md:px-(--space-6)"
             >
-              <span className="figures font-mono text-meta text-fg-muted">
+              <span className="figures text-meta text-fg-muted">
                 {formatIssueNumber(issue.number)}
               </span>
               <span className="truncate pr-4 text-ui text-fg">{issue.title}</span>
-              <span className="figures font-mono text-meta text-fg-muted">
+              <span className="figures text-meta text-fg-muted">
                 {formatShortDate(issue.date)}
               </span>
             </li>
@@ -34,7 +34,7 @@ export default function IssueGate({
         </ul>
       ) : null}
 
-      <div className="border-t border-line px-(--space-5) py-(--space-6) md:px-(--space-6) md:py-(--space-7)">
+      <div className="bg-bg-raised px-(--space-5) py-(--space-6) md:px-(--space-6) md:py-(--space-7)">
         <h2 className="text-title-s text-fg">
           <span className="figures">{lockedCount}</span> more in the archive
         </h2>

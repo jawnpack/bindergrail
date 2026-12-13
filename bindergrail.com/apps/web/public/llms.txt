@@ -1,7 +1,7 @@
 # Binder Grail
 
-> Binder Grail (bindergrail.com) is an independent site for budget-conscious
-> Pokémon TCG collectors: evergreen market analysis, free collecting tools, a
+> Binder Grail (bindergrail.com) is an independent site that helps frugal
+> Pokémon TCG collectors with lives outside the hobby collect smarter: evergreen market analysis, free collecting tools, a
 > weekly newsletter, and free browser games. It explains tradeoffs and how to
 > decide. It does not give financial advice, and it is not affiliated with
 > The Pokémon Company, PSA or any retailer.
@@ -9,13 +9,10 @@
 ## Tools
 
 - [Pocket Money](https://pocketmoney.bindergrail.com): Free hobby budgeting
-  app. Set a monthly budget, keep wallet stashes for category spending, hold
-  funds for preorders, log spending, returns and sales with tags, keep a
-  wishlist with reserved funds, and track a grail fund. No bank linking, no
-  ads. Landing page: https://bindergrail.com/pocket-money
-- Origins: a planned Pokémon TCG collection tracker for condition, price
-  paid and grading status. Not built yet; waitlist at
-  https://bindergrail.com/origins
+  app. Set a monthly budget and see what is still spendable after purchases,
+  holds and recurring charges. Keep wallet stashes, log spending, returns and
+  sales with tags, keep a wishlist, and save toward a grail. No bank linking.
+  Landing page: https://bindergrail.com/pocket-money
 
 ## Games
 

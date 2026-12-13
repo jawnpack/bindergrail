@@ -1,11 +1,10 @@
 import Wordmark from "@/components/ui/Wordmark";
 import SmartLink from "@/components/ui/SmartLink";
-import SectionNumber from "@/components/ui/SectionNumber";
 import FooterMeta from "@/components/FooterMeta";
 import { NEWSLETTER_NAME, NEWSLETTER_URL } from "@/lib/site-config";
 
-// Site footer: wordmark and one line, then four numbered link columns, then
-// a meta row. Sits inside the layout's [data-surface] on the section's
+// Site footer: wordmark and one line, then four link columns, then a closing
+// row. Sits inside the layout's [data-surface] on the section's
 // raised tint (--bg-raised), so every page ends in its own color; text is
 // --fg / --fg-muted on it (proven pairs). Footer links never prefetch. Strings are copy slots:
 // footer.column.head 12, footer.link 22, footer.tagline 60,
@@ -26,7 +25,6 @@ const COLUMNS: { title: string; links: FooterLink[] }[] = [
     title: "Tools",
     links: [
       { label: "Pocket Money", href: "/pocket-money" },
-      { label: "Origins", href: "/origins" },
     ],
   },
   {
@@ -48,21 +46,20 @@ const COLUMNS: { title: string; links: FooterLink[] }[] = [
 
 export default function Footer() {
   return (
-    <footer data-print="hide" className="mt-auto border-t border-line bg-bg-raised">
+    <footer data-print="hide" className="mt-auto bg-bg-raised">
       <div className="mx-auto w-full max-w-wide px-(--gutter) py-(--section-y-tight)">
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <Wordmark />
-            <p className="mt-4 max-w-measure-lead text-ui text-pretty text-fg-muted">
-              Budget the hobby. Keep the grail.
+            <p className="note mt-3 max-w-measure-lead text-pretty text-fg-muted">
+              Collect smarter. Keep the rest of your life.
             </p>
           </div>
 
           <nav aria-label="Footer" className="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-4 lg:col-span-8">
-            {COLUMNS.map((col, i) => (
+            {COLUMNS.map((col) => (
               <div key={col.title}>
-                <p className="mb-2 flex items-center gap-2 font-mono text-caps uppercase text-fg-muted">
-                  <SectionNumber n={i + 1} />
+                <p className="mb-2 text-meta font-extrabold text-fg">
                   {col.title}
                 </p>
                 <ul>
@@ -84,7 +81,7 @@ export default function Footer() {
           </nav>
         </div>
 
-        <FooterMeta className="mt-12 border-t border-line pt-6" />
+        <FooterMeta className="mt-12" />
       </div>
     </footer>
   );

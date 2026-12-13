@@ -9,10 +9,8 @@ import TwoTone from "@/components/hub/TwoTone";
 import WaitlistPanel from "@/components/hub/WaitlistPanel";
 import PremiumWaitlistForm from "./PremiumWaitlistForm";
 
-// /upgrade: Index template, short form (specs/2026-12-11-revamp-c1-hub.design-spec.md).
-// 00 hero with the waitlist panel (the page's one client island), 01 what's
-// planned. Server page; metadata lives in layout.tsx (seo). Copy: copywriter
-// deck copy/2026-12-11-revamp-copy-a.copy-deck.md.
+// /upgrade: hero with the waitlist panel (the page's one client island), then
+// what's planned. Server page; metadata lives in layout.tsx.
 
 const FEATURES = [
   {
@@ -44,7 +42,7 @@ export default function UpgradePage() {
             footer={
               <>
                 <Qualifier>Already have an account?</Qualifier>
-                <Link href="/account" prefetch={false} className={`${quietLinkClass} font-mono`}>
+                <Link href="/account" prefetch={false} className={quietLinkClass}>
                   <span className="link-underline">Go to your account</span>
                   <span aria-hidden="true">→</span>
                 </Link>
@@ -57,8 +55,6 @@ export default function UpgradePage() {
       />
 
       <HubSection
-        n={1}
-        label="Planned"
         titleId="included"
         title="What's planned"
         full={<NumberedList cols={3} items={FEATURES} label="Planned features" />}

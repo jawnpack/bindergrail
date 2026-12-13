@@ -8,65 +8,63 @@ export const APP_LOGIN_URL = "https://pocketmoney.bindergrail.com/login";
 
 // 3 items, max 22 chars each. Site-wide promise
 // (site-map "Deliberate decisions"): never contradict it.
-export const PROMISES = ["Free forever", "No bank linking", "No ads"];
+export const PROMISES = ["Free forever", "No bank linking"];
 
-// Term max 18, detail max 140, 8 rows.
-// Sources: BudgetHeader (month nav), wallet.ts (pocket + stashes),
-// AddHoldForm (pending holds), AddTransactionForm (spend|return|sale,
-// sale destinations), TagPicker (max 3), tags.ts (MAX_CUSTOM_TAGS 10),
-// WishlistClient (one active grail), signup (7 currencies).
+// Sources (apps/pocket-money): SpendableHero, ComingUp, RecurringForm
+// (weekly, monthly, yearly), AppNav (Log button), WalletCard (pocket and
+// stashes), WishlistCard (one active grail), AddTransactionForm
+// (spend, return, sale), tags.ts (MAX_CUSTOM_TAGS 10), signup (currencies).
 export const SPECS = [
   {
-    term: "Monthly budget",
-    detail: "Set a limit for the month and flip back through past months. Go over and the numbers turn red.",
+    term: "Spendable",
+    detail: "Your monthly budget, minus what you spent and what you set aside. Returns add room back.",
   },
   {
-    term: "Wallet stashes",
-    detail: "Split your cash into stashes like a TCG fund or a sneaker fund. Stash spending never touches the monthly budget.",
+    term: "Coming up",
+    detail: "Holds and recurring charges for the next 30 days, in date order, so preorders never sneak up.",
   },
   {
-    term: "Holds",
-    detail: "Preorders and IOUs sit as pending holds on the right stash, so spoken-for money shows before it leaves.",
+    term: "Recurring",
+    detail: "Weekly, monthly or yearly charges. Reserve, mark paid or skip each one.",
   },
   {
-    term: "Transactions",
-    detail: "Log spends, returns, and sales, each with up to 3 tags. Every entry stays editable.",
+    term: "Quick log",
+    detail: "Add a purchase, return or sale from the middle button. Every entry stays editable.",
   },
   {
-    term: "Tags",
-    detail: "A built-in set plus up to 10 custom tags of your own.",
-  },
-  {
-    term: "Sales",
-    detail: "Sale money goes where you choose: your pocket, a stash, or reserved for a wishlist item.",
+    term: "Stashes",
+    detail: "Split your cash into pots like a card show fund. Stash spending never touches the monthly budget.",
   },
   {
     term: "Grail fund",
     detail: "Pick one grail from your wishlist, reserve money toward it, and watch the bar fill.",
   },
   {
+    term: "Tags",
+    detail: "A built-in set plus up to 10 of your own, up to 3 on any entry.",
+  },
+  {
     term: "Currencies",
-    detail: "USD, GBP, EUR, JPY, KRW, CAD, or AUD, chosen at signup.",
+    detail: "USD, GBP, EUR, JPY, KRW, CAD or AUD, chosen at signup.",
   },
 ];
 
-// Title max 24, body max 110, 4 steps.
-// Order follows the real flow: signup steps 1 and 2, then the dashboard.
+// Order follows the real flow: signup, the setup questions, then the app.
 export const STEPS = [
   {
     title: "Create an account",
-    body: "Name, email, password, and currency. Pocket Money has its own password sign-in.",
+    body: "Name, email, password and currency. Pocket Money has its own password sign-in.",
   },
   {
-    title: "Set the month",
-    body: "Enter your monthly hobby budget. You can change it any time.",
+    title: "Answer a few questions",
+    body: "Your monthly budget, cash on hand, anything that repeats and your grail. Skip any you like.",
   },
   {
     title: "Log as you go",
-    body: "Each spend, return, or sale is one short form, with up to 3 tags.",
+    body: "Each spend, return or sale is one short form.",
   },
   {
-    title: "Plan ahead",
-    body: "Add holds for preorders, split cash into stashes, and reserve money for your grail.",
+    title: "Glance before you buy",
+    body: "The home screen shows what is left and what is due soon.",
   },
 ];

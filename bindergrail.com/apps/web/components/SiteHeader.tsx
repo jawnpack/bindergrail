@@ -5,28 +5,22 @@ import SkipLink from "@/components/ui/SkipLink";
 import MenuToggle from "@/components/MenuToggle";
 import { NAV_ITEMS, SIGNUP, type NavKey } from "@/components/nav-items";
 
-// Site header, server-rendered. It sits inside the layout's [data-surface],
-// so the active item and the Sign up button take the section's accent (D1).
+// Site header, server-rendered: a white bar with the wordmark, the sections and
+// one sign-up button. The active section gets the accent underline. It sits
+// inside the layout's [data-surface], so both take the section's accent.
 // The layout passes `current`; no pathname hook, no client header.
 const linkBase =
-  "inline-flex min-h-11 items-center rounded-2 text-ui whitespace-nowrap transition-[color,background-color] duration-(--motion-fast) ease-system";
-const linkTone = (on: boolean) =>
-  on ? "bg-accent-tint text-accent-text" : "text-fg-muted hover:text-fg";
+  "inline-flex min-h-11 items-center text-meta font-bold whitespace-nowrap transition-[color] duration-(--motion-fast) ease-system";
 
 export default function SiteHeader({ current }: { current?: NavKey }) {
-  // The wordmark names the section beside it; the hub (about) stays bare.
-  const section = current && current !== "about" ? NAV_ITEMS.find((i) => i.key === current)?.label : undefined;
   return (
-    <header data-print="hide" className="relative border-b border-line bg-bg">
+    <header data-print="hide" className="relative bg-surface shadow-card">
       <SkipLink />
       <div className="mx-auto flex h-(--header-h) w-full max-w-wide items-center justify-between gap-6 px-(--gutter)">
-        {/* The section tag yields its room below 360px (wordmark, tag and
-            Menu need ~357px) and from 1024 to 1279 (the nav needs it; the
-            active nav item names the section there). */}
-        <Wordmark section={section} sectionClassName="max-[22.5rem]:hidden lg:max-xl:hidden" prefetch />
+        <Wordmark prefetch />
 
         <nav aria-label="Main" className="hidden lg:block">
-          <ul className="flex items-center gap-1">
+          <ul className="flex items-center gap-6">
             {NAV_ITEMS.map((item) => {
               const on = item.key === current;
               return (
@@ -35,7 +29,7 @@ export default function SiteHeader({ current }: { current?: NavKey }) {
                     href={item.href}
                     prefetch={item.prefetch}
                     aria-current={on ? "page" : undefined}
-                    className={`${linkBase} px-3 ${linkTone(on)}`}
+                    className={`${linkBase} h-(--header-h) border-y-3 border-transparent ${on ? "border-b-accent text-fg" : "text-fg-muted hover:text-fg"}`}
                   >
                     {item.label}
                   </Link>
@@ -57,12 +51,12 @@ export default function SiteHeader({ current }: { current?: NavKey }) {
               {NAV_ITEMS.map((item) => {
                 const on = item.key === current;
                 return (
-                  <li key={item.key} className="border-b border-line">
+                  <li key={item.key}>
                     <Link
                       href={item.href}
                       prefetch={false}
                       aria-current={on ? "page" : undefined}
-                      className={`${linkBase} my-1 w-full px-3 ${linkTone(on)}`}
+                      className={`${linkBase} min-h-12 w-full rounded-2 px-3 text-ui ${on ? "bg-accent-tint text-accent-text" : "text-fg"}`}
                     >
                       {item.label}
                     </Link>

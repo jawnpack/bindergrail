@@ -7,7 +7,7 @@ import Container from "@/components/ui/Container";
 export default function NotFoundContent() {
   return (
     <Container width="wide" column="content" className="flex flex-1 flex-col justify-center py-(--section-y)">
-      <p className="figures mb-6 font-mono text-caps uppercase text-fg-muted">Error 404 · Not found</p>
+      <p className="mb-4 text-meta font-bold text-accent-text">Error 404 · Not found</p>
       <h1 className="max-w-measure text-title-l text-balance text-fg">
         This card&apos;s not in the binder.
       </h1>

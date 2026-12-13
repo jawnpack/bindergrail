@@ -1,12 +1,7 @@
 import type { ReactNode } from "react";
 
-// The Ledger's two-column grid: a narrow left rail (--w-rail) for mono
-// labels, numbers and months, and the main column. At 1024px and up the rail
-// sits beside the content; below that it either stacks above it or is
-// dropped (the main column then carries the same facts). The ledger table's
-// first column uses the same width plus gap, so every block on the page
-// shares one left edge. At lg the rail content sits inset on the violet
-// RailBand (--space-3 from its edge).
+// A block of the newsletter pages: an optional label above the content. With
+// railBelowLg="hide" the label is decorative and dropped.
 export default function RailLayout({
   rail,
   railBelowLg = "hide",
@@ -19,12 +14,8 @@ export default function RailLayout({
   children: ReactNode;
 }) {
   return (
-    <div
-      className={`grid grid-cols-1 lg:grid-cols-[var(--w-rail)_minmax(0,1fr)] lg:gap-x-(--space-6) ${className}`}
-    >
-      <div className={`lg:pl-(--space-3) ${railBelowLg === "stack" ? "mb-(--space-4) lg:mb-0" : "hidden lg:block"}`}>
-        {rail}
-      </div>
+    <div className={`max-w-prose ${className}`}>
+      {railBelowLg === "stack" ? <div className="mb-3">{rail}</div> : null}
       <div className="min-w-0">{children}</div>
     </div>
   );

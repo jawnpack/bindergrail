@@ -1,9 +1,6 @@
 import type { ReactNode } from "react";
 
-// Collapsed hairline grid: the list draws the top and left rules, each cell
-// draws its own right and bottom rule, so no rule is doubled and an
-// unfilled last row shows plain ground (no --line cells). Children are
-// IndexBlocks (each paints --bg). Columns step up at sm and lg.
+// A grid of cards. Children are IndexBlocks. Columns step up at sm and lg.
 const COLS = {
   2: "sm:grid-cols-2",
   3: "sm:grid-cols-2 lg:grid-cols-3",
@@ -22,10 +19,7 @@ export default function IndexGrid({
   children: ReactNode;
 }) {
   return (
-    <ul
-      aria-label={label}
-      className={`grid border-t border-l border-line bg-bg *:border-r *:border-b *:border-line ${COLS[cols]} ${className}`}
-    >
+    <ul aria-label={label} className={`grid gap-4 ${COLS[cols]} ${className}`}>
       {children}
     </ul>
   );

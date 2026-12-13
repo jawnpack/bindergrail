@@ -88,7 +88,7 @@ Nothing is committed. The grading article, the redesigned account area, sitemap 
 
 ### Known legacy debt (owners in PROTOCOL.md)
 
-- Weights above 500 in almanac tokens in `globals.css`; hex colors in Origins, Pocket Money pages, OG routes and `resend.ts`.
+- Weights above 500 in almanac tokens in `globals.css`; hex colors in Pocket Money pages, OG routes and `resend.ts`.
 - Em dashes in most published articles; directive buying language in `best-sealed-pokemon-products-to-hold`; account page implies premium is for sale; arcade page em dash.
 - Arcade styling remains (`components/arcade/`: `PixelSprite`, `CrtOverlay`, `MarqueeTicker` retire first).
 - Root `dev:web` script uses `--filter=web` but the package is named `bindergrail.com`.

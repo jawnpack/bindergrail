@@ -49,19 +49,19 @@ export default function RevealPanel({
 
   return (
     <div className="flex flex-col gap-6" aria-live="polite">
-      <dl className="grid grid-cols-2 border-y border-line">
+      <dl className="card grid grid-cols-2 px-4">
         <div className="border-r border-line py-4 pr-4">
-          <dt className="font-mono text-caps uppercase text-fg-muted">{L.graded}</dt>
-          <dd className="figures mt-1 font-mono text-title-l text-fg">{reveal.confirmed_grade}</dd>
+          <dt className="text-label text-fg-muted">{L.graded}</dt>
+          <dd className="figures mt-1 text-title-l text-fg">{reveal.confirmed_grade}</dd>
         </div>
         <div className="py-4 pl-4">
-          <dt className="font-mono text-caps uppercase text-fg-muted">{L.called}</dt>
-          <dd className="figures mt-1 font-mono text-title-l text-fg-muted">{guess ?? ""}</dd>
+          <dt className="text-label text-fg-muted">{L.called}</dt>
+          <dd className="figures mt-1 text-title-l text-fg-muted">{guess ?? ""}</dd>
         </div>
       </dl>
 
       <div className="flex flex-col gap-2">
-        <p className={`font-mono text-caps uppercase ${VERDICT_TONE[reveal.result]}`}>
+        <p className={`text-label ${VERDICT_TONE[reveal.result]}`}>
           {verdictLabel(reveal.result, reveal.distance)}
         </p>
         {identity ? <p className="text-meta text-fg-muted">{identity}</p> : null}
@@ -72,17 +72,17 @@ export default function RevealPanel({
 
       {total > 0 ? (
         <div className="flex flex-col gap-2">
-          <p className="font-mono text-caps uppercase text-fg-muted">{L.crowd}</p>
+          <p className="text-label text-fg-muted">{L.crowd}</p>
           <ul className="flex flex-col gap-1.5">
             {distribution.map((d) => {
               const pct = Math.round((d.n / total) * 100);
               return (
                 <li
                   key={d.guessed_grade}
-                  className="figures grid grid-cols-[2rem_minmax(0,1fr)_3rem] items-center gap-3 font-mono text-meta"
+                  className="figures grid grid-cols-[2rem_minmax(0,1fr)_3rem] items-center gap-3 text-meta"
                 >
                   <span className="text-fg">{d.guessed_grade}</span>
-                  <span className="h-2 rounded-1 border border-line bg-bg">
+                  <span className="h-2 overflow-hidden rounded-full bg-bg-band">
                     <span className="block h-full bg-accent" style={{ width: `${pct}%` }} />
                   </span>
                   <span className="text-right text-fg-muted">{pct}%</span>

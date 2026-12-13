@@ -13,7 +13,7 @@ export default function VendorMood({ tension, label }: { tension: Tension; label
   const t = TENSION[tension];
   return (
     <div className="flex flex-col items-end gap-1.5">
-      <span className="font-mono text-caps uppercase text-fg-muted">{label}</span>
+      <span className="text-label text-fg-muted">{label}</span>
       <span className="flex gap-1" aria-hidden="true">
         {[0, 1, 2].map((i) => (
           <span

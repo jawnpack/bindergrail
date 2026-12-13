@@ -42,7 +42,7 @@ export default function RunOver({ run, onAgain }: { run: RunSummary; onAgain: ()
   return (
     <div className="flex flex-col gap-6" aria-live="polite">
       <div>
-        <p className="mb-2 font-mono text-caps uppercase text-status-error">{L.head}</p>
+        <p className="mb-2 text-label text-status-error">{L.head}</p>
         <p className="text-ui text-pretty text-fg">{L.body}</p>
       </div>
       <StatRows stats={stats} />

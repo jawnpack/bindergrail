@@ -3,21 +3,21 @@
    oklch converted to sRGB hex. Regenerate from bindergrail.com/:
      node scripts/contrast.mjs --emit-flip */
 :root {
-  --bg: #FFF8F8; /* --bg */
-  --ink: #14161A; /* --fg */
-  --muted: #5C6167; /* --fg-muted */
-  --line: #F8D4D5; /* --line */
-  --panel: #FCECEC; /* --bg-raised */
-  --accent: #AB2E45; /* --accent */
-  --accent-ink: #FFFFFF; /* --accent-fg */
-  --soft: #F8D4D5; /* --bg-selected */
-  --line-strong: #767B81; /* --line-strong */
-  --accent-hover: #8C2336; /* --accent-hover */
-  --accent-text: #8C2336; /* --accent-text */
-  --focus-ring: #AB2E45; /* --focus-ring */
-  --status-ok: #246E3A; /* --status-ok */
-  --status-error: #B02A2D; /* --status-error */
-  /* Inter + JetBrains Mono, self-hosted in css/fonts (weights 400 and 500). */
-  --font: 'Inter', ui-sans-serif, system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --bg: #17130E; /* --bg */
+  --ink: #F5F2E9; /* --fg */
+  --muted: #B9B4A8; /* --fg-muted */
+  --line: #423C33; /* --line */
+  --panel: #2C251C; /* --bg-raised */
+  --accent: #F1C961; /* --accent */
+  --accent-ink: #1B150C; /* --accent-fg */
+  --soft: #3F3320; /* --bg-selected */
+  --line-strong: #938B7F; /* --line-strong */
+  --accent-hover: #F7D883; /* --accent-hover */
+  --accent-text: #F7D883; /* --accent-text */
+  --focus-ring: #F1C961; /* --focus-ring */
+  --status-ok: #75D78D; /* --status-ok */
+  --status-error: #FA8880; /* --status-error */
+  /* Plus Jakarta Sans, self-hosted in css/fonts. */
+  --font: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font);
 }

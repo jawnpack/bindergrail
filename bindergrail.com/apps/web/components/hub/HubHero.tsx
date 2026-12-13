@@ -1,15 +1,11 @@
 import type { ReactNode } from "react";
 import Band from "@/components/ui/Band";
 import Container from "@/components/ui/Container";
-import SectionNumber from "@/components/ui/SectionNumber";
-import GridLines from "./GridLines";
+import Kicker from "@/components/ui/Kicker";
 
-// Top of every hub page (Index template): section 00 eyebrow, the page's one
-// h1 (left, cols 1 to 8), lead, actions. An optional aside takes cols 9 to
-// 12 (the /upgrade waitlist panel); an optional footer spans the full width
-// under it (the home data strip). The hero sits on the cobalt band with the
-// twelve column guides showing (the Index template's signature); body text
-// stays --fg / --fg-muted (proven on --bg-band). No entrance motion.
+// Top of a page: one tinted, rounded panel holding the page's one h1, lead and
+// actions. An optional aside sits to the right from lg (a screenshot on the
+// home page, the waitlist panel on /upgrade).
 const SIZE = { display: "text-display", "title-l": "text-title-l" } as const;
 
 export default function HubHero({
@@ -20,47 +16,30 @@ export default function HubHero({
   status,
   actions,
   aside,
-  footer,
 }: {
-  kicker: string;
+  kicker?: string;
   title: ReactNode;
   size?: keyof typeof SIZE;
   lead?: ReactNode;
   status?: ReactNode;
   actions?: ReactNode;
   aside?: ReactNode;
-  footer?: ReactNode;
 }) {
   return (
-    <Band
-      rule={false}
-      rhythm="none"
-      className="relative isolate border-b border-line-band bg-bg-band pt-(--section-y-tight) pb-(--section-y)"
-    >
-      <GridLines />
+    <Band rhythm="none" className="pt-4 md:pt-6">
       <Container width="wide">
-        <div className="grid gap-y-(--space-8) lg:grid-cols-12 lg:gap-x-(--grid-gap)">
-          <div className={aside ? "lg:col-span-7" : "lg:col-span-9"}>
-            <p className="flex items-center gap-3 font-mono text-caps uppercase text-fg-muted">
-              <SectionNumber n={0} />
-              <span>{kicker}</span>
-            </p>
-            <h1 className={`mt-(--space-6) ${SIZE[size]} text-balance text-fg md:mt-(--space-7)`}>
-              {title}
-            </h1>
-            {status ? <div className="mt-(--space-5)">{status}</div> : null}
+        <div className="grid gap-8 rounded-4 bg-bg-band p-6 md:p-10 lg:grid-cols-12 lg:items-center lg:gap-10 lg:p-14">
+          <div className={aside ? "lg:col-span-7" : "lg:col-span-10"}>
+            {kicker ? <Kicker className="mb-4">{kicker}</Kicker> : null}
+            <h1 className={`${SIZE[size]} text-balance text-fg`}>{title}</h1>
+            {status ? <div className="mt-4">{status}</div> : null}
             {lead ? (
-              <p className="mt-(--space-6) max-w-measure-lead text-lead text-pretty text-fg-muted">{lead}</p>
+              <p className="mt-5 max-w-measure-lead text-lead text-pretty text-fg-muted">{lead}</p>
             ) : null}
-            {actions ? (
-              <div className="mt-(--space-7) flex flex-wrap items-center gap-x-(--space-6) gap-y-(--space-3)">
-                {actions}
-              </div>
-            ) : null}
+            {actions ? <div className="mt-7 flex flex-wrap items-center gap-x-4 gap-y-3">{actions}</div> : null}
           </div>
-          {aside ? <div className="max-w-measure lg:col-span-4 lg:col-start-9 lg:max-w-none lg:self-end">{aside}</div> : null}
+          {aside ? <div className="min-w-0 lg:col-span-5">{aside}</div> : null}
         </div>
-        {footer ? <div className="mt-(--section-y-tight)">{footer}</div> : null}
       </Container>
     </Band>
   );

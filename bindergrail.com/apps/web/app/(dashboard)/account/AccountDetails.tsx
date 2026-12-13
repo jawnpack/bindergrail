@@ -5,9 +5,9 @@ import { formatMemberSince } from "./format";
 export default function AccountDetails({ email, createdAt }: { email?: string; createdAt?: string }) {
   return (
     <AccountSection id="acct-you" label="Your account">
-      <p className="text-ui font-medium break-all text-fg">{email}</p>
+      <p className="text-ui font-bold break-all text-fg">{email}</p>
       <div className="mt-(--space-3) flex flex-wrap items-center gap-(--space-3)">
-        <span className="inline-flex min-h-6 items-center rounded-1 border border-line-strong px-(--space-2) font-mono text-caps uppercase text-fg">
+        <span className="inline-flex min-h-6 items-center rounded-full bg-bg-band px-(--space-3) text-label text-fg">
           Free
         </span>
         {createdAt && (

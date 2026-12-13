@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   title: { default: String(lobby.title), template: "%s | Binder Grail" },
 };
 
-// Games section: palette "arcade" (rose), system fonts, site header and
+// Games section: palette "arcade" (night: dark with gold), system fonts, site header and
 // footer from the shell. Metadata above is seo's (unchanged this pass).
 export default function ArcadeLayout({ children }: { children: React.ReactNode }) {
   return (

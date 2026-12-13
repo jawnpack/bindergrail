@@ -1,14 +1,13 @@
 import DataTable, { type Column } from "@/components/ui/DataTable";
 import StatusBadge from "@/components/ui/StatusBadge";
 import SmartLink from "@/components/ui/SmartLink";
-import SectionNumber from "@/components/ui/SectionNumber";
 import { puzzleLabel } from "@/lib/arcade/dailySeed";
 import { GAMES, STATUS_LABEL, TYPE_LABEL, type Game } from "./catalog";
 import BestRun from "./BestRun";
 import DailyPlayed from "./DailyPlayed";
 
 // The games index (template "Index table", design-system.md section 4): one
-// row per game. Below sm the row is number, game and the play link, with the
+// row per game. Below sm the row is game and the play link, with the
 // status badge folded under the one-liner (its own column would squeeze the
 // game cell to ~100px); status, today, type and best get columns from sm/lg
 // up instead of scrolling sideways. Only one badge is ever displayed.
@@ -66,19 +65,11 @@ function PlayCell({ game }: { game: Game }) {
 export default function GamesTable({ number, dateET }: { number: number; dateET: string }) {
   const columns: Column<Game>[] = [
     {
-      // Index number ("#01"): the Index table's row motif. Read as data
-      // under a visually hidden "No." header.
-      key: "n",
-      header: <span className="sr-only">No.</span>,
-      className: "w-px whitespace-nowrap",
-      cell: (g) => <SectionNumber n={GAMES.indexOf(g) + 1} decorative={false} />,
-    },
-    {
       key: "game",
       header: L.game,
       cell: (g) => (
         <span className="flex flex-col gap-1">
-          <span className="text-ui font-medium text-fg">{g.name}</span>
+          <span className="text-ui font-bold text-fg">{g.name}</span>
           <span className="max-w-measure-card text-meta text-pretty text-fg-muted">{g.oneLiner}</span>
           <span className="mt-1 sm:hidden">
             <StatusBadge status={g.status} label={STATUS_LABEL[g.status]} />
@@ -93,7 +84,7 @@ export default function GamesTable({ number, dateET }: { number: number; dateET:
       // drop so the game name and one-liner keep a readable width.
       hideBelow: "lg",
       className: "whitespace-nowrap",
-      cell: (g) => <span className="font-mono text-meta text-fg-muted">{TYPE_LABEL[g.type]}</span>,
+      cell: (g) => <span className="text-meta text-fg-muted">{TYPE_LABEL[g.type]}</span>,
     },
     {
       key: "status",
@@ -108,7 +99,7 @@ export default function GamesTable({ number, dateET }: { number: number; dateET:
       hideBelow: "sm",
       className: "whitespace-nowrap",
       cell: (g) => (
-        <span className="figures font-mono text-meta">
+        <span className="figures text-meta">
           <TodayCell game={g} number={number} dateET={dateET} />
         </span>
       ),
@@ -136,7 +127,6 @@ export default function GamesTable({ number, dateET }: { number: number; dateET:
 
   return (
     <DataTable
-      head="raised"
       caption={L.caption}
       columns={columns}
       rows={GAMES}

@@ -10,7 +10,7 @@ js/game.bundle.js (generated from those five files), not the files directly.
 
 ## Look (Dec 2026 restyle, Binder Grail design system v2)
 
-The game wears the site's games palette (rose, light), Inter + JetBrains Mono
+The game wears the site's arcade palette (night: dark with gold), Plus Jakarta Sans
 at 400/500, 12px minimum, 1px hairlines, no shadows, no blinking, and a
 prefers-reduced-motion block. Game logic (js/) is untouched by the restyle.
 
@@ -19,9 +19,9 @@ prefers-reduced-motion block. Game logic (js/) is untouched by the restyle.
   the `bindergrail.com/` folder: `node scripts/contrast.mjs --emit-flip`.
   Never edit it by hand and never type a color in the other stylesheets.
 - `css/gamestyle.css` and `css/intro.css` read only those variables.
-- Fonts are self-hosted in `css/fonts/` (`inter-latin.woff2`,
-  `jetbrains-mono-latin.woff2`, Latin subset variable files, SIL OFL).
-  Inter is preloaded from index.html. Press Start 2P is retired.
+- Fonts are self-hosted in `css/fonts/` (`jakarta-latin.woff2`,
+  Latin subset variable file, SIL OFL).
+  Jakarta is preloaded from index.html. Press Start 2P is retired.
 - index.html has a thin site header (`#sitebar`: Binder Grail home, Games).
 
 ## Keep these local changes when copying from tcgscalper

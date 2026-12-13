@@ -91,10 +91,10 @@ export default async function GutCheckPage() {
               </p>
             </section>
             <section aria-labelledby="gut-check-how">
-              <h2 id="gut-check-how" className="font-mono text-caps uppercase text-fg-muted">
+              <h2 id="gut-check-how" className="text-label text-fg-muted">
                 How it will work
               </h2>
-              <ol className="mt-3 border-b border-line">
+              <ol className="mt-3 flex flex-col gap-2">
                 {[
                   "Everyone gets the same five cards each day, reset at midnight ET.",
                   "Call each grade from 1 to 10, with an optional confidence level.",
@@ -103,10 +103,10 @@ export default async function GutCheckPage() {
                 ].map((step, i) => (
                   <li
                     key={step}
-                    className="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-2 border-t border-line py-3 text-ui text-fg"
+                    className="card grid grid-cols-[2rem_minmax(0,1fr)] gap-2 px-4 py-3 text-ui text-fg"
                   >
-                    <span aria-hidden="true" className="figures font-mono text-meta text-fg-muted">
-                      {String(i + 1).padStart(2, "0")}
+                    <span aria-hidden="true" className="figures text-meta text-fg-muted">
+                      {i + 1}
                     </span>
                     <span className="text-pretty">{step}</span>
                   </li>
@@ -114,7 +114,7 @@ export default async function GutCheckPage() {
               </ol>
             </section>
             <section aria-labelledby="gut-check-grade">
-              <h2 id="gut-check-grade" className="font-mono text-caps uppercase text-fg-muted">
+              <h2 id="gut-check-grade" className="text-label text-fg-muted">
                 What moves a grade
               </h2>
               <p className="mt-3 text-body text-pretty text-fg">
@@ -123,7 +123,7 @@ export default async function GutCheckPage() {
                 education game built on known graded examples; it won&apos;t tell you what an
                 ungraded card will grade.
               </p>
-              <p className="mt-6 border-t border-line pt-4 text-meta text-fg-muted">
+              <p className="note mt-6 text-fg-muted">
                 Binder Grail is not affiliated with, endorsed by, or a partner of PSA. &ldquo;PSA
                 grade&rdquo; refers to the grade PSA already assigned to the real example shown.
               </p>

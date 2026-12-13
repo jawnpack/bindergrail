@@ -4,24 +4,20 @@ import { quietLinkClass } from "@/components/ui/link";
 import SmartLink from "@/components/ui/SmartLink";
 import { APP_LOGIN_URL, APP_SIGNUP_URL, PROMISES } from "./content";
 
-// Spec sheet head: kicker, the page's one h1, lead, one primary CTA, a quiet
-// sign-in exit, and the mono promise line.
+// Page head: section name, the page's one h1, lead, one primary CTA, a quiet
+// sign-in exit, and the promises as a note.
 export default function ProductStatement() {
   return (
     <div>
-      <Kicker className="mb-(--space-5)">Pokémon TCG · Budget tracker</Kicker>
-      <h1 className="text-title-l text-balance text-fg">Collect on a budget. Not a prayer.</h1>
-      <p className="mt-(--space-5) max-w-measure-lead text-lead text-pretty text-fg-muted">
-        Set a monthly limit. Log every purchase. Know where you stand before you swipe.
+      <Kicker className="mb-4">Pocket Money</Kicker>
+      <h1 className="text-display text-balance text-fg">Know what you can spend.</h1>
+      <p className="mt-5 max-w-measure-lead text-lead text-pretty text-fg-muted">
+        A free budget for your card money. Log a purchase in seconds, see what is coming up, and
+        save for your grail without a spreadsheet.
       </p>
 
-      <div className="mt-(--space-7) flex flex-wrap items-center gap-x-(--space-6) gap-y-(--space-3)">
-        <Button
-          href={APP_SIGNUP_URL}
-          variant="primary"
-          arrow
-          className="[&>span[aria-hidden]]:transition-transform [&>span[aria-hidden]]:duration-(--motion-fast) [&>span[aria-hidden]]:ease-system hover:[&>span[aria-hidden]]:translate-x-0.5"
-        >
+      <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
+        <Button href={APP_SIGNUP_URL} variant="primary" arrow>
           Start tracking free
         </Button>
         <SmartLink href={APP_LOGIN_URL} className={quietLinkClass}>
@@ -29,17 +25,7 @@ export default function ProductStatement() {
         </SmartLink>
       </div>
 
-      <ul
-        aria-label="Promises"
-        className="mt-(--space-4) flex flex-wrap gap-x-(--space-3) gap-y-(--space-1) font-mono text-caps uppercase text-fg-muted"
-      >
-        {PROMISES.map((p, i) => (
-          <li key={p} className="flex items-center gap-x-(--space-3)">
-            {i > 0 ? <span aria-hidden="true">/</span> : null}
-            {p}
-          </li>
-        ))}
-      </ul>
+      <p className="note mt-4 text-fg-muted">{PROMISES.join(". ")}.</p>
     </div>
   );
 }

@@ -12,7 +12,6 @@ export const OG_VARIANTS = [
   "journal",
   "newsletter",
   "pocket-money",
-  "origins",
   "arcade",
 ] as const;
 

@@ -22,7 +22,7 @@ export default function GradePicker({
   return (
     <div className="flex flex-col gap-5">
       <div className="flex flex-col gap-2">
-        <span id="grade-label" className="font-mono text-caps uppercase text-fg-muted">
+        <span id="grade-label" className="text-label text-fg-muted">
           {L.grade}
         </span>
         <div role="group" aria-labelledby="grade-label" className="grid grid-cols-5 gap-2">
@@ -34,7 +34,7 @@ export default function GradePicker({
                 type="button"
                 aria-pressed={on}
                 onClick={() => onGuess(g)}
-                className={`figures min-h-11 rounded-2 border font-mono text-ui transition-[background-color,border-color,color] duration-(--motion-fast) ease-system ${
+                className={`figures min-h-11 rounded-2 border text-ui transition-[background-color,border-color,color] duration-(--motion-fast) ease-system ${
                   on
                     ? "border-accent bg-accent text-accent-fg"
                     : "border-line-strong bg-bg text-fg hover:bg-bg-selected"
@@ -48,7 +48,7 @@ export default function GradePicker({
       </div>
 
       <div className="flex flex-col gap-2">
-        <span className="font-mono text-caps uppercase text-fg-muted">{L.confidence}</span>
+        <span className="text-label text-fg-muted">{L.confidence}</span>
         <FilterGroup<Confidence>
           label={L.confidence}
           options={CONFIDENCES}

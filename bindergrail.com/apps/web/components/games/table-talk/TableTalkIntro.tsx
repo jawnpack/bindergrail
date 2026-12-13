@@ -21,17 +21,17 @@ export default function TableTalkIntro({ onStart }: { onStart: () => void }) {
   return (
     <div className="flex flex-col gap-8">
       <div>
-        <p className="mb-3 font-mono text-caps uppercase text-fg-muted">{L.kicker}</p>
+        <p className="mb-3 text-label text-fg-muted">{L.kicker}</p>
         <h2 className="text-title-m text-fg">{L.title}</h2>
         <p className="mt-3 text-ui text-pretty text-fg-muted">{L.body}</p>
       </div>
 
       <div>
-        <p className="mb-2 font-mono text-caps uppercase text-fg-muted">{L.vendors}</p>
-        <ul className="border-b border-line">
+        <p className="mb-2 text-label text-fg-muted">{L.vendors}</p>
+        <ul className="flex flex-col gap-2">
           {VENDOR_ORDER.map((v) => (
-            <li key={v} className="border-t border-line py-3">
-              <p className="text-ui font-medium text-fg">{VENDORS[v].label}</p>
+            <li key={v} className="card px-4 py-3">
+              <p className="text-ui font-bold text-fg">{VENDORS[v].label}</p>
               <p className="mt-1 text-meta text-pretty text-fg-muted">{VENDORS[v].blurb}</p>
             </li>
           ))}

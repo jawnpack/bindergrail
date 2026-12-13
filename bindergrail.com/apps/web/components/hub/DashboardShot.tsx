@@ -1,16 +1,17 @@
 import { getImageProps } from "next/image";
 
-// The Pocket Money dashboard on the hub, art-directed (Next docs, image.md
-// "Art Direction"): the phone screenshot below 768px, where the desktop
-// shot would shrink its text to about 4px, and the desktop shot from 768px
-// up. Each <source> carries its own size so the box is reserved for the
-// shot that is actually chosen (CLS 0). Server component, lazy (below fold).
+// The Pocket Money home screen on the hub, art-directed (Next docs, image.md
+// "Art Direction"): the phone screenshot below 768px, where the desktop shot
+// would shrink its text to a few pixels, and the desktop shot from 768px up.
+// Each <source> carries its own size so the box is reserved for the shot that
+// is actually chosen (CLS 0). Server component, lazy (below the fold).
+// Screenshots show made-up data.
 const ALT =
-  "The Pocket Money dashboard showing a monthly budget, a wallet split into stashes, holds, an active grail, and a transaction log";
+  "Pocket Money home screen: money still spendable this month, upcoming holds and recurring charges, cash on hand and recent purchases";
 
-const DESKTOP = { src: "/images/pocket-money/pm-dashboard-desktop.png", width: 1328, height: 699 };
-const PHONE = { src: "/images/pocket-money/pm-mobile-dashboard.png", width: 600, height: 883 };
-const DESKTOP_SIZES = "(max-width: 1024px) 100vw, 900px";
+const DESKTOP = { src: "/images/pocket-money/pm-home-desktop.png", width: 1800, height: 1200 };
+const PHONE = { src: "/images/pocket-money/pm-home-phone.png", width: 780, height: 1688 };
+const DESKTOP_SIZES = "(max-width: 1248px) 100vw, 1152px";
 const PHONE_SIZES = "24rem";
 
 export default function DashboardShot() {
@@ -22,7 +23,7 @@ export default function DashboardShot() {
   } = getImageProps({ alt: ALT, sizes: PHONE_SIZES, ...PHONE });
 
   return (
-    <div className="max-w-sm overflow-hidden rounded-3 border border-line md:max-w-none">
+    <div className="card mx-auto max-w-sm overflow-hidden md:max-w-none">
       <picture>
         <source
           media="(min-width: 768px)"

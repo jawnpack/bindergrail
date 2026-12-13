@@ -1,9 +1,9 @@
 import type { ReactNode } from "react";
 
-// Spec tag: mono caps, hairline, 2px radius. Text, not decoration.
+// A soft pill tag. Text, not decoration.
 export default function Chip({ children }: { children: ReactNode }) {
   return (
-    <span className="inline-flex min-h-7 items-center rounded-1 border border-line px-2.5 font-mono text-caps uppercase text-fg-muted">
+    <span className="inline-flex min-h-8 items-center rounded-full bg-accent-tint px-3.5 text-label text-accent-text">
       {children}
     </span>
   );

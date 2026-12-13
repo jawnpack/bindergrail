@@ -1,8 +1,8 @@
 /* ─── Prose (long-form HTML we do not author: Beehiiv issue bodies) ──
    Owned by the journal pass (specs/2026-12-11-revamp-shell-and-kit.design-
    spec.md, lane C2); the newsletter pass reads it. Semantic tokens only, so
-   it takes the palette of whatever [data-surface] it sits in. Weights are
-   capped at 500: the typography plugin's 600/700 defaults are overridden. */
+   it takes the palette of whatever [data-surface] it sits in. Weights follow
+   the system: 800 headings, 700 emphasis, not the plugin's defaults. */
 .prose {
   --tw-prose-body:          var(--fg);
   --tw-prose-headings:      var(--fg);
@@ -24,8 +24,11 @@
   line-height: var(--lh-body);
   max-width: var(--measure);
 }
-.prose :where(h1, h2, h3, h4, h5, h6, strong, b, th, thead, dt, a) {
-  font-weight: var(--fw-medium);
+.prose :where(h1, h2, h3, h4) {
+  font-weight: var(--fw-bold);
+}
+.prose :where(h5, h6, strong, b, th, thead, dt, a) {
+  font-weight: 700;
 }
 .prose :where(h2) {
   font-size: var(--fs-title-m);

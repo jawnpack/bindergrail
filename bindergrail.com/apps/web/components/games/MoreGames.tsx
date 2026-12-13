@@ -2,14 +2,14 @@ import SmartLink from "@/components/ui/SmartLink";
 import StatusBadge from "@/components/ui/StatusBadge";
 import { GAMES, STATUS_LABEL } from "./catalog";
 
-// The other games, as hairline rows (name + status), on every game screen.
+// The other games, as rows in one card (name + status), on every game screen.
 // Server component; links never prefetch (each game is its own island).
 export default function MoreGames({ currentId, labelId }: { currentId: string; labelId: string }) {
   const others = GAMES.filter((g) => g.id !== currentId);
   return (
-    <ul aria-labelledby={labelId} className="border-b border-line">
+    <ul aria-labelledby={labelId} className="card px-4">
       {others.map((g) => (
-        <li key={g.id} className="border-t border-line">
+        <li key={g.id} className="border-line not-first:border-t">
           <SmartLink
             href={g.href}
             prefetch={false}

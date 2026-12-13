@@ -5,12 +5,9 @@ import { NEWSLETTER_CADENCE, NEWSLETTER_NAME } from "@/lib/site-config";
 // (revamp decision 4). Server shell; the form is the only client leaf.
 export default function NewsletterSignup() {
   return (
-    <section data-print="hide" aria-labelledby="newsletter-title" className="border-t border-line pt-(--space-7)">
-      <p className="mb-(--space-4) font-mono text-caps uppercase text-fg-muted">
-        {NEWSLETTER_NAME} newsletter
-      </p>
+    <section data-print="hide" aria-labelledby="newsletter-title" className="rounded-4 bg-bg-band p-6 md:p-8">
       <h2 id="newsletter-title" className="text-title-m text-balance text-fg">
-        The newsletter behind these guides.
+        Stay caught up without living online.
       </h2>
       <p className="mt-(--space-4) text-ui text-pretty text-fg-muted">
         {NEWSLETTER_NAME}, free and {NEWSLETTER_CADENCE}: market moves and a plain take on every new

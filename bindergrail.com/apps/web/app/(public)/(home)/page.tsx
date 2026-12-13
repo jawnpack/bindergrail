@@ -7,55 +7,50 @@ import Button from "@/components/ui/Button";
 import Chip from "@/components/ui/Chip";
 import IndexGrid from "@/components/ui/IndexGrid";
 import IndexBlock from "@/components/ui/IndexBlock";
-import MetaRow from "@/components/ui/MetaRow";
-import Sparkline from "@/components/ui/Sparkline";
 import StatusBadge from "@/components/ui/StatusBadge";
-import BlockFigure from "@/components/hub/BlockFigure";
 import HubHero from "@/components/hub/HubHero";
 import HubSection from "@/components/hub/HubSection";
 import LatestPosts from "@/components/hub/LatestPosts";
 import NumberedList from "@/components/hub/NumberedList";
 import Qualifier from "@/components/hub/Qualifier";
-import StatStrip from "@/components/hub/StatStrip";
 import TwoTone from "@/components/hub/TwoTone";
 import DashboardShot from "@/components/hub/DashboardShot";
-import { cumulativeByMonth, formatPostDate } from "@/components/hub/post-stats";
+import AppFrame from "@/components/pocket-money/AppFrame";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Binder Grail: Pokémon TCG tools and market analysis",
+  title: "Binder Grail: collect Pokémon TCG smarter on a budget",
   absoluteTitle: true,
   description:
-    "Pokémon TCG market analysis that shows its math, a free budget tracker, and the Common Rare newsletter. For collectors with a real budget and a life.",
+    "For Pokémon TCG collectors with a budget and a busy life: guides that show the math, a free budget app, and one newsletter to stay caught up.",
   path: "/",
   og: { variant: "home" },
-  socialDescription: "Pokémon TCG tools and market analysis for budget-minded collectors.",
+  socialDescription: "Collect Pokémon TCG smarter, on the time and money you have.",
 });
 
-// Hub home: Index template (specs/2026-12-11-revamp-c1-hub.design-spec.md).
-// 00 hero + data strip, 01 index of every section, 02 latest posts,
-// 03 Pocket Money, 04 the free game, 05 Common Rare. Copy: copywriter deck
-// copy/2026-12-11-revamp-copy-a.copy-deck.md.
+// Home: who this is for and the budget app up front, then where to start,
+// recent guides, Pocket Money, the free game and Common Rare.
 
-const cadence = NEWSLETTER_CADENCE.charAt(0).toUpperCase() + NEWSLETTER_CADENCE.slice(1);
+const PM_SIGNUP = "https://pocketmoney.bindergrail.com/signup";
 
-const PM_FEATURES = [
-  "A monthly budget envelope, with every purchase logged against it",
-  "Holds for pre-orders and known costs, so nothing sneaks up on you",
-  "A wishlist with one active grail and a fund that fills as you save",
-  "Sales and returns that put the money back in your budget",
-  "Tags and category stashes that show where the money goes",
-  "Month-by-month history, so you see the trend",
+const PM_POINTS = [
+  {
+    title: "One number to check",
+    body: "What you can still spend this month, after purchases and anything set aside.",
+  },
+  {
+    title: "No surprise charges",
+    body: "Preorders, holds and recurring boxes show up in date order before they hit.",
+  },
+  {
+    title: "A grail you can see coming",
+    body: "Reserve money or sale proceeds for the one card you want, and watch the bar fill.",
+  },
 ];
 
-const PM_PROMISES = ["Free forever", "No bank linking, ever", "No ads", "Your data is yours"];
+const PM_PROMISES = ["Free forever", "No bank linking, ever"];
 
 export default function HomePage() {
-  const posts = getAllPosts();
-  const latest = posts.slice(0, 5);
-  const growth = cumulativeByMonth(
-    posts.map((p) => p.date),
-    12,
-  );
+  const latest = getAllPosts().slice(0, 4);
 
   return (
     <>
@@ -81,123 +76,79 @@ export default function HomePage() {
       />
 
       <HubHero
-        kicker="Pokémon TCG · For frugal collectors"
-        title={
-          <TwoTone claim="Budget the hobby." rest="Keep the grail." stacked />
-        }
-        lead={`Pokémon TCG analysis that shows its math, a free budget tracker, and a ${NEWSLETTER_CADENCE} newsletter. For collectors with a life outside the hobby.`}
+        kicker="For Pokémon collectors with a life outside the hobby"
+        title={<TwoTone claim="Collect smarter." rest="Keep your budget, and your evenings." stacked />}
+        lead={`A free budget app, guides that show the math, and one ${NEWSLETTER_CADENCE} newsletter. Built for people who have other things to do.`}
         actions={
           <>
-            <Button href="/blog" variant="primary">
+            <Button href={PM_SIGNUP} variant="primary">
+              Start a free budget
+            </Button>
+            <Button href="/blog" variant="secondary">
               Read the guides
             </Button>
-            <Button href={NEWSLETTER_URL} variant="quiet" className="text-fg">
-              Read Common Rare
-            </Button>
+            <Qualifier className="w-full">No bank linking, ever.</Qualifier>
           </>
         }
-        footer={
-          <StatStrip
-            label="Binder Grail at a glance"
-            items={[
-              {
-                term: "Guides",
-                value: posts.length,
-                visual: (
-                  <Sparkline
-                    values={growth}
-                    label={`Guides published, cumulative, last 12 months: ${growth[0] ?? 0} to ${growth.at(-1) ?? 0}`}
-                    className="text-accent-text"
-                  />
-                ),
-              },
-              {
-                term: "Last published",
-                value: posts[0] ? <time dateTime={posts[0].date}>{formatPostDate(posts[0].date)}</time> : "None",
-              },
-              { term: "Newsletter", value: cadence },
-              { term: "Cost", value: "$0" },
-            ]}
+        aside={
+          <AppFrame
+            src="/images/pocket-money/pm-home-phone.png"
+            alt="Pocket Money on a phone showing $72.51 spendable this month, with a recurring box and a preorder coming up"
+            width={780}
+            height={1688}
+            caption="Pocket Money, with made-up numbers."
+            eager
+            crop
           />
         }
       />
 
       <HubSection
-        n={1}
-        label="Index"
-        titleId="index-title"
-        title={<TwoTone claim="Everything here." rest="What's live and what's coming." />}
+        titleId="start-title"
+        title={<TwoTone claim="Short on time?" rest="Start where you need to." />}
         full={
-          <IndexGrid cols={3} label="Sections">
+          <IndexGrid cols={2} label="Sections">
             <IndexBlock
-              n={1}
               headingLevel="h3"
-              label="Read"
-              title="Guides"
-              description="Market analysis, sealed product strategy, and grading frameworks. You make the call."
-              href="/blog"
-              status={<BlockFigure>{posts.length} guides</BlockFigure>}
-            />
-            <IndexBlock
-              n={2}
-              headingLevel="h3"
-              label="Read"
-              title="Common Rare"
-              description="A newsletter from the author of these guides. Free."
-              href="/newsletter"
-              prefetch={false}
-              status={<StatusBadge status="live" label={cadence} />}
-            />
-            <IndexBlock
-              n={3}
-              headingLevel="h3"
-              label="Tool"
               title="Pocket Money"
-              description="A free Pokémon TCG budget tracker. Set a monthly limit and log every purchase."
+              description="Know what you can spend before you spend it. A free budget app for hobby money."
               href="/pocket-money"
               status={<StatusBadge status="live" />}
             />
             <IndexBlock
-              n={4}
               headingLevel="h3"
-              label="Tool"
-              title="Origins"
-              description="A collection tracker in development: condition, price paid, and grading for every card."
-              href="/origins"
-              prefetch={false}
-              status={<StatusBadge status="soon" />}
-            />
-            <IndexBlock
-              n={5}
-              headingLevel="h3"
-              label="Play"
-              title="Games"
-              description="Free browser games about the hobby. Start with The Cardboard Flip."
-              href="/arcade"
-              prefetch={false}
+              title="Guides"
+              description="Judge a set, a sealed box or a grading fee yourself. Read once, reuse every release."
+              href="/blog"
               status={<StatusBadge status="live" />}
             />
             <IndexBlock
-              n={6}
               headingLevel="h3"
-              label="About"
-              title="Jon Paek"
-              description="Over a decade in supply chain, applied to the Pokémon TCG. Why Binder Grail exists."
-              href="/about"
+              title="Common Rare"
+              description="Catch up in one read: market moves and a plain take on new products."
+              href="/newsletter"
+              prefetch={false}
+              status={<StatusBadge status="live" label={NEWSLETTER_CADENCE === "weekly" ? "Weekly" : NEWSLETTER_CADENCE} />}
+            />
+            <IndexBlock
+              headingLevel="h3"
+              title="Games"
+              description="Free browser games about the hobby. Run a card shop without spending a dollar."
+              href="/arcade"
+              prefetch={false}
+              status={<StatusBadge status="live" />}
             />
           </IndexGrid>
         }
       />
 
       <HubSection
-        n={2}
-        label="Latest"
         titleId="latest-title"
-        title={<TwoTone claim="Latest guides." rest="Frameworks, not shopping lists." />}
+        title={<TwoTone claim="Recent guides." rest="How to decide, not what to buy." />}
         full={
           <>
-            <LatestPosts posts={latest} caption="Latest guides" />
-            <div className="mt-(--space-5) flex justify-end">
+            <LatestPosts posts={latest} />
+            <div className="mt-3 flex justify-end">
               <Button href="/blog" variant="quiet" prefetch={false} className="text-accent-text">
                 All guides
               </Button>
@@ -207,47 +158,44 @@ export default function HomePage() {
       />
 
       <HubSection
-        n={3}
-        label="Pocket Money"
         titleId="pm-title"
-        title={<TwoTone claim="A Pokémon budget tracker." rest="Free, no catch." />}
-        lead="Set a monthly limit, log every purchase, and save toward your grail. Know where you stand before you spend."
-        full={<NumberedList cols={3} items={PM_FEATURES.map((body) => ({ body }))} label="Pocket Money features" />}
+        title={<TwoTone claim="Your hobby budget," rest="in one number." />}
+        lead="Log a purchase in seconds. Pocket Money does the rest of the math."
+        full={
+          <>
+            <NumberedList cols={3} items={PM_POINTS} label="What Pocket Money does" />
+            <figure className="mt-6">
+              <DashboardShot />
+              <figcaption className="note mt-3 text-center text-fg-muted">
+                The home screen, with made-up numbers.
+              </figcaption>
+            </figure>
+          </>
+        }
       >
-        <ul className="flex flex-wrap gap-(--space-2)" aria-label="Promises">
+        <ul className="flex flex-wrap gap-2" aria-label="Promises">
           {PM_PROMISES.map((label) => (
             <li key={label}>
               <Chip>{label}</Chip>
             </li>
           ))}
         </ul>
-        <div className="mt-(--space-7) flex flex-wrap items-center gap-x-(--space-6) gap-y-(--space-3)">
-          <Button href="https://pocketmoney.bindergrail.com/signup" variant="primary">
+        <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
+          <Button href={PM_SIGNUP} variant="primary">
             Start tracking free
           </Button>
           <Button href="/pocket-money" variant="quiet" prefetch={false} className="text-fg">
             See how it works
           </Button>
         </div>
-        <figure className="mt-(--space-8)">
-          <DashboardShot />
-          <figcaption className="mt-(--space-3) font-mono text-meta text-fg-muted">
-            Pocket Money dashboard: budget, stashes, holds, and grail
-          </figcaption>
-        </figure>
       </HubSection>
 
       <HubSection
-        n={4}
-        label="Free game"
         titleId="flip-title"
         title={<TwoTone claim="The Cardboard Flip." rest="A 30-day card shop sim." />}
         lead="You start with $1,500 and 30 days. Read the rumors, trade sealed product, make rent each week, and try to open your own card shop."
       >
-        <MetaRow
-          items={[{ value: "Plays in your browser" }, { value: "No sign-up" }, { value: "About 10 min a run" }]}
-        />
-        <div className="mt-(--space-6) flex flex-wrap items-center gap-x-(--space-6) gap-y-(--space-3)">
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
           <Button href="/games/thecardboardflip" variant="secondary" arrow>
             Play free
           </Button>
@@ -255,16 +203,15 @@ export default function HomePage() {
             All games
           </Button>
         </div>
+        <Qualifier className="mt-3">Plays in your browser, about 10 minutes a run. No sign-up.</Qualifier>
       </HubSection>
 
       <HubSection
-        n={5}
-        label="Common Rare"
         titleId="cr-title"
-        title={<TwoTone claim={`The ${NEWSLETTER_CADENCE} read`} rest="for frugal collectors." />}
-        lead="Market moves and a plain take on every new Pokémon TCG product. No hype, no shopping lists."
+        title={<TwoTone claim="Stay caught up" rest="without living online." />}
+        lead={`Common Rare is the ${NEWSLETTER_CADENCE} email: market moves and a plain take on every new Pokémon TCG product.`}
       >
-        <div className="flex flex-wrap items-center gap-x-(--space-6) gap-y-(--space-3)">
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
           <Button href={NEWSLETTER_URL} variant="primary">
             Subscribe to Common Rare
           </Button>

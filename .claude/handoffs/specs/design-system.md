@@ -1,3 +1,5 @@
+> **Superseded in part (2026-12-13):** type, weights, hairlines, mono labels and section numbers were replaced by the Pocket Money v2 look. See house rule 4 and `apps/web/app/globals.css`. Section hues and page templates below still apply, except hub and account: cobalt was replaced by "Grail gold" (cream ground, butter bands, ink buttons); the user dislikes light blue. Origins is retired.
+
 ---
 id: design-system
 kind: design-spec

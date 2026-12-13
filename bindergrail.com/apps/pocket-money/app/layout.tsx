@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     template: "%s | Pocket Money",
   },
   description:
-    "Set a monthly budget, log every purchase, and track your Pokémon TCG spending. Free forever, with no bank linking and no ads. A Binder Grail tool.",
+    "Set a monthly budget, log every purchase, and track your Pokémon TCG spending. Free forever, with no bank linking. A Binder Grail tool.",
 };
 
 export default function RootLayout({

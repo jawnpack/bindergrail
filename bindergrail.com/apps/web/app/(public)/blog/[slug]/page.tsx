@@ -116,21 +116,16 @@ export default async function BlogPostPage({
   return (
     <>
       <JsonLd data={jsonLd} />
-      {/* Running head: a slim graphite band on the reading column's axis,
-          back link left, section and tag right (Reader template). */}
-      <div className="border-b border-line-band bg-bg-band px-(--gutter)">
-        <div className="mx-auto flex max-w-measure items-center justify-between gap-(--space-4)">
-          <Link href="/blog" className={`${quietLinkClass} font-mono`}>
+      {/* Back link on the reading column's axis. */}
+      <div className="px-(--gutter) pt-4">
+        <div className="mx-auto max-w-measure">
+          <Link href="/blog" className={quietLinkClass}>
             <span aria-hidden="true">←</span>
             <span className="link-underline">All guides</span>
           </Link>
-          <p aria-hidden="true" className="flex items-center gap-(--space-3) font-mono text-caps uppercase text-fg-muted">
-            <span className="mark" />
-            {meta.tag}
-          </p>
         </div>
       </div>
-      <div className="flex-1 px-(--gutter) pt-(--space-7) pb-(--section-y) md:pt-(--space-8)">
+      <div className="flex-1 px-(--gutter) pt-4 pb-(--section-y)">
         {/* Reader grid: one column at the measure; at 1280px+ the outline
             takes the left margin and the column stays centred. */}
         <div className="mx-auto max-w-measure xl:grid xl:max-w-wide xl:grid-cols-[minmax(0,1fr)_minmax(0,var(--measure))_minmax(0,1fr)] xl:gap-x-(--space-8)">

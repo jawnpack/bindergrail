@@ -60,7 +60,7 @@ export default function TableTalkPage() {
               </p>
             </section>
             <section aria-labelledby="table-talk-scoring">
-              <h2 id="table-talk-scoring" className="font-mono text-caps uppercase text-fg-muted">
+              <h2 id="table-talk-scoring" className="text-label text-fg-muted">
                 Scoring
               </h2>
               <p className="mt-3 text-body text-pretty text-fg">

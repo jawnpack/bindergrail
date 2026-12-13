@@ -12,7 +12,6 @@ export type SurfaceName =
   | "journal"
   | "newsletter"
   | "pocket-money"
-  | "origins"
   | "arcade"
   | "account";
 

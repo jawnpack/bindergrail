@@ -1,10 +1,6 @@
 import type { ReactNode } from "react";
-import SectionNumber from "@/components/ui/SectionNumber";
 
-// An ordered list on the collapsed hairline grid (same rule as IndexGrid,
-// but the cells are not links). Each cell: mono number, optional title-s
-// h3, one line of text. Pick `cols` so the item count fills every row:
-// an empty cell would show the --line ground.
+// A list of short points as cards. Each card: optional title, one line.
 export type NumberedItem = { title?: string; body: ReactNode };
 
 const COLS = { 1: "", 2: "md:grid-cols-2", 3: "md:grid-cols-3" } as const;
@@ -19,10 +15,9 @@ export default function NumberedList({
   label?: string;
 }) {
   return (
-    <ol aria-label={label} className={`grid gap-px border border-line bg-line ${COLS[cols]}`}>
+    <ul aria-label={label} className={`grid gap-4 ${COLS[cols]}`}>
       {items.map((item, i) => (
-        <li key={item.title ?? i} className="flex flex-col gap-(--space-3) bg-bg p-(--space-5) md:p-(--space-6)">
-          <SectionNumber n={i + 1} />
+        <li key={item.title ?? i} className="card flex flex-col gap-2 p-5 md:p-6">
           {item.title ? (
             <>
               <h3 className="text-title-s text-fg">{item.title}</h3>
@@ -33,6 +28,6 @@ export default function NumberedList({
           )}
         </li>
       ))}
-    </ol>
+    </ul>
   );
 }

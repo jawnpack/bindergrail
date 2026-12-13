@@ -13,19 +13,19 @@ import StepList from "@/components/pocket-money/StepList";
 import { APP_SIGNUP_URL, SPECS, STEPS } from "@/components/pocket-money/content";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Pocket Money: a free hobby budget app with wallet stashes",
+  title: "Pocket Money: a free Pokémon TCG budget app",
   description:
-    "A free budget app for Pokémon TCG and other hobby money: monthly limits, wallet stashes, pending holds, and a grail fund. No bank linking, ever. No ads.",
+    "A free budget app for Pokémon TCG and hobby money: see what you can still spend, track preorders and recurring charges, and save for your grail. No bank linking.",
   path: "/pocket-money",
   og: { variant: "pocket-money" },
   socialDescription:
-    "Set a monthly budget, split cash into stashes, track holds, and save for your grail. Free, no bank linking.",
+    "See what you can still spend, what is coming up, and how close your grail is. Free, no bank linking.",
 });
 
 const FAQS = [
   {
     q: "Is Pocket Money free?",
-    a: "Yes. Free forever, with no ads. Pocket Money signs in with an email and a password, separate from the email link that signs you in on bindergrail.com.",
+    a: "Yes. Free forever. Pocket Money signs in with an email and a password, separate from the email link that signs you in on bindergrail.com.",
   },
   {
     q: "Does it connect to my bank?",
@@ -34,6 +34,10 @@ const FAQS = [
   {
     q: "Is it only for Pokémon cards?",
     a: "No. A collector built it for hobby money of every kind. Stashes and custom tags work as well for sneakers, gaming, vinyl, or whatever you collect.",
+  },
+  {
+    q: "What if I only have a few minutes?",
+    a: "That is the point. Logging a purchase is one short form, and the home screen answers the main question: what you can still spend this month.",
   },
   {
     q: "What are wallet stashes?",
@@ -69,6 +73,8 @@ export default function PocketMoneyPage() {
               "Free hobby budgeting app for collectors. Monthly budgets, envelope-style wallet stashes, pending holds, multi-tag transaction tracking, and a grail savings fund.",
             featureList: [
               "Monthly hobby budget with month-by-month history",
+              "A spendable figure that accounts for money already set aside",
+              "Recurring charges with reserve, pay and skip",
               "Wallet stashes for envelope-style category spending",
               "Pending holds that show money before it leaves",
               "Spend, return, and sale logging with up to 3 tags each",
@@ -91,35 +97,49 @@ export default function PocketMoneyPage() {
         ]}
       />
 
-      {/* Spec sheet: statement + CTA, beside the one framed screenshot */}
-      <Band rule={false} rhythm="none" className="pt-(--section-y-tight) pb-(--section-y)">
-        <Container width="wide" className="grid items-center gap-(--space-8) lg:grid-cols-12 lg:gap-(--grid-gap)">
-          <div className="lg:col-span-6 xl:col-span-5">
-            <ProductStatement />
-          </div>
-          <div className="lg:col-span-6 xl:col-span-6 xl:col-start-7">
-            <AppFrame
-              src="/images/pocket-money/pm-mobile-dashboard.png"
-              alt="Pocket Money dashboard on a phone: remaining and spent totals, budget bar, wallet stashes, the active grail, and pending holds"
-              width={600}
-              height={883}
-              caption="The dashboard, on a phone"
-            />
+      {/* Statement and CTA beside the phone screenshot */}
+      <Band rhythm="none" className="pt-4 pb-(--section-y) md:pt-6">
+        <Container width="wide">
+          <div className="grid items-center gap-8 rounded-4 bg-bg-band p-6 md:p-10 lg:grid-cols-12 lg:p-14">
+            <div className="lg:col-span-7">
+              <ProductStatement />
+            </div>
+            <div className="min-w-0 lg:col-span-5">
+              <AppFrame
+                src="/images/pocket-money/pm-home-phone.png"
+                alt="Pocket Money on a phone showing $72.51 spendable this month, with a recurring box and a preorder coming up"
+                width={780}
+                height={1688}
+                caption="The home screen, with made-up numbers."
+                eager
+                crop
+              />
+            </div>
           </div>
         </Container>
       </Band>
 
-      <SheetSection n={1} id="pm-specs" title="What it does">
+      <SheetSection id="pm-specs" title="What it does">
         <SpecList items={SPECS} />
       </SheetSection>
 
-      <SheetSection n={2} id="pm-steps" title="How it works">
+      <SheetSection id="pm-grail" title="Save for the one you want">
+        <AppFrame
+          src="/images/pocket-money/pm-wishlist-phone.png"
+          alt="Pocket Money wishlist showing an active grail with $180 of $300 reserved"
+          width={780}
+          height={1688}
+          caption="Your wishlist, with made-up numbers."
+          crop
+        />
+      </SheetSection>
+
+      <SheetSection id="pm-steps" title="How it works">
         <StepList steps={STEPS} />
       </SheetSection>
 
       {/* FAQS feeds both this list and the FAQPage JSON-LD: edit them together. */}
       <SheetSection
-        n={3}
         id="pm-faq"
         title="Questions collectors ask"
         aside={

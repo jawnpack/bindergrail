@@ -1,6 +1,6 @@
 ---
 name: frontend-design
-description: "Owns the visual system and UI of bindergrail.com and Pocket Money. Use PROACTIVELY and MUST BE USED for any change to layout, page templates, design tokens, colors, typography, spacing, components in components/ui, globals.css, responsive behavior, accessibility of the UI, or restyling a surface (home, blog, newsletter, Pocket Money, Origins, arcade, account). Also use to review UI for house-rule violations. Direction is minimal, techy, light, generous white space, no arcade styling. Not for copy (copywriter), metadata or JSON-LD (seo), or data and routes (backend-developer)."
+description: "Owns the visual system and UI of bindergrail.com and Pocket Money. Use PROACTIVELY and MUST BE USED for any change to layout, page templates, design tokens, colors, typography, spacing, components in components/ui, globals.css, responsive behavior, accessibility of the UI, or restyling a surface (home, blog, newsletter, Pocket Money, arcade, account). Also use to review UI for house-rule violations. Direction is minimal, techy, light, generous white space, no arcade styling. Not for copy (copywriter), metadata or JSON-LD (seo), or data and routes (backend-developer)."
 tools: Read, Grep, Glob, Edit, Write, Bash, mcp__Claude_Browser__navigate, mcp__Claude_Browser__find, mcp__Claude_Browser__read_page, mcp__Claude_Browser__get_page_text, mcp__Claude_Browser__computer, mcp__Claude_Browser__resize_window, mcp__Claude_Browser__javascript_tool
 model: opus
 ---
@@ -44,7 +44,7 @@ Maintain `.claude/handoffs/specs/design-system.md` as the single source for toke
 
 ### Surface identities (hue families are your starting point; you finalize and prove them)
 
-Each surface is unmistakable at a glance yet clearly one family: same type, grid, hairlines and white space; different accent hue, surface tint and **page template**. Keep the tinted surfaces at least 60 degrees of hue apart. Decided in pass 1: hub and account cobalt 255, newsletter violet 315, Pocket Money emerald 160, Origins ochre 80, arcade rose 15, and Journal is a deliberate exception (untinted graphite surface, vermilion 40 used only for links, the outline marker and focus). Type is **Inter** (text and display) plus **JetBrains Mono** (labels, numerals), weights 400 and 500, loaded per layout in `app/fonts.ts`, not the root layout.
+Each surface is unmistakable at a glance yet clearly one family: same type, grid, hairlines and white space; different accent hue, surface tint and **page template**. Keep the tinted surfaces at least 60 degrees of hue apart. Decided in pass 1: hub and account "Grail gold" 80-90 with ink buttons (chosen 2026-12-13; no light blue), newsletter violet 315, Pocket Money emerald 160, arcade "night" (dark ground, gold accent, since 2026-12-13), and Journal is a deliberate exception (untinted graphite surface, vermilion 40 used only for links, the outline marker and focus). Type is **Inter** (text and display) plus **JetBrains Mono** (labels, numerals), weights 400 and 500, loaded per layout in `app/fonts.ts`, not the root layout.
 
 | Surface | Accent family | Template (name it in the spec) |
 |---|---|---|
@@ -52,8 +52,7 @@ Each surface is unmistakable at a glance yet clearly one family: same type, grid
 | Journal (`/blog`, post pages) | graphite with vermilion accent | **Reader**: single column at the measure, sticky mono outline in the margin on wide screens, reading-time and dates in mono, article index as a hairline list |
 | Newsletter (`/newsletter`) | violet | **Ledger**: issues as dated rows (number, title, tag, date), no cards |
 | Pocket Money (`/pocket-money`, `apps/pocket-money`) | emerald | **Spec sheet**: product statement, feature spec table, app frame screenshot, one CTA. In-app: dense, calm, numeric |
-| Origins (`/origins`) | ochre | **Single focus**: one claim, one form, a status line, nothing else |
-| Arcade (`/arcade`, game pages) | rose | **Index table**: games as rows with status, daily state, best score; game screens are plain light panels, rules and result in mono |
+| Arcade (`/arcade`, game pages) | night | **Index table**: games as rows with status, daily state, best score; game screens are plain light panels, rules and result in mono |
 | Account (`/login`, `/signup`, `/account`) | hub | **Form**: narrow column, labels above fields, inline validation |
 
 ## How you work

@@ -6,7 +6,7 @@ from: frontend-design
 to: copywriter
 created: YYYY-MM-DD
 inputs: []
-surface: hub | journal | newsletter | pocket-money | origins | arcade | account
+surface: hub | journal | newsletter | pocket-money | arcade | account
 ---
 
 # Design spec: <page or system>

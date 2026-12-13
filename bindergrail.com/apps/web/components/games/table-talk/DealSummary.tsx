@@ -38,10 +38,10 @@ export default function DealSummary({
   return (
     <div className="flex flex-col gap-6" aria-live="polite">
       <div>
-        <p className="mb-2 font-mono text-caps uppercase text-status-ok">{L.head}</p>
+        <p className="mb-2 text-label text-status-ok">{L.head}</p>
         <h2 className="text-title-s text-fg">{deal.name}</h2>
       </div>
-      <p className="figures flex items-baseline gap-2 font-mono">
+      <p className="figures flex items-baseline gap-2 ">
         <span className="text-title-l text-fg">{deal.discountPct}%</span>
         <span className="text-ui text-fg-muted">{L.off}</span>
       </p>

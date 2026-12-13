@@ -2,9 +2,8 @@ import Link from "next/link";
 import type { Issue } from "@/lib/beehiiv";
 import { formatIssueNumber, formatShortDate, issueDateTime } from "./format";
 
-// Previous (older) and next (newer) issue, as a collapsed hairline grid of
-// two cells. A missing neighbor becomes a link back to the archive, so the
-// grid never has a hole. The whole cell is the link's hit area.
+// Previous (older) and next (newer) issue, as two cards. A missing neighbor becomes a link back to the archive, so there
+// is never a hole. The whole card is the link's hit area.
 type Cell =
   | { kind: "issue"; issue: Issue; label: string; dir: "prev" | "next" }
   | { kind: "archive"; label: string };
@@ -13,9 +12,9 @@ function PagerCell({ cell }: { cell: Cell }) {
   const next = cell.kind === "issue" && cell.dir === "next";
   return (
     <li
-      className={`relative flex flex-col gap-(--space-2) bg-bg p-(--space-5) transition-[background-color] duration-(--motion-fast) ease-system hover:bg-bg-raised md:p-(--space-6) ${next ? "sm:items-end sm:text-right" : ""}`}
+      className={`card relative flex flex-col gap-(--space-2) p-(--space-5) transition-[background-color] duration-(--motion-fast) ease-system hover:bg-bg-raised md:p-(--space-6) ${next ? "sm:items-end sm:text-right" : ""}`}
     >
-      <span className="font-mono text-caps uppercase text-fg-muted">
+      <span className="text-label text-fg-muted">
         {cell.kind === "issue" && cell.dir === "prev" ? <span aria-hidden="true">← </span> : null}
         {cell.label}
         {next ? <span aria-hidden="true"> →</span> : null}
@@ -29,7 +28,7 @@ function PagerCell({ cell }: { cell: Cell }) {
           >
             <span className="link-underline">{cell.issue.title}</span>
           </Link>
-          <span className="figures font-mono text-meta text-fg-muted">
+          <span className="figures text-meta text-fg-muted">
             No. {formatIssueNumber(cell.issue.number)} ·{" "}
             <time dateTime={issueDateTime(cell.issue.date)}>{formatShortDate(cell.issue.date)}</time>
           </span>
@@ -59,9 +58,9 @@ export default function IssuePager({ older, newer }: { older?: Issue; newer?: Is
   const shown = !older && !newer ? cells.slice(0, 1) : cells;
 
   return (
-    <nav aria-label="More issues" className="max-w-measure">
+    <nav aria-label="More issues" className="max-w-prose">
       <ul
-        className={`grid grid-cols-1 gap-px overflow-hidden rounded-2 border border-line bg-line ${shown.length > 1 ? "sm:grid-cols-2" : ""}`}
+        className={`grid grid-cols-1 gap-3 ${shown.length > 1 ? "sm:grid-cols-2" : ""}`}
       >
         {shown.map((cell, i) => (
           <PagerCell key={i} cell={cell} />

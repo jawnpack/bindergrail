@@ -37,7 +37,7 @@ export default function Outline({ items, label }: { items: OutlineItem[]; label:
 
   return (
     <nav aria-label={label}>
-      <p className="mb-4 font-mono text-caps uppercase text-fg-muted">{label}</p>
+      <p className="mb-4 text-label text-fg-muted">{label}</p>
       <ol className="border-l border-line">
         {items.map((it, i) => {
           const on = it.id === active;
@@ -52,7 +52,7 @@ export default function Outline({ items, label }: { items: OutlineItem[]; label:
                     : "border-transparent text-fg-muted hover:text-fg"
                 }`}
               >
-                <span aria-hidden="true" className="figures shrink-0 font-mono">
+                <span aria-hidden="true" className="figures shrink-0 ">
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <span className="text-balance">{it.text}</span>

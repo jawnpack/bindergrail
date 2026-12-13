@@ -27,7 +27,7 @@ export default function TagFilter<T extends string>({
     <div data-filter={value} className="group/index">
       <div className="mb-(--space-6) flex flex-wrap items-center justify-between gap-x-6 gap-y-4">
         <FilterGroup options={options} value={value} onChange={setValue} label={label} />
-        <p aria-live="polite" className="figures font-mono text-meta text-fg-muted">
+        <p aria-live="polite" className="figures text-meta text-fg-muted">
           {n} {n === 1 ? noun.one : noun.many}
         </p>
       </div>

@@ -31,7 +31,7 @@ export default function MenuToggle({ children }: { children: ReactNode }) {
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen((o) => !o)}
-        className="-mr-3 inline-flex min-h-11 items-center gap-2 rounded-2 px-3 font-mono text-caps uppercase text-fg lg:hidden"
+        className="-mr-3 inline-flex min-h-11 items-center gap-2 rounded-2 px-3 text-meta font-bold text-fg lg:hidden"
       >
         <span aria-hidden="true" className="relative block h-2.5 w-4">
           <span
@@ -51,7 +51,7 @@ export default function MenuToggle({ children }: { children: ReactNode }) {
         }}
         // Opens with a 200ms fade and 4px drop (@starting-style); closing is
         // instant. The global reduced-motion block zeroes the transition.
-        className="absolute inset-x-0 top-full z-40 border-b border-line bg-bg shadow-overlay transition-[opacity,translate] duration-(--motion-slow) ease-system starting:-translate-y-1 starting:opacity-0 lg:hidden"
+        className="absolute inset-x-0 top-full z-40 rounded-b-3 bg-surface shadow-overlay transition-[opacity,translate] duration-(--motion-slow) ease-system starting:-translate-y-1 starting:opacity-0 lg:hidden"
       >
         {children}
       </div>

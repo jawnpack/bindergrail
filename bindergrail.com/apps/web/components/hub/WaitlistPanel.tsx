@@ -1,8 +1,7 @@
 import type { ReactNode } from "react";
 
-// A framed panel for one sign-up form: mono label, one intro line, the form
-// (passed in as the client island), an optional footer under a hairline.
-// Hairline frame on --bg-raised, no shadow.
+// A card for one sign-up form: title, one intro line, the form (passed in as
+// the client island) and an optional footer.
 export default function WaitlistPanel({
   label,
   intro,
@@ -15,11 +14,11 @@ export default function WaitlistPanel({
   children: ReactNode;
 }) {
   return (
-    <section aria-label={label} className="rounded-3 border border-line bg-bg-raised p-(--space-5) md:p-(--space-6)">
-      <p className="font-mono text-caps uppercase text-fg-muted">{label}</p>
-      <p className="mt-(--space-3) text-ui text-pretty text-fg">{intro}</p>
-      <div className="mt-(--space-5)">{children}</div>
-      {footer ? <div className="mt-(--space-5) border-t border-line pt-(--space-4)">{footer}</div> : null}
+    <section aria-label={label} className="card p-5 md:p-6">
+      <p className="text-title-s text-fg">{label}</p>
+      <p className="mt-2 text-ui text-pretty text-fg-muted">{intro}</p>
+      <div className="mt-5">{children}</div>
+      {footer ? <div className="mt-4">{footer}</div> : null}
     </section>
   );
 }

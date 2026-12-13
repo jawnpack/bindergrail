@@ -18,13 +18,12 @@ function textOf(node: ReactNode): string {
 }
 
 function Strong({ children }: Kids) {
-  return <strong className="font-medium">{children}</strong>;
+  return <strong className="font-bold">{children}</strong>;
 }
 
 // A run-in head is a paragraph opening with a short bold phrase ending in
 // "." or ":" ("**Phase 1: Initial release.** The first wave..."). It is set
-// as a mono caps label over a hairline, so a run of them reads as a spec
-// list. Long bold sentences stay ordinary bold.
+// as a bold label on its own line, so a run of them reads as a list. Long bold sentences stay ordinary bold.
 const RUN_IN_MAX = 56;
 
 function isRunIn(children: ReactNode) {
@@ -40,9 +39,9 @@ function Paragraph({ children }: Kids) {
     // A label alone ("**The inputs:**" over a list) sits close to its list.
     const labelOnly = textOf(rest).trim() === "";
     return (
-      <p className={`${labelOnly ? "-mb-2" : "mb-6"} border-t border-line pt-4 text-body text-pretty text-fg`}>
+      <p className={`${labelOnly ? "-mb-2" : "mb-6"} text-body text-pretty text-fg`}>
         {isValidElement<Kids>(first) ? (
-          <strong className="mb-1 block font-mono text-caps font-medium uppercase text-fg">
+          <strong className="mb-1 block font-extrabold text-fg">
             {textOf(first.props.children).trim().replace(/[.:]$/, "")}
           </strong>
         ) : null}
@@ -59,7 +58,7 @@ function Paragraph({ children }: Kids) {
 function BodyImage({ src, alt }: { src?: string; alt?: string }) {
   const dims = src ? BLOG_IMAGE_DIMENSIONS[src] : undefined;
   return (
-    <span className="my-8 block overflow-hidden rounded-2 border border-line">
+    <span className="my-8 block overflow-hidden rounded-3">
       {src && dims ? (
         <Image
           src={src}
@@ -113,13 +112,13 @@ export const mdxComponents = {
     </ul>
   ),
   ol: ({ children }: Kids) => (
-    <ol className="figures my-6 ml-6 list-decimal space-y-2 text-body text-fg marker:font-mono marker:text-meta marker:text-fg-muted">
+    <ol className="figures my-6 ml-6 list-decimal space-y-2 text-body text-fg marker:text-meta marker:text-fg-muted">
       {children}
     </ol>
   ),
   li: ({ children }: Kids) => <li className="pl-1 text-pretty">{children}</li>,
   blockquote: ({ children }: Kids) => (
-    <blockquote className="my-8 border-l border-line-strong pl-5 text-fg-muted [&>p:last-child]:mb-0">
+    <blockquote className="card my-8 p-5 text-fg-muted [&>p:last-child]:mb-0">
       {children}
     </blockquote>
   ),

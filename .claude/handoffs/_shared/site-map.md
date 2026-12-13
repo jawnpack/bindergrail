@@ -19,8 +19,7 @@ Stack: Next.js 16.2.3, React 19.2 + React Compiler, Tailwind v4 (`@theme`, token
 
 ## Hosts and subdomains
 
-- `bindergrail.com`: apps/web. `proxy.ts` refreshes the Supabase session, protects `/account` and `/newsletter/<id>`, rewrites `origins.*` to `/origins`.
-- `origins.bindergrail.com`: rewrite to `/origins` (pre-launch collection tracker waitlist; "screenshots" are rasterized mockups, the app does not exist yet).
+- `bindergrail.com`: apps/web. `proxy.ts` refreshes the Supabase session, protects `/account` and `/newsletter/<id>`. Origins was retired 2026-12-13: `/origins` and `origins.bindergrail.com` redirect home (`next.config.ts`), `/api/waitlist` is gone, the `waitlist` table and its rows are kept.
 - `pocketmoney.bindergrail.com`: apps/pocket-money (own auth cookie `pm-auth`, host-only).
 - `commonrare.bindergrail.com`: the Common Rare newsletter on Beehiiv (confirmed by the owner, Dec 2026). Cadence: one issue per week, moving to two per week if subscribers justify it. Do not write "twice weekly" until it happens.
 - Static games: `/games/thecardboardflip` (rewrite to `public/games/thecardboardflip/index.html`). `/games` redirects to `/arcade`.
@@ -59,7 +58,7 @@ Auth: web uses default host-only `sb-<ref>` cookies; Pocket Money uses `pm-auth`
 - Stripe routes are 503 stubs; `/upgrade` is a waitlist. `users.plan` is never written yet.
 - Play is always free. Tokens are earned, never sold. Payments only ever cover cosmetic themes and optional enhancements.
 - Pocket Money `proxy.ts` routes on cookie presence, Pocket Money login pages are static with server actions. Perf architecture decisions (fonts per layout, prefetch hygiene, static arcade with client islands) are deliberate: re-measure before undoing.
-- "Free forever, no bank linking ever, no ads" is a Pocket Money promise. Copy must never contradict it.
+- "Free forever, no bank linking ever" is a Pocket Money promise. Copy must never contradict it. Do not promise "no ads" (dropped 2026-12-13: an ad-free paid version on mobile is planned once there are more users).
 
 ## Surfaces (design identity map)
 
@@ -69,7 +68,6 @@ Auth: web uses default host-only `sb-<ref>` cookies; Pocket Money uses `pm-auth`
 | Journal | `/blog`, `/blog/[slug]` | Read evergreen analysis | graphite + vermilion accent, reader template |
 | Newsletter | `/newsletter` | Browse Common Rare issues | violet accent, ledger-list template |
 | Pocket Money | `/pocket-money` page, `apps/pocket-money` | Product + app | emerald accent, product-spec template |
-| Origins | `/origins` | Waitlist | ochre accent, single-focus template |
 | Arcade | `/arcade`, `/games/*` | Play | rose accent, index-table template; **no pixel/CRT/neon styling** |
 | Account | `/login`, `/signup`, `/account` | Identity | hub palette, form template |
 

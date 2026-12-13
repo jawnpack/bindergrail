@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-// One settings block: a hairline rule, a mono caps heading, then its content.
+// One settings block: a card with a heading and its content.
 export default function AccountSection({
   id,
   label,
@@ -11,8 +11,8 @@ export default function AccountSection({
   children: ReactNode;
 }) {
   return (
-    <section aria-labelledby={id} className="border-t border-line pt-(--space-5)">
-      <h2 id={id} className="mb-(--space-4) font-mono text-caps uppercase text-fg-muted">
+    <section aria-labelledby={id} className="card p-5">
+      <h2 id={id} className="mb-(--space-4) text-ui font-extrabold text-fg">
         {label}
       </h2>
       {children}

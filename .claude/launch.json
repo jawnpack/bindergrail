@@ -5,9 +5,10 @@
       "name": "web",
       "runtimeExecutable": "npm",
       "runtimeArgs": [
+        "--prefix",
+        "bindergrail.com/apps/web",
         "run",
         "dev",
-        "--workspace=bindergrail.com",
         "--",
         "--port",
         "3000"

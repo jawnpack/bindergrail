@@ -51,14 +51,14 @@ export default function Negotiation({
 
   return (
     <div className="flex flex-col gap-6">
-      <dl className="figures grid grid-cols-3 border-y border-line font-mono text-meta">
+      <dl className="card figures grid grid-cols-3 px-4 text-meta">
         {[
           [L.saved, money(savings)],
           [L.deals, String(deals)],
           [L.vendor, `#${vendorNumber}`],
         ].map(([k, v], i) => (
           <div key={k} className={`py-3 ${i > 0 ? "border-l border-line pl-3" : ""}`}>
-            <dt className="text-caps uppercase text-fg-muted">{k}</dt>
+            <dt className="text-label text-fg-muted">{k}</dt>
             <dd className="mt-1 text-fg">{v}</dd>
           </div>
         ))}
@@ -66,7 +66,7 @@ export default function Negotiation({
 
       <div className="flex items-start justify-between gap-4">
         <div className="min-w-0">
-          <p className="text-ui font-medium text-fg">{vendor.label}</p>
+          <p className="text-ui font-bold text-fg">{vendor.label}</p>
           <p className="mt-1 text-meta text-fg-muted" aria-live="polite">
             {enc.distractedTurns > 0 ? L.distracted : TENSION[tension].label}
           </p>
@@ -74,24 +74,24 @@ export default function Negotiation({
         <VendorMood tension={tension} label={L.mood} />
       </div>
 
-      <div className="rounded-2 border border-line bg-bg p-4">
+      <div className="card p-4">
         <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
           <p className="text-ui text-fg">{card.display_name}</p>
-          <p className="font-mono text-caps uppercase text-fg-muted">
+          <p className="text-label text-fg-muted">
             {ERAS[card.era_category].label} · {grade}
           </p>
         </div>
-        <p className="figures mt-1 font-mono text-meta text-fg-muted">
+        <p className="figures mt-1 text-meta text-fg-muted">
           {card.set_name} · {card.year}
         </p>
-        <p className="mt-4 font-mono text-caps uppercase text-fg-muted">{L.asking}</p>
-        <p className="figures font-mono text-title-l text-fg" aria-live="polite">
+        <p className="mt-4 text-label text-fg-muted">{L.asking}</p>
+        <p className="figures text-title-l text-fg" aria-live="polite">
           {money(enc.currentPrice)}
         </p>
       </div>
 
-      <blockquote className="border-l-2 border-accent pl-4">
-        <p className="mb-1 font-mono text-caps uppercase text-fg-muted">
+      <blockquote className="rounded-3 bg-bg-band p-4">
+        <p className="mb-1 text-label text-fg-muted">
           {vendor.label.replace("The ", "")}
         </p>
         <p className="text-ui text-pretty text-fg" aria-live="polite">
@@ -100,7 +100,7 @@ export default function Negotiation({
       </blockquote>
 
       <div>
-        <p id="tactics-label" className="mb-2 font-mono text-caps uppercase text-fg-muted">
+        <p id="tactics-label" className="mb-2 text-label text-fg-muted">
           {L.tactics}
         </p>
         <div role="group" aria-labelledby="tactics-label" className="grid gap-2 sm:grid-cols-2">
@@ -118,7 +118,7 @@ export default function Negotiation({
         </div>
       </div>
 
-      <div className="grid gap-3 border-t border-line pt-6 sm:grid-cols-2">
+      <div className="grid gap-3 pt-2 sm:grid-cols-2">
         <Button onClick={onDeal}>
           <span className="figures">
             {L.deal} {money(enc.currentPrice)}

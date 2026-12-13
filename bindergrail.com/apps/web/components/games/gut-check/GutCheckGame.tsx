@@ -197,7 +197,7 @@ export default function GutCheckGame({
         />
       ) : (
         <>
-          <div className="figures flex items-center justify-between gap-3 font-mono text-meta">
+          <div className="figures flex items-center justify-between gap-3 text-meta">
             <span className="text-fg">
               {L.card} {index + 1}/{cards.length}
             </span>
@@ -223,10 +223,10 @@ export default function GutCheckGame({
 
           {clues.length > 0 ? (
             <div>
-              <p className="mb-2 font-mono text-caps uppercase text-fg-muted">{L.inspector}</p>
-              <ul className="border-b border-line">
+              <p className="mb-2 text-label text-fg-muted">{L.inspector}</p>
+              <ul className="card px-4 py-2">
                 {clues.map((c) => (
-                  <li key={c} className="border-t border-line py-2 text-meta text-pretty text-fg">
+                  <li key={c} className="py-2 text-meta text-pretty text-fg">
                     {c}
                   </li>
                 ))}

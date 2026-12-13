@@ -155,7 +155,7 @@ export default function IntroPlayer() {
           Create a free account
         </Link>
         <p className="v2-empty" style={{ textAlign: "center" }}>
-          No bank linking. No ads. The examples above are made up.
+          No bank linking. The examples above are made up.
         </p>
       </main>
     </div>

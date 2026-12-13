@@ -43,11 +43,11 @@ export default function GutCheckResults({
   const exact = results.filter((r) => r === "exact").length;
   return (
     <div className="flex flex-col gap-8">
-      <p className="figures font-mono text-caps uppercase text-fg-muted">
+      <p className="figures text-label text-fg-muted">
         {mode === "daily" ? `${L.daily} ${puzzleLabel(puzzleNumber)}` : L.practice}
       </p>
 
-      <p className="figures flex items-baseline gap-3 font-mono">
+      <p className="figures flex items-baseline gap-3 ">
         <span className="text-display text-fg">{exact}</span>
         <span className="text-title-s text-fg-muted">
           / {total} {L.exact}
@@ -63,13 +63,13 @@ export default function GutCheckResults({
           ))}
         </ul>
         {streak != null ? (
-          <p className="figures mt-4 font-mono text-meta text-fg-muted">
+          <p className="figures mt-4 text-meta text-fg-muted">
             {L.streak} <span className="text-fg">{streak}</span>
           </p>
         ) : null}
       </div>
 
-      <div className="flex flex-col gap-3 border-t border-line pt-6 sm:flex-row sm:flex-wrap sm:items-center">
+      <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:flex-wrap sm:items-center">
         <Button onClick={onShare}>
           <span aria-live="polite">{copied ? L.copied : L.share}</span>
         </Button>

@@ -23,7 +23,7 @@ test("normalizeTag falls back, accepts known tags, rejects junk", () => {
   assert.equal(normalizeTag("", "site"), "site");
   assert.equal(normalizeTag("premium-waitlist", "site"), "premium-waitlist");
   assert.equal(normalizeTag("pocketmoney-signup", "site"), "pocketmoney-signup");
-  assert.equal(normalizeTag("origins", "x"), "origins");
+  assert.equal(normalizeTag("premium", "x"), "premium");
   assert.equal(normalizeTag("bad tag!", "site"), null);
   assert.equal(normalizeTag(7, "site"), null);
   assert.equal(normalizeTag("a".repeat(80), "site"), null);
