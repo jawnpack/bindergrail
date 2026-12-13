@@ -29,6 +29,7 @@ interface HomeProps extends TransactionModalData {
   avatarColor: string | null;
   today: string;
   timeZone: string | null;
+  onboarded: boolean;
   budget: number;
   transactions: TransactionRow[];
   holds: HoldRow[];
@@ -73,6 +74,12 @@ export default function HomeClient(props: HomeProps) {
       />
       <main className="v2-main v2-two">
         <div className="v2-column">
+          {!props.onboarded && (
+            <Link href="/welcome" className="v2-card v2-pad" style={{ textDecoration: "none", color: "inherit" }}>
+              <p className="v2-h2">Finish setting up</p>
+              <p className="v2-empty">Five short steps and a quick tour. Skip any you like.</p>
+            </Link>
+          )}
           <SpendableHero
             monthName={monthName}
             currency={currency}

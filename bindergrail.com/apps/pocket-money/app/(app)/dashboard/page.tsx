@@ -124,6 +124,7 @@ export default async function DashboardPage() {
           currency={currentBudget.currency}
           today={today}
           timeZone={settings.timezone}
+          onboarded={settings.onboarded_at !== null}
           budget={currentBudget.budget_amount}
           transactions={allTransactions}
           holds={holds}

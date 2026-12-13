@@ -68,7 +68,8 @@ export default function ComingUp({
 
       {items.length === 0 ? (
         <p className="pm-hint" style={{ marginTop: 10 }}>
-          Nothing due in the next 30 days.
+          Nothing due in the next 30 days. Add a hold for a preorder, or set up
+          a charge on the Recurring tab.
         </p>
       ) : (
         <ul className="pm-list">

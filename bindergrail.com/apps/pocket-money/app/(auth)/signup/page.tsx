@@ -117,6 +117,11 @@ export default function SignupPage() {
       return;
     }
 
+    if (result.revamp) {
+      window.location.assign("/welcome");
+      return;
+    }
+
     setLoading(false);
     setStep(2);
   }

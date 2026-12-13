@@ -183,3 +183,37 @@
   .v2-column { gap: 24px; }
   .v2-two { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
 }
+
+/* ── Intro and setup (no tab bar) ────────────────────────────────────── */
+[data-pm="v2"].v2-flat { padding-bottom: 32px; }
+[data-pm="v2"] a.pm-btn { display: flex; align-items: center; justify-content: center; text-decoration: none; }
+.v2-scene { display: none; }
+.v2-scene[data-on="true"] { display: grid; gap: 6px; }
+.v2-stage { display: grid; gap: 10px; align-content: start; min-height: 290px; margin-top: 8px; }
+.v2-stage .v2-row { background-color: var(--surface); cursor: default; }
+.v2-stage .v2-row > span:first-child { display: block; }
+.v2-in { animation: v2-in 0.45s ease-out both; }
+.v2-grow { display: block; transform-origin: left; animation: v2-grow 1s ease-out both; }
+.v2-swap { display: grid; }
+.v2-swap > span { grid-area: 1 / 1; }
+.v2-swap-out { animation: v2-out 0.3s 1.2s ease-in forwards; }
+.v2-swap-in { animation: v2-in 0.4s 1.4s ease-out both; }
+.v2-dots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.v2-dots button { padding: 16px 0; background: none; border: 0; cursor: pointer; }
+.v2-dots span { display: block; height: 6px; border-radius: 99px; overflow: hidden; background-color: var(--bg-selected); }
+.v2-dots i, .v2-dots b { display: block; height: 100%; background-color: var(--accent); }
+.v2-dots i { transform-origin: left; animation: v2-grow 3.75s linear both; }
+.v2-intro .v2-grid2 { margin-top: 0; }
+.v2-intro[data-paused="true"] * { animation-play-state: paused !important; }
+@keyframes v2-in { from { opacity: 0; transform: translateY(12px); } }
+@keyframes v2-out { to { opacity: 0; transform: translateY(-12px); } }
+@keyframes v2-grow { from { transform: scaleX(0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .v2-scene, .v2-scene[data-on="true"] { display: grid; gap: 6px; }
+  .v2-intro * { animation: none !important; }
+  .v2-swap-out { display: none; }
+  .v2-stage { min-height: 0; }
+  .v2-dots, .v2-controls { display: none !important; }
+}
+[data-pm="v2"] .v2-big { min-height: 72px; font-size: 32px; font-weight: 800; }

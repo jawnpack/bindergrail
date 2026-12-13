@@ -42,6 +42,7 @@ export interface CustomTagRow {
 export interface UserSettingsRow {
   cash_reserve: number;
   timezone: string | null;
+  onboarded_at: string | null;
 }
 
 export interface HoldRow {
@@ -270,11 +271,11 @@ export async function getUserSettings(
 ): Promise<UserSettingsRow> {
   const { data } = await supabase
     .from("pm_user_settings")
-    .select("cash_reserve, timezone")
+    .select("cash_reserve, timezone, onboarded_at")
     .eq("user_id", userId)
     .maybeSingle();
 
-  return (data as UserSettingsRow) ?? { cash_reserve: 0, timezone: null };
+  return (data as UserSettingsRow) ?? { cash_reserve: 0, timezone: null, onboarded_at: null };
 }
 
 export async function getUserProfile(

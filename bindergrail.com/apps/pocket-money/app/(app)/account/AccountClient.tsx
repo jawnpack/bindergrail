@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
+import Link from "next/link";
 import ChangePassword from "@/components/v2/ChangePassword";
 import Topbar from "@/components/layout/Topbar";
 import Toast from "@/components/forms/Toast";
@@ -603,7 +604,16 @@ export default function AccountClient({
             </div>
           </div>
         </div>
-        {revamp && <ChangePassword />}
+        {revamp && (
+          <>
+            <ChangePassword />
+            <p style={{ padding: "0 20px 32px", textAlign: "center" }}>
+              <Link href="/welcome" className="v2-link">
+                Replay the tour
+              </Link>
+            </p>
+          </>
+        )}
       </div>
 
       {toast && <Toast message={toast} onDone={() => setToast(null)} />}

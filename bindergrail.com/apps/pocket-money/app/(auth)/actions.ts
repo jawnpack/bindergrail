@@ -2,6 +2,7 @@
 
 import { headers } from "next/headers";
 import { createServerClient } from "@/lib/supabase/server";
+import { isRevampPublic } from "@/lib/pocket-money/release";
 
 // Auth runs server-side so the login/signup routes don't ship the Supabase
 // browser client. The server client writes the session cookies (same pm-auth
@@ -23,7 +24,8 @@ export async function signUpAction(input: {
   password: string;
   displayName: string;
   currency: string;
-}): Promise<Result & { needsConfirmation?: boolean; profileError?: string }> {
+}): Promise<Result & { needsConfirmation?: boolean; profileError?: string; revamp?: boolean }> {
+  const revamp = isRevampPublic();
   const supabase = await createServerClient();
   const h = await headers();
   const origin =
@@ -34,8 +36,9 @@ export async function signUpAction(input: {
     email: input.email,
     password: input.password,
     options: {
-      emailRedirectTo: `${origin}/auth/callback`,
-      data: { display_name: input.displayName },
+      // The new setup steps survive email confirmation; the old flow did not.
+      emailRedirectTo: `${origin}/auth/callback${revamp ? "?next=/welcome" : ""}`,
+      data: { display_name: input.displayName, currency: input.currency },
     },
   });
   if (error) return { error: error.message };
@@ -57,7 +60,7 @@ export async function signUpAction(input: {
       };
     }
   }
-  return {};
+  return { revamp };
 }
 
 export async function saveFirstBudgetAction(input: {
