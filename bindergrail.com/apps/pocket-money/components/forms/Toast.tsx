@@ -27,7 +27,9 @@ export default function Toast({ message, onDone }: ToastProps) {
         fontSize: 13,
         color: "var(--pm-ink)",
         zIndex: 200,
-        whiteSpace: "nowrap",
+        width: "max-content",
+        maxWidth: "calc(100vw - 32px)",
+        textAlign: "center",
         boxShadow: "0 2px 12px rgba(0,0,0,0.1)",
       }}
     >

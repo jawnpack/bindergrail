@@ -23,6 +23,8 @@ import {
   reservedByItem,
 } from "@/lib/pocket-money/wallet";
 import DashboardClient from "./DashboardClient";
+import HomeClient from "@/components/v2/HomeClient";
+import Shell from "@/components/v2/Shell";
 
 export const dynamic = "force-dynamic";
 
@@ -98,6 +100,51 @@ export default async function DashboardPage() {
   const wallet = computeWallet(settings.cash_reserve, walletBuckets, heldFunds);
   const savedByItem = reservedByItem(heldFunds);
 
+  const activeWishlist = wishlistItems
+    .filter((i) => i.status === "active")
+    .map((i) => ({ id: i.id, name: i.name, isGrail: i.is_grail }));
+  const grailSummary = grail
+    ? {
+        id: grail.id,
+        name: grail.name,
+        targetPrice: grail.target_price,
+        // same source as the wallet's reserved figure
+        amountSaved: savedByItem[grail.id] ?? 0,
+      }
+    : null;
+  const tagNames = customTags.map((t) => t.name);
+
+  if (tester) {
+    return (
+      <Shell>
+        <HomeClient
+          userId={user.id}
+          displayName={profile.display_name}
+          avatarColor={profile.avatar_color}
+          currency={currentBudget.currency}
+          today={today}
+          timeZone={settings.timezone}
+          budget={currentBudget.budget_amount}
+          transactions={allTransactions}
+          holds={holds}
+          rules={rules}
+          occurrences={occurrences}
+          wallet={wallet}
+          buckets={walletBuckets}
+          customTags={tagNames}
+          wishlistItems={activeWishlist}
+          grail={
+            grailSummary && {
+              name: grailSummary.name,
+              targetPrice: grailSummary.targetPrice,
+              amountSaved: grailSummary.amountSaved,
+            }
+          }
+        />
+      </Shell>
+    );
+  }
+
   return (
     <DashboardClient
       userId={user.id}
@@ -105,32 +152,15 @@ export default async function DashboardPage() {
       avatarColor={profile.avatar_color}
       currency={currentBudget.currency}
       allBudgets={allBudgets}
-      wishlistItems={wishlistItems
-        .filter((i) => i.status === "active")
-        .map((i) => ({ id: i.id, name: i.name, isGrail: i.is_grail }))}
-      customTags={customTags.map((t) => t.name)}
+      wishlistItems={activeWishlist}
+      customTags={tagNames}
       wallet={wallet}
       buckets={walletBuckets}
       allTransactions={allTransactions}
       holds={holds}
-      grailItem={
-        grail
-          ? {
-              id: grail.id,
-              name: grail.name,
-              targetPrice: grail.target_price,
-              // same source as the wallet's reserved figure
-              amountSaved: savedByItem[grail.id] ?? 0,
-            }
-          : null
-      }
+      grailItem={grailSummary}
       initialYear={initialYear}
       initialMonth={initialMonth}
-      preview={
-        tester
-          ? { today, rules, occurrences, timeZone: settings.timezone }
-          : null
-      }
     />
   );
 }

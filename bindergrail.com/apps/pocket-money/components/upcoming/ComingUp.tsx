@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import HoldForm from "./HoldForm";
 import PayForm from "./PayForm";
@@ -62,14 +61,9 @@ export default function ComingUp({
         <h2 id="coming-up" style={{ fontSize: 13, fontWeight: 500 }}>
           Coming up
         </h2>
-        <span style={{ display: "flex", gap: 6 }}>
-          <Link className="pm-btn" href="/recurring" style={{ textDecoration: "none", display: "inline-flex", alignItems: "center" }}>
-            Recurring
-          </Link>
-          <button type="button" className="pm-btn pm-btn-primary" onClick={() => setEditing("new")}>
-            Add hold
-          </button>
-        </span>
+        <button type="button" className="pm-btn" onClick={() => setEditing("new")}>
+          Add hold
+        </button>
       </div>
 
       {items.length === 0 ? (

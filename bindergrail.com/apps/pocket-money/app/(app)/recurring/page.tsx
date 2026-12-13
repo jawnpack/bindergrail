@@ -12,6 +12,7 @@ import {
 import { isTester } from "@/lib/pocket-money/tester";
 import { todayIn } from "@/lib/pocket-money/schedule";
 import RecurringClient from "./RecurringClient";
+import Shell from "@/components/v2/Shell";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Recurring" };
@@ -36,6 +37,7 @@ export default async function RecurringPage() {
     ]);
 
   return (
+    <Shell>
     <RecurringClient
       userId={user.id}
       displayName={profile.display_name}
@@ -47,5 +49,6 @@ export default async function RecurringPage() {
       buckets={buckets}
       customTags={customTags.map((t) => t.name)}
     />
+    </Shell>
   );
 }

@@ -10,6 +10,7 @@ import {
 import { activeFunds, reservedByItem } from "@/lib/pocket-money/wallet";
 import { isTester } from "@/lib/pocket-money/tester";
 import WishlistClient from "./WishlistClient";
+import Shell from "@/components/v2/Shell";
 
 export const dynamic = "force-dynamic";
 
@@ -43,10 +44,11 @@ export default async function WishlistPage({
 
   const grail = items.find((i) => i.is_grail && i.status === "active") ?? null;
 
-  return (
+  const tester = isTester(user.id);
+  const content = (
     <WishlistClient
       userId={user.id}
-      showRecurring={isTester(user.id)}
+      revamp={tester}
       displayName={profile.display_name}
       avatarColor={profile.avatar_color}
       currency={profile.currency}
@@ -60,4 +62,5 @@ export default async function WishlistPage({
       openFundsForItemId={openFundsForItemId ?? null}
     />
   );
+  return tester ? <Shell>{content}</Shell> : content;
 }

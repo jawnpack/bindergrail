@@ -1,4 +1,6 @@
 @import "tailwindcss";
+@import "./tokens.css";
+@import "./v2.css";
 
 :root {
   --pm-ink: #2C2C2A;

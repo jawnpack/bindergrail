@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import Topbar from "@/components/layout/Topbar";
+import AppNav from "@/components/v2/AppNav";
 import Toast from "@/components/forms/Toast";
 import RecurringForm from "@/components/recurring/RecurringForm";
 import { createClient } from "@/lib/supabase/client";
@@ -81,14 +81,14 @@ export default function RecurringClient({
   }
 
   return (
-    <div style={{ minHeight: "100vh" }}>
-      <Topbar
+    <>
+      <AppNav
+        active="recurring"
         displayName={displayName}
         avatarColor={avatarColor}
-        active="recurring"
-        showRecurring
       />
-      <main style={{ maxWidth: 560, margin: "0 auto", backgroundColor: "var(--pm-white)" }}>
+      <main className="v2-main v2-narrow">
+        <div className="v2-card">
         <div className="pm-section">
           <div className="pm-heading">
             <h1 style={{ fontSize: 15, fontWeight: 500 }}>Recurring</h1>
@@ -167,6 +167,7 @@ export default function RecurringClient({
             </ul>
           </div>
         )}
+        </div>
       </main>
 
       {editing && (
@@ -180,6 +181,6 @@ export default function RecurringClient({
         />
       )}
       {toast && <Toast message={toast} onDone={() => setToast(null)} />}
-    </div>
+    </>
   );
 }

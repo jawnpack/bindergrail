@@ -6,6 +6,8 @@ import {
   getCustomTags,
 } from "@/lib/pocket-money/queries";
 import AccountClient from "./AccountClient";
+import Shell from "@/components/v2/Shell";
+import { isTester } from "@/lib/pocket-money/tester";
 
 export const dynamic = "force-dynamic";
 
@@ -28,8 +30,10 @@ export default async function AccountPage() {
     getCustomTags(supabase, user.id),
   ]);
 
-  return (
+  const tester = isTester(user.id);
+  const content = (
     <AccountClient
+      revamp={tester}
       userId={user.id}
       email={user.email ?? ""}
       displayName={profile.display_name}
@@ -41,4 +45,5 @@ export default async function AccountPage() {
       customTags={customTags}
     />
   );
+  return tester ? <Shell>{content}</Shell> : content;
 }
