@@ -5,7 +5,6 @@ import FilterGroup from "@/components/ui/FilterGroup";
 import type { Issue } from "@/lib/beehiiv";
 import IssueGate from "./IssueGate";
 import IssueLedger from "./IssueLedger";
-import RailLayout from "./RailLayout";
 
 // The archive's one island: topic filter state and the gate decision.
 // Gating is unchanged from the pre-revamp archive: signed-out readers see
@@ -50,13 +49,13 @@ export default function IssueArchive({
       />
 
       {showGate ? (
-        <RailLayout className="mt-6">
+        <div className="mt-6">
           <IssueGate
             key={activeTag}
             lockedCount={lockedIssues.length}
             teasers={lockedIssues.slice(0, TEASER_COUNT)}
           />
-        </RailLayout>
+        </div>
       ) : null}
     </>
   );
