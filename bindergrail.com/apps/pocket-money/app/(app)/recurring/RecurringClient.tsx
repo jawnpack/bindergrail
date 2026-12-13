@@ -43,7 +43,8 @@ export default function RecurringClient({
 
   const names = new Map(rules.map((r) => [r.id, r.name]));
   const skipped = occurrences
-    .filter((o) => o.status === "skipped" && o.due_date >= today)
+    // Recent past dates too, so a skipped overdue charge can be restored.
+    .filter((o) => o.status === "skipped" && o.due_date >= addDays(today, -60))
     .sort((a, b) => a.due_date.localeCompare(b.due_date));
 
   function done(message: string) {

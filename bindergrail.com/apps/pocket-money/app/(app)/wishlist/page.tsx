@@ -8,7 +8,7 @@ import {
   getUserSettings,
 } from "@/lib/pocket-money/queries";
 import { activeFunds, reservedByItem } from "@/lib/pocket-money/wallet";
-import { isTester } from "@/lib/pocket-money/tester";
+import { usesRevamp } from "@/lib/pocket-money/release";
 import WishlistClient from "./WishlistClient";
 import Shell from "@/components/v2/Shell";
 
@@ -44,11 +44,11 @@ export default async function WishlistPage({
 
   const grail = items.find((i) => i.is_grail && i.status === "active") ?? null;
 
-  const tester = isTester(user.id);
+  const revamp = usesRevamp(user.created_at, settings.onboarded_at);
   const content = (
     <WishlistClient
       userId={user.id}
-      revamp={tester}
+      revamp={revamp}
       displayName={profile.display_name}
       avatarColor={profile.avatar_color}
       currency={profile.currency}
@@ -62,5 +62,5 @@ export default async function WishlistPage({
       openFundsForItemId={openFundsForItemId ?? null}
     />
   );
-  return tester ? <Shell>{content}</Shell> : content;
+  return revamp ? <Shell>{content}</Shell> : content;
 }

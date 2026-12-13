@@ -8,8 +8,7 @@ import {
   getAllBudgets,
   getUserSettings,
 } from "@/lib/pocket-money/queries";
-import { isRevampPublic } from "@/lib/pocket-money/release";
-import { isTester } from "@/lib/pocket-money/tester";
+import { usesRevamp } from "@/lib/pocket-money/release";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Set up", robots: { index: false } };
@@ -21,29 +20,14 @@ export default async function WelcomePage() {
   } = await supabase.auth.getUser();
 
   if (!user) redirect("/login");
-  if (!isRevampPublic() && !isTester(user.id)) notFound();
-
-  // Accounts confirmed by email never got a profile row: sign-up had no session
-  // to write it with. Create it here from what they typed.
-  const { data: profile } = await supabase
-    .from("users")
-    .select("currency")
-    .eq("id", user.id)
-    .maybeSingle();
-  if (!profile) {
-    await supabase.from("users").insert({
-      id: user.id,
-      email: user.email ?? "",
-      display_name: (user.user_metadata.display_name as string | undefined) ?? null,
-      currency: (user.user_metadata.currency as string | undefined) ?? "USD",
-    });
-  }
 
   const [settings, budgets, grail] = await Promise.all([
     getUserSettings(supabase, user.id),
     getAllBudgets(supabase, user.id),
     getActiveGrail(supabase, user.id),
   ]);
+  // Classic accounts don't get the new setup.
+  if (!usesRevamp(user.created_at, settings.onboarded_at)) notFound();
   const latest = [...budgets].sort((a, b) => b.year - a.year || b.month - a.month)[0];
 
   return (

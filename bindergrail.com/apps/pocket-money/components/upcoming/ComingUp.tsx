@@ -86,7 +86,7 @@ export default function ComingUp({
                       {formatDay(item.dueDate)} · {recurring ? "recurring" : "hold"}
                       {stash ? ` · ${stash} stash` : ""}
                       {item.overdue && <span className="pm-chip pm-chip-late">overdue</span>}
-                      {item.reserved && <span className="pm-chip">reserved</span>}
+                      {item.reserved && !item.bucketId && <span className="pm-chip">reserved</span>}
                     </p>
                   </div>
                   <p className="pm-item-amount">{formatCurrency(item.amount, currency)}</p>
@@ -95,7 +95,8 @@ export default function ComingUp({
                   <button type="button" className="pm-btn" onClick={() => setPaying(item)}>
                     Mark paid
                   </button>
-                  {recurring && !item.reserved && (
+                  {/* Stash money is already set aside, so there is nothing to reserve. */}
+                  {recurring && !item.reserved && !item.bucketId && (
                     <button
                       type="button"
                       className="pm-btn"
@@ -105,7 +106,7 @@ export default function ComingUp({
                       Reserve
                     </button>
                   )}
-                  {recurring && item.reserved && !autoReserved.has(item.id) && (
+                  {recurring && item.reserved && !item.bucketId && !autoReserved.has(item.id) && (
                     <button
                       type="button"
                       className="pm-btn"

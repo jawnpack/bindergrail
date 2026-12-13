@@ -14,20 +14,30 @@ async function record(
   item: UpcomingItem,
   status: "reserved" | "skipped"
 ): Result {
-  const { error } = await createClient()
+  const supabase = createClient();
+  const values = { status, amount: item.amount, bucket_id: item.bucketId };
+
+  // Never write over a posted row: a stale tab could otherwise make a paid
+  // charge payable again.
+  const changed = await supabase
     .from("pm_recurring_occurrences")
-    .upsert(
-      {
-        user_id: userId,
-        recurring_id: item.id,
-        due_date: item.dueDate,
-        status,
-        amount: item.amount,
-        bucket_id: item.bucketId,
-      },
-      { onConflict: "recurring_id,due_date" }
-    );
-  return error ? failed : null;
+    .update(values)
+    .eq("recurring_id", item.id)
+    .eq("due_date", item.dueDate)
+    .neq("status", "posted")
+    .select("id");
+  if (changed.error) return failed;
+  if (changed.data.length) return null;
+
+  const { error } = await supabase.from("pm_recurring_occurrences").insert({
+    user_id: userId,
+    recurring_id: item.id,
+    due_date: item.dueDate,
+    ...values,
+  });
+  if (!error) return null;
+  // The row exists and wasn't updated, so it has been posted.
+  return error.code === "23505" ? "That one is already logged." : failed;
 }
 
 export const reserve = (userId: string, item: UpcomingItem) =>
@@ -77,4 +87,26 @@ export async function pay(
 export async function deleteHold(id: string): Result {
   const { error } = await createClient().from("pm_holds").delete().eq("id", id);
   return error ? failed : null;
+}
+
+/**
+ * Deletes a logged transaction. If it came from a recurring charge, that charge
+ * becomes due again instead of staying marked as paid.
+ */
+export async function deleteTransaction(id: string): Result {
+  const supabase = createClient();
+  // Read the link first: deleting the transaction clears it.
+  const { data: paid } = await supabase
+    .from("pm_recurring_occurrences")
+    .select("id")
+    .eq("transaction_id", id);
+  const { error } = await supabase.from("pm_transactions").delete().eq("id", id);
+  if (error) return failed;
+  if (paid?.length) {
+    await supabase
+      .from("pm_recurring_occurrences")
+      .delete()
+      .in("id", paid.map((o) => o.id));
+  }
+  return null;
 }

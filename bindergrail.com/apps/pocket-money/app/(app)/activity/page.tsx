@@ -11,7 +11,7 @@ import {
   getWalletBuckets,
   getWishlistItems,
 } from "@/lib/pocket-money/queries";
-import { isTester } from "@/lib/pocket-money/tester";
+import { usesRevamp } from "@/lib/pocket-money/release";
 import { todayIn } from "@/lib/pocket-money/schedule";
 
 export const dynamic = "force-dynamic";
@@ -24,7 +24,6 @@ export default async function ActivityPage() {
   } = await supabase.auth.getUser();
 
   if (!user) redirect("/login");
-  if (!isTester(user.id)) notFound();
 
   const [profile, settings, transactions, buckets, customTags, wishlist] =
     await Promise.all([
@@ -35,6 +34,7 @@ export default async function ActivityPage() {
       getCustomTags(supabase, user.id),
       getWishlistItems(supabase, user.id),
     ]);
+  if (!usesRevamp(user.created_at, settings.onboarded_at)) notFound();
 
   return (
     <Shell>

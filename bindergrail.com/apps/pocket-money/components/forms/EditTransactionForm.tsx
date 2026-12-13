@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
+import { deleteTransaction } from "@/lib/pocket-money/upcoming-actions";
 import TagPicker from "@/components/forms/TagPicker";
 
 interface EditableTransaction {
@@ -121,10 +122,7 @@ export default function EditTransactionForm({
     setError("");
     setDeleting(true);
 
-    const { error: deleteError } = await supabase
-      .from("pm_transactions")
-      .delete()
-      .eq("id", transaction.id);
+    const deleteError = await deleteTransaction(transaction.id);
 
     setDeleting(false);
 

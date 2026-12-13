@@ -175,7 +175,7 @@ export default function WelcomeWizard({
           <>
             <label>
               <span className="pm-label">What is it?</span>
-              <input className="pm-input" maxLength={80} value={name} onChange={(e) => setName(e.target.value)} />
+              <input className="pm-input" maxLength={80} required={amount !== ""} value={name} onChange={(e) => setName(e.target.value)} />
             </label>
             <label>
               <span className="pm-label">{step === "grail" ? "Price" : "Amount each month"}</span>

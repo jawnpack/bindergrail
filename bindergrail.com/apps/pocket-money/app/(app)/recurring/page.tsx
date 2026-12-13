@@ -9,7 +9,7 @@ import {
   getUserSettings,
   getWalletBuckets,
 } from "@/lib/pocket-money/queries";
-import { isTester } from "@/lib/pocket-money/tester";
+import { usesRevamp } from "@/lib/pocket-money/release";
 import { todayIn } from "@/lib/pocket-money/schedule";
 import RecurringClient from "./RecurringClient";
 import Shell from "@/components/v2/Shell";
@@ -24,7 +24,6 @@ export default async function RecurringPage() {
   } = await supabase.auth.getUser();
 
   if (!user) redirect("/login");
-  if (!isTester(user.id)) notFound();
 
   const [profile, settings, rules, occurrences, buckets, customTags] =
     await Promise.all([
@@ -35,6 +34,7 @@ export default async function RecurringPage() {
       getWalletBuckets(supabase, user.id),
       getCustomTags(supabase, user.id),
     ]);
+  if (!usesRevamp(user.created_at, settings.onboarded_at)) notFound();
 
   return (
     <Shell>

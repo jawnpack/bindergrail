@@ -1,7 +1,6 @@
 import { createServerClient, type CookieOptions } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { AUTH_COOKIE_NAME } from "@/lib/supabase/cookie-name";
-import { isRevampPublic } from "@/lib/pocket-money/release";
 
 // The auth cookie may be chunked (pm-auth, pm-auth.0, pm-auth.1, ...).
 function hasAuthCookie(request: NextRequest): boolean {
@@ -21,12 +20,7 @@ export async function proxy(request: NextRequest) {
   // cookie lands on /dashboard, where the check below sends it on to /login.
   if (pathname === "/") {
     const url = request.nextUrl.clone();
-    // New visitors see the intro once it is released.
-    url.pathname = hasAuthCookie(request)
-      ? "/dashboard"
-      : isRevampPublic()
-        ? "/intro"
-        : "/login";
+    url.pathname = hasAuthCookie(request) ? "/dashboard" : "/intro";
     return NextResponse.redirect(url);
   }
 

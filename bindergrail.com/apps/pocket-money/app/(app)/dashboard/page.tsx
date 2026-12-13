@@ -15,7 +15,7 @@ import {
   getRecurringRules,
   getOccurrences,
 } from "@/lib/pocket-money/queries";
-import { isTester } from "@/lib/pocket-money/tester";
+import { usesRevamp } from "@/lib/pocket-money/release";
 import { todayIn } from "@/lib/pocket-money/schedule";
 import {
   activeFunds,
@@ -37,14 +37,15 @@ export default async function DashboardPage() {
 
   if (!user) redirect("/login");
 
-  // Testers see the revamp, dated in their own time zone. Everyone else keeps
-  // the current app. The settings read comes first because it holds the zone.
-  const tester = isTester(user.id);
+  // The revamp is dated in the user's own time zone; classic screens keep the
+  // server's. The settings read comes first because it decides which and holds
+  // the zone.
   const settings = await getUserSettings(supabase, user.id);
+  const revamp = usesRevamp(user.created_at, settings.onboarded_at);
   const now = new Date();
-  const today = todayIn(tester ? settings.timezone : null, now);
-  const initialYear = tester ? Number(today.slice(0, 4)) : now.getFullYear();
-  const initialMonth = tester ? Number(today.slice(5, 7)) : now.getMonth() + 1;
+  const today = todayIn(revamp ? settings.timezone : null, now);
+  const initialYear = revamp ? Number(today.slice(0, 4)) : now.getFullYear();
+  const initialMonth = revamp ? Number(today.slice(5, 7)) : now.getMonth() + 1;
 
   // One parallel round trip. The current-month budget row is ensured (carrying
   // forward last month's amount) alongside the history fetch; if it was just
@@ -73,9 +74,20 @@ export default async function DashboardPage() {
     getWishlistItems(supabase, user.id),
     getGrailFunds(supabase, user.id),
     getWalletBuckets(supabase, user.id),
-    tester ? getRecurringRules(supabase, user.id) : [],
-    tester ? getOccurrences(supabase, user.id) : [],
+    revamp ? getRecurringRules(supabase, user.id) : [],
+    revamp ? getOccurrences(supabase, user.id) : [],
   ]);
+
+  // A brand new account that hasn't set anything up starts with the setup
+  // steps. This also covers arriving from the email confirmation link.
+  if (
+    revamp &&
+    !settings.onboarded_at &&
+    allTransactions.length === 0 &&
+    budgetHistory.every((b) => Number(b.budget_amount) === 0)
+  ) {
+    redirect("/welcome");
+  }
 
   const allBudgets = budgetHistory.some(
     (b) => b.year === initialYear && b.month === initialMonth
@@ -114,7 +126,7 @@ export default async function DashboardPage() {
     : null;
   const tagNames = customTags.map((t) => t.name);
 
-  if (tester) {
+  if (revamp) {
     return (
       <Shell>
         <HomeClient

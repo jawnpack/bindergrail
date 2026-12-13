@@ -38,7 +38,7 @@ export default function SpendableHero({
       <p className="v2-figure v2-num" data-negative={spendable < 0}>
         {money(spendable)}
       </p>
-      <p className="pm-hint">{getStatusCopy(getBudgetStatus(spent + committed, budget))}</p>
+      <p className="pm-hint">{getStatusCopy(getBudgetStatus(spent + committed - inflow, budget))}</p>
       <div className="v2-meter" aria-hidden="true">
         <i className="v2-meter-spent" style={{ width: `${spentShare}%` }} />
         <i className="v2-meter-committed" style={{ width: `${committedShare}%` }} />

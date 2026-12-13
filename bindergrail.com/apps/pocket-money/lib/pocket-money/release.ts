@@ -1,10 +1,15 @@
 /**
- * Turns on the logged-out parts of the revamp (intro animation at "/", new
- * setup steps after sign-up). Off unless PM_REVAMP_PUBLIC is exactly "true".
- * Do not set it yet: the app pages are still gated by tester.ts, so a new
- * sign-up would finish setup and land on the old screens.
- * Delete at release, with tester.ts.
+ * Who gets the revamped app. Accounts that existed before it keep the classic
+ * screens unless they have finished the new setup; everyone who signs up from
+ * the release on gets the new one.
  */
-export function isRevampPublic(flag: string | undefined = process.env.PM_REVAMP_PUBLIC): boolean {
-  return flag === "true";
+export const REVAMP_SINCE = "2026-12-13T00:00:00Z";
+
+export function usesRevamp(
+  createdAt: string | null | undefined,
+  onboardedAt: string | null | undefined
+): boolean {
+  if (onboardedAt) return true;
+  if (!createdAt) return false;
+  return Date.parse(createdAt) >= Date.parse(REVAMP_SINCE);
 }
