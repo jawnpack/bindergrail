@@ -3,6 +3,8 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
+import Link from "next/link";
+import ChangePassword from "@/components/v2/ChangePassword";
 import Topbar from "@/components/layout/Topbar";
 import Toast from "@/components/forms/Toast";
 import { formatCurrency } from "@/lib/pocket-money/budget";
@@ -12,6 +14,7 @@ import { AVATAR_COLORS, DEFAULT_AVATAR_COLOR } from "@/lib/pocket-money/avatar";
 import type { CustomTagRow } from "@/lib/pocket-money/queries";
 
 interface AccountClientProps {
+  revamp: boolean;
   userId: string;
   email: string;
   displayName: string | null;
@@ -77,6 +80,7 @@ export default function AccountClient({
   currentYear,
   currentMonth,
   customTags,
+  revamp,
 }: AccountClientProps) {
   const router = useRouter();
   const supabase = createClient();
@@ -236,14 +240,23 @@ export default function AccountClient({
       await navigator.clipboard.writeText(SHARE_URL);
       setToast("Link copied.");
     } catch {
-      setToast("Couldn't copy — grab it from the address bar.");
+      setToast("Couldn't copy. Copy the link from the address bar.");
     }
   }
 
   return (
     <div style={{ minHeight: "100vh", backgroundColor: "var(--pm-gray-bg)" }}>
-      <div className="md:max-w-[600px] md:mx-auto" style={{ minHeight: "100vh" }}>
-        <Topbar displayName={displayName} avatarColor={avatarColor} />
+      {/* The revamped navigation spans the page; the old bar sits in the column. */}
+      {revamp && (
+        <Topbar displayName={displayName} avatarColor={avatarColor} revamp={revamp} />
+      )}
+      <div
+        className={revamp ? "v2-legacy" : "md:max-w-[600px] md:mx-auto"}
+        style={{ minHeight: revamp ? undefined : "100vh" }}
+      >
+        {!revamp && (
+        <Topbar displayName={displayName} avatarColor={avatarColor} revamp={revamp} />
+        )}
 
         <div
           style={{
@@ -591,6 +604,16 @@ export default function AccountClient({
             </div>
           </div>
         </div>
+        {revamp && (
+          <>
+            <ChangePassword />
+            <p style={{ padding: "0 20px 32px", textAlign: "center" }}>
+              <Link href="/welcome" className="v2-link">
+                Replay the tour
+              </Link>
+            </p>
+          </>
+        )}
       </div>
 
       {toast && <Toast message={toast} onDone={() => setToast(null)} />}

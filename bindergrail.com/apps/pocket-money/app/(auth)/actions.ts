@@ -35,7 +35,7 @@ export async function signUpAction(input: {
     password: input.password,
     options: {
       emailRedirectTo: `${origin}/auth/callback`,
-      data: { display_name: input.displayName },
+      data: { display_name: input.displayName, currency: input.currency },
     },
   });
   if (error) return { error: error.message };
@@ -44,13 +44,13 @@ export async function signUpAction(input: {
   // against RLS. The client asks the user to confirm first.
   if (!data.session) return { needsConfirmation: true };
 
+  // A database trigger has already made the profile row. The table allows
+  // updates but not inserts, so fill in the rest with an update.
   if (data.user) {
-    const { error: profileError } = await supabase.from("users").upsert({
-      id: data.user.id,
-      email: input.email,
-      display_name: input.displayName,
-      currency: input.currency,
-    });
+    const { error: profileError } = await supabase
+      .from("users")
+      .update({ display_name: input.displayName, currency: input.currency })
+      .eq("id", data.user.id);
     if (profileError) {
       return {
         profileError: "Account created, but the profile didn't save. Try signing in.",
@@ -58,26 +58,4 @@ export async function signUpAction(input: {
     }
   }
   return {};
-}
-
-export async function saveFirstBudgetAction(input: {
-  budget: number;
-  currency: string;
-  year: number;
-  month: number;
-}): Promise<Result & { sessionExpired?: boolean }> {
-  const supabase = await createServerClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  if (!user) return { sessionExpired: true };
-
-  const { error } = await supabase.from("pm_monthly_budgets").insert({
-    user_id: user.id,
-    year: input.year,
-    month: input.month,
-    budget_amount: input.budget,
-    currency: input.currency,
-  });
-  return error ? { error: "Couldn't save your budget. Try again." } : {};
 }

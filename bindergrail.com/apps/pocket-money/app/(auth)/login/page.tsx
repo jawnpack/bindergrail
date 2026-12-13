@@ -166,7 +166,7 @@ function LoginForm() {
               marginTop: 4,
             }}
           >
-            {loading ? "Signing in..." : "Sign in"}
+            {loading ? "Signing in…" : "Sign in"}
           </button>
         </form>
 

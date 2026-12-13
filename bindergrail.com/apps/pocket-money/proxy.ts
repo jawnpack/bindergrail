@@ -20,7 +20,7 @@ export async function proxy(request: NextRequest) {
   // cookie lands on /dashboard, where the check below sends it on to /login.
   if (pathname === "/") {
     const url = request.nextUrl.clone();
-    url.pathname = hasAuthCookie(request) ? "/dashboard" : "/login";
+    url.pathname = hasAuthCookie(request) ? "/dashboard" : "/intro";
     return NextResponse.redirect(url);
   }
 
@@ -101,6 +101,27 @@ export const config = {
     },
     {
       source: "/wishlist/:path*",
+      missing: [
+        { type: "header", key: "next-router-prefetch" },
+        { type: "header", key: "purpose", value: "prefetch" },
+      ],
+    },
+    {
+      source: "/activity/:path*",
+      missing: [
+        { type: "header", key: "next-router-prefetch" },
+        { type: "header", key: "purpose", value: "prefetch" },
+      ],
+    },
+    {
+      source: "/recurring/:path*",
+      missing: [
+        { type: "header", key: "next-router-prefetch" },
+        { type: "header", key: "purpose", value: "prefetch" },
+      ],
+    },
+    {
+      source: "/welcome/:path*",
       missing: [
         { type: "header", key: "next-router-prefetch" },
         { type: "header", key: "purpose", value: "prefetch" },

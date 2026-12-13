@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import TagPicker from "@/components/forms/TagPicker";
+import { localToday } from "@/lib/pocket-money/today";
 
 export interface WishlistPickerItem {
   id: string;
@@ -22,6 +23,8 @@ interface AddTransactionFormProps {
   wishlistItems?: WishlistPickerItem[];
   buckets?: BucketOption[];
   customTags?: string[];
+  /** The revamped layout: amount first, extras under "More", bottom sheet on phones. */
+  compact?: boolean;
   onClose: () => void;
   onSuccess: (name: string, type: string, destination?: string) => void;
 }
@@ -52,10 +55,11 @@ export default function AddTransactionForm({
   wishlistItems = [],
   buckets = [],
   customTags = [],
+  compact = false,
   onClose,
   onSuccess,
 }: AddTransactionFormProps) {
-  const today = new Date().toISOString().split("T")[0];
+  const today = localToday();
   const [name, setName] = useState("");
   const [amount, setAmount] = useState("");
   const [type, setType] = useState<"spend" | "return" | "sale">("spend");
@@ -69,6 +73,7 @@ export default function AddTransactionForm({
   const [bucketId, setBucketId] = useState<string>("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [more, setMore] = useState(false);
 
   const supabase = createClient();
   const router = useRouter();
@@ -140,72 +145,16 @@ export default function AddTransactionForm({
   }
 
   const typeButtons: { value: "spend" | "return" | "sale"; label: string }[] = [
-    { value: "spend", label: "spend" },
-    { value: "return", label: "return" },
-    { value: "sale", label: "sale" },
+    { value: "spend", label: compact ? "Spend" : "spend" },
+    { value: "return", label: compact ? "Return" : "return" },
+    { value: "sale", label: compact ? "Sale" : "sale" },
   ];
 
-  return (
-    <div
-      style={{
-        position: "fixed",
-        inset: 0,
-        backgroundColor: "rgba(0,0,0,0.4)",
-        zIndex: 50,
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        padding: 20,
-      }}
-      onClick={(e) => e.target === e.currentTarget && onClose()}
-    >
-      <div
-        style={{
-          backgroundColor: "var(--pm-white)",
-          borderRadius: 16,
-          padding: 24,
-          width: "100%",
-          maxWidth: 420,
-          maxHeight: "90vh",
-          overflowY: "auto",
-        }}
-      >
-        {/* Header */}
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            marginBottom: 20,
-          }}
-        >
-          <p style={{ fontSize: 15, fontWeight: 500, color: "var(--pm-ink)" }}>
-            Log a transaction
-          </p>
-          <button
-            onClick={onClose}
-            style={{
-              fontSize: 20,
-              color: "var(--pm-gray-text)",
-              background: "none",
-              border: "none",
-              cursor: "pointer",
-              lineHeight: 1,
-              padding: 0,
-            }}
-          >
-            ×
-          </button>
-        </div>
-
-        <form
-          onSubmit={handleSubmit}
-          style={{ display: "flex", flexDirection: "column", gap: 14 }}
-        >
-          {/* Name */}
-          <div>
+  const nameField = (
+    <div>
             <label style={labelStyle}>What is it?</label>
             <input
+              aria-label="What is it?"
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="e.g. Prismatic Evolutions booster box"
@@ -213,9 +162,10 @@ export default function AddTransactionForm({
               style={inputStyle}
             />
           </div>
+  );
 
-          {/* Amount */}
-          <div>
+  const amountField = (
+    <div>
             <label style={labelStyle}>How much?</label>
             <input
               type="number"
@@ -226,12 +176,15 @@ export default function AddTransactionForm({
               onChange={(e) => setAmount(e.target.value)}
               placeholder="0.00"
               required
-              style={inputStyle}
+              autoFocus={compact}
+              aria-label="Amount"
+              style={compact ? { ...inputStyle, fontSize: 36, fontWeight: 800, minHeight: 72 } : inputStyle}
             />
           </div>
+  );
 
-          {/* Type segmented control */}
-          <div>
+  const typeField = (
+    <div>
             <label style={labelStyle}>Type</label>
             <div
               style={{
@@ -272,9 +225,10 @@ export default function AddTransactionForm({
               ))}
             </div>
           </div>
+  );
 
-          {/* Destination (sale only) */}
-          {type === "sale" && (
+  const destinationField = (
+    type === "sale" && (
             <div>
               <label style={labelStyle}>Where does this go?</label>
               <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
@@ -354,10 +308,11 @@ export default function AddTransactionForm({
                 </p>
               )}
             </div>
-          )}
+          )
+  );
 
-          {/* Bucket (skipped for reserved sales) */}
-          {buckets.length > 0 &&
+  const bucketField = (
+    buckets.length > 0 &&
             !(type === "sale" && destination === "grail_fund") && (
               <div>
                 <label style={labelStyle}>
@@ -368,7 +323,7 @@ export default function AddTransactionForm({
                   onChange={(e) => setBucketId(e.target.value)}
                   style={{ ...inputStyle, appearance: "none" }}
                 >
-                  <option value="">Pocket (unassigned cash)</option>
+                  <option value="">{compact ? "Pocket" : "Pocket (unassigned cash)"}</option>
                   {buckets.map((b) => (
                     <option key={b.id} value={b.id}>
                       {b.name}
@@ -388,10 +343,11 @@ export default function AddTransactionForm({
                   </p>
                 )}
               </div>
-            )}
+            )
+  );
 
-          {/* Date */}
-          <div>
+  const dateField = (
+    <div>
             <label style={labelStyle}>Date</label>
             <input
               type="date"
@@ -401,9 +357,10 @@ export default function AddTransactionForm({
               style={inputStyle}
             />
           </div>
+  );
 
-          {/* Tags */}
-          <div>
+  const tagsField = (
+    <div>
             <label style={labelStyle}>Tags</label>
             <TagPicker
               customTags={customTags}
@@ -411,9 +368,10 @@ export default function AddTransactionForm({
               onChange={setTags}
             />
           </div>
+  );
 
-          {/* Note */}
-          <div>
+  const noteField = (
+    <div>
             <label style={labelStyle}>Note</label>
             <input
               value={note}
@@ -422,6 +380,101 @@ export default function AddTransactionForm({
               style={inputStyle}
             />
           </div>
+  );
+
+  return (
+    <div
+      className={compact ? "pm-overlay" : undefined}
+      style={compact ? undefined : {
+        position: "fixed",
+        inset: 0,
+        backgroundColor: "rgba(0,0,0,0.4)",
+        zIndex: 50,
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        padding: 20,
+      }}
+      onClick={(e) => e.target === e.currentTarget && onClose()}
+    >
+      <div
+        className={compact ? "pm-sheet" : undefined}
+        style={compact ? undefined : {
+          backgroundColor: "var(--pm-white)",
+          borderRadius: 16,
+          padding: 24,
+          width: "100%",
+          maxWidth: 420,
+          maxHeight: "90vh",
+          overflowY: "auto",
+        }}
+      >
+        {/* Header */}
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            marginBottom: 20,
+          }}
+        >
+          <p style={{ fontSize: 15, fontWeight: 500, color: "var(--pm-ink)" }}>
+            Log a transaction
+          </p>
+          <button
+            onClick={onClose}
+            aria-label="Close"
+            style={{
+              ...(compact ? { width: 44, height: 44, margin: -10 } : null),
+              fontSize: 20,
+              color: "var(--pm-gray-text)",
+              background: "none",
+              border: "none",
+              cursor: "pointer",
+              lineHeight: 1,
+              padding: 0,
+            }}
+          >
+            ×
+          </button>
+        </div>
+
+        <form
+          onSubmit={handleSubmit}
+          style={{ display: "flex", flexDirection: "column", gap: 14 }}
+        >
+          {compact ? (
+            <>
+              {amountField}
+              {nameField}
+              {typeField}
+              {destinationField}
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(130px, 1fr))", gap: 10, alignItems: "start" }}>
+                {bucketField}
+                {dateField}
+              </div>
+              <button type="button" className="v2-link" style={{ alignSelf: "flex-start", minHeight: 44 }} aria-expanded={more} onClick={() => setMore((m) => !m)}>
+                {more ? "Hide tags and note" : "Add tags or a note"}
+              </button>
+              {more && (
+                <>
+                  {tagsField}
+                  {noteField}
+                </>
+              )}
+            </>
+          ) : (
+            <>
+              {nameField}
+              {amountField}
+              {typeField}
+              {destinationField}
+              {bucketField}
+              {dateField}
+              {tagsField}
+              {noteField}
+            </>
+          )}
 
           {error && (
             <p style={{ fontSize: 13, color: "var(--pm-red-mid)" }}>{error}</p>
@@ -431,7 +484,8 @@ export default function AddTransactionForm({
           <button
             type="submit"
             disabled={loading}
-            style={{
+            className={compact ? "pm-btn pm-btn-primary pm-btn-block" : undefined}
+            style={compact ? undefined : {
               width: "100%",
               backgroundColor: "var(--pm-green-mid)",
               color: "var(--pm-white)",

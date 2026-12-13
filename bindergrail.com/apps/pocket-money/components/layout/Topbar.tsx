@@ -4,12 +4,15 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
+import AppNav from "@/components/v2/AppNav";
 import { DEFAULT_AVATAR_COLOR } from "@/lib/pocket-money/avatar";
 
 interface TopbarProps {
   displayName: string | null;
   avatarColor?: string | null;
   active?: "dashboard" | "wishlist";
+  /** Testers get the revamped navigation instead. */
+  revamp?: boolean;
 }
 
 function getInitials(name: string | null): string {
@@ -43,7 +46,12 @@ function NavLink({
   );
 }
 
-export default function Topbar({ displayName, avatarColor, active }: TopbarProps) {
+export default function Topbar({
+  displayName,
+  avatarColor,
+  active,
+  revamp,
+}: TopbarProps) {
   const router = useRouter();
   const [menuOpen, setMenuOpen] = useState(false);
   const [signingOut, setSigningOut] = useState(false);
@@ -66,6 +74,16 @@ export default function Topbar({ displayName, avatarColor, active }: TopbarProps
     await supabase.auth.signOut();
     router.push("/login");
     router.refresh();
+  }
+
+  if (revamp) {
+    return (
+      <AppNav
+        active={active}
+        displayName={displayName}
+        avatarColor={avatarColor}
+      />
+    );
   }
 
   return (

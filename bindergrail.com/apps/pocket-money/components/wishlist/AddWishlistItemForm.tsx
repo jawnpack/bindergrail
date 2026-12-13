@@ -228,7 +228,7 @@ export default function AddWishlistItemForm({
             <input
               value={note}
               onChange={(e) => setNote(e.target.value)}
-              placeholder="Optional — condition, grade, version..."
+              placeholder="Optional: condition, grade, version…"
               style={inputStyle}
             />
           </div>

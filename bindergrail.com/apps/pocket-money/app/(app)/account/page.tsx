@@ -4,8 +4,11 @@ import {
   getUserProfile,
   getOrCreateMonthlyBudget,
   getCustomTags,
+  getUserSettings,
 } from "@/lib/pocket-money/queries";
 import AccountClient from "./AccountClient";
+import Shell from "@/components/v2/Shell";
+import { usesRevamp } from "@/lib/pocket-money/release";
 
 export const dynamic = "force-dynamic";
 
@@ -22,14 +25,17 @@ export default async function AccountPage() {
   const year = now.getFullYear();
   const month = now.getMonth() + 1;
 
-  const [profile, budget, customTags] = await Promise.all([
+  const [profile, budget, customTags, settings] = await Promise.all([
     getUserProfile(supabase, user.id),
     getOrCreateMonthlyBudget(supabase, user.id, year, month),
     getCustomTags(supabase, user.id),
+    getUserSettings(supabase, user.id),
   ]);
 
-  return (
+  const revamp = usesRevamp(user.created_at, settings.onboarded_at);
+  const content = (
     <AccountClient
+      revamp={revamp}
       userId={user.id}
       email={user.email ?? ""}
       displayName={profile.display_name}
@@ -41,4 +47,5 @@ export default async function AccountPage() {
       customTags={customTags}
     />
   );
+  return revamp ? <Shell>{content}</Shell> : content;
 }

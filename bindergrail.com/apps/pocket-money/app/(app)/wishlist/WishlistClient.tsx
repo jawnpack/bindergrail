@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
+import WishlistCard from "@/components/v2/WishlistCard";
 import Topbar from "@/components/layout/Topbar";
 import GrailStrip from "@/components/dashboard/GrailStrip";
 import AddWishlistItemForm from "@/components/wishlist/AddWishlistItemForm";
@@ -15,6 +16,7 @@ import { getTagStyle } from "@/lib/pocket-money/tags";
 import type { WishlistItemRow } from "@/lib/pocket-money/queries";
 
 interface WishlistClientProps {
+  revamp: boolean;
   userId: string;
   displayName: string | null;
   avatarColor: string | null;
@@ -49,6 +51,7 @@ function daysSince(iso: string): number {
 }
 
 export default function WishlistClient({
+  revamp,
   userId,
   displayName,
   avatarColor,
@@ -195,7 +198,27 @@ export default function WishlistClient({
     router.refresh();
   }
 
+  function renderCard(item: WishlistItemRow, isAcquired: boolean, isGrail = false) {
+    return (
+      <WishlistCard
+        key={item.id}
+        item={item}
+        reserved={reservedByItem[item.id] ?? 0}
+        currency={currency}
+        isGrail={isGrail}
+        caught={isAcquired}
+        busy={busy === item.id}
+        onFunds={() => setFundingItem(item)}
+        onEdit={() => setEditingItem(item)}
+        onSetGrail={() => setAsGrail(item)}
+        onCaught={() => markAcquired(item)}
+        onRemove={() => removeItem(item)}
+      />
+    );
+  }
+
   function renderRow(item: WishlistItemRow, isAcquired: boolean) {
+    if (revamp) return renderCard(item, isAcquired);
     const tagStyle = item.tag ? getTagStyle(item.tag) : null;
     const reserved = reservedByItem[item.id] ?? 0;
     const funded =
@@ -406,15 +429,30 @@ export default function WishlistClient({
 
   return (
     <div style={{ minHeight: "100vh", backgroundColor: "var(--pm-gray-bg)" }}>
-      <div className="md:max-w-[600px] md:mx-auto" style={{ minHeight: "100vh" }}>
+      {/* The revamped navigation spans the page; the old bar sits in the column. */}
+      {revamp && (
         <Topbar
+          revamp={revamp}
           displayName={displayName}
           avatarColor={avatarColor}
           active="wishlist"
         />
+      )}
+      <div
+        className={revamp ? "v2-legacy" : "md:max-w-[600px] md:mx-auto"}
+        style={{ minHeight: revamp ? undefined : "100vh" }}
+      >
+        {!revamp && (
+        <Topbar
+          revamp={revamp}
+          displayName={displayName}
+          avatarColor={avatarColor}
+          active="wishlist"
+        />
+        )}
 
         {/* Active grail */}
-        {grail && (
+        {!revamp && grail && (
           <>
             <GrailStrip
               name={grail.name}
@@ -499,6 +537,14 @@ export default function WishlistClient({
         )}
 
         {/* Wishlist header */}
+        {revamp ? (
+          <div className="v2-title" style={{ padding: "20px 16px 4px" }}>
+            <h1 className="v2-h1">Wishlist</h1>
+            <button type="button" className="pm-btn pm-btn-primary" onClick={() => setShowAddForm(true)}>
+              Add item
+            </button>
+          </div>
+        ) : (
         <div
           style={{
             display: "flex",
@@ -535,6 +581,7 @@ export default function WishlistClient({
             + add item
           </button>
         </div>
+        )}
 
         {/* Active items */}
         {active.length === 0 && !grail ? (
@@ -549,13 +596,16 @@ export default function WishlistClient({
             Nothing on the list yet. What are you hunting?
           </p>
         ) : (
-          <div>{active.map((item) => renderRow(item, false))}</div>
+          <div className={revamp ? "v2-main v2-narrow" : undefined}>
+            {revamp && grail && renderCard(grail, false, true)}
+            {active.map((item) => renderRow(item, false))}
+          </div>
         )}
 
         {/* Acquired */}
         {acquired.length > 0 && (
           <>
-            <div style={{ padding: "18px 20px 8px" }}>
+            <div style={{ padding: revamp ? "16px 16px 0" : "18px 20px 8px" }}>
               <span
                 style={{
                   fontSize: 11,
@@ -568,7 +618,9 @@ export default function WishlistClient({
                 Caught
               </span>
             </div>
-            <div>{acquired.map((item) => renderRow(item, true))}</div>
+            <div className={revamp ? "v2-main v2-narrow" : undefined}>
+              {acquired.map((item) => renderRow(item, true))}
+            </div>
           </>
         )}
       </div>

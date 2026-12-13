@@ -1,24 +1,17 @@
 "use client";
 
 import { useState } from "react";
-import { signUpAction, saveFirstBudgetAction } from "../actions";
-
-type Step = 1 | 2 | 3;
+import { signUpAction } from "../actions";
 
 const CURRENCIES: { code: string; label: string }[] = [
-  { code: "USD", label: "USD — US Dollar" },
-  { code: "GBP", label: "GBP — British Pound" },
-  { code: "EUR", label: "EUR — Euro" },
-  { code: "JPY", label: "JPY — Japanese Yen" },
-  { code: "KRW", label: "KRW — South Korean Won" },
-  { code: "CAD", label: "CAD — Canadian Dollar" },
-  { code: "AUD", label: "AUD — Australian Dollar" },
+  { code: "USD", label: "USD (US Dollar)" },
+  { code: "GBP", label: "GBP (British Pound)" },
+  { code: "EUR", label: "EUR (Euro)" },
+  { code: "JPY", label: "JPY (Japanese Yen)" },
+  { code: "KRW", label: "KRW (South Korean Won)" },
+  { code: "CAD", label: "CAD (Canadian Dollar)" },
+  { code: "AUD", label: "AUD (Australian Dollar)" },
 ];
-
-const CURRENCY_SYMBOLS: Record<string, string> = {
-  USD: "$", GBP: "£", EUR: "€", JPY: "¥",
-  KRW: "₩", CAD: "CA$", AUD: "A$",
-};
 
 const inputStyle: React.CSSProperties = {
   width: "100%",
@@ -40,36 +33,7 @@ const labelStyle: React.CSSProperties = {
   marginBottom: 6,
 };
 
-function StepDots({ current }: { current: Step }) {
-  return (
-    <div
-      style={{
-        display: "flex",
-        gap: 6,
-        justifyContent: "center",
-        marginBottom: 28,
-        alignItems: "center",
-      }}
-    >
-      {([1, 2, 3] as Step[]).map((s) => (
-        <div
-          key={s}
-          style={{
-            height: 6,
-            width: s === current ? 18 : 6,
-            borderRadius: 99,
-            backgroundColor:
-              s === current ? "var(--pm-green-mid)" : "var(--pm-gray-border)",
-            transition: "all 0.2s",
-          }}
-        />
-      ))}
-    </div>
-  );
-}
-
 export default function SignupPage() {
-  const [step, setStep] = useState<Step>(1);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
@@ -77,7 +41,6 @@ export default function SignupPage() {
   const [password, setPassword] = useState("");
   const [displayName, setDisplayName] = useState("");
   const [currency, setCurrency] = useState("USD");
-  const [budget, setBudget] = useState("");
   const [newsletterOptIn, setNewsletterOptIn] = useState(false);
   const [confirmEmailNotice, setConfirmEmailNotice] = useState(false);
 
@@ -117,39 +80,8 @@ export default function SignupPage() {
       return;
     }
 
-    setLoading(false);
-    setStep(2);
-  }
-
-  async function handleStep2(e: React.FormEvent) {
-    e.preventDefault();
-    if (!budget) return;
-    setError("");
-    setLoading(true);
-
-    const now = new Date();
-    const result = await saveFirstBudgetAction({
-      budget: parseFloat(budget),
-      currency,
-      year: now.getFullYear(),
-      month: now.getMonth() + 1,
-    });
-
-    setLoading(false);
-
-    if (result.sessionExpired) {
-      setError(
-        "Your session expired. Sign in and set your budget from the dashboard."
-      );
-      return;
-    }
-
-    if (result.error) {
-      setError(result.error);
-      return;
-    }
-
-    setStep(3);
+    // Setup carries on there. A full load so the new session is picked up.
+    window.location.assign("/welcome");
   }
 
   return (
@@ -164,10 +96,8 @@ export default function SignupPage() {
       }}
     >
       <div style={{ width: "100%", maxWidth: 400 }}>
-        <StepDots current={step} />
-
         {/* ── Confirm-email notice ── */}
-        {step === 1 && confirmEmailNotice && (
+        {confirmEmailNotice && (
           <div style={{ textAlign: "center", paddingTop: 24 }}>
             <h1
               style={{
@@ -204,21 +134,8 @@ export default function SignupPage() {
           </div>
         )}
 
-        {/* ── STEP 1 ── */}
-        {step === 1 && !confirmEmailNotice && (
+        {!confirmEmailNotice && (
           <>
-            <p
-              style={{
-                fontSize: 11,
-                fontWeight: 500,
-                color: "var(--pm-green-mid)",
-                textTransform: "uppercase",
-                letterSpacing: "0.08em",
-                marginBottom: 10,
-              }}
-            >
-              Step 1 of 3
-            </p>
             <h1
               style={{
                 fontSize: 22,
@@ -249,7 +166,7 @@ export default function SignupPage() {
                 <input
                   value={displayName}
                   onChange={(e) => setDisplayName(e.target.value)}
-                  placeholder="Ash Ketchum"
+                  placeholder="Your name"
                   required
                   style={inputStyle}
                 />
@@ -343,7 +260,7 @@ export default function SignupPage() {
                   marginTop: 4,
                 }}
               >
-                {loading ? "Creating account..." : "Continue"}
+                {loading ? "Creating account…" : "Continue"}
               </button>
             </form>
 
@@ -363,221 +280,6 @@ export default function SignupPage() {
                 Sign in
               </a>
             </p>
-          </>
-        )}
-
-        {/* ── STEP 2 ── */}
-        {step === 2 && (
-          <>
-            <p
-              style={{
-                fontSize: 11,
-                fontWeight: 500,
-                color: "var(--pm-green-mid)",
-                textTransform: "uppercase",
-                letterSpacing: "0.08em",
-                marginBottom: 10,
-              }}
-            >
-              Step 2 of 3
-            </p>
-            <h1
-              style={{
-                fontSize: 22,
-                fontWeight: 500,
-                color: "var(--pm-ink)",
-                marginBottom: 6,
-              }}
-            >
-              What&apos;s your monthly hobby budget?
-            </h1>
-            <p
-              style={{
-                fontSize: 13,
-                color: "var(--pm-gray-text)",
-                lineHeight: 1.5,
-                marginBottom: 28,
-              }}
-            >
-              You can change this any time in settings.
-            </p>
-
-            <form
-              onSubmit={handleStep2}
-              style={{ display: "flex", flexDirection: "column", gap: 16 }}
-            >
-              <div style={{ position: "relative" }}>
-                <span
-                  style={{
-                    position: "absolute",
-                    left: 16,
-                    top: "50%",
-                    transform: "translateY(-50%)",
-                    fontSize: 28,
-                    fontWeight: 500,
-                    color: "var(--pm-gray-border)",
-                    pointerEvents: "none",
-                    lineHeight: 1,
-                  }}
-                >
-                  {CURRENCY_SYMBOLS[currency] ?? currency}
-                </span>
-                <input
-                  type="number"
-                  inputMode="decimal"
-                  min="1"
-                  step="1"
-                  value={budget}
-                  onChange={(e) => setBudget(e.target.value)}
-                  placeholder="200"
-                  required
-                  style={{
-                    width: "100%",
-                    backgroundColor: "var(--pm-gray-bg)",
-                    border: "0.5px solid var(--pm-gray-border)",
-                    borderRadius: 10,
-                    fontSize: 28,
-                    fontWeight: 500,
-                    color: "var(--pm-ink)",
-                    padding: "16px 16px 16px 36px",
-                    outline: "none",
-                    fontFamily: "inherit",
-                  }}
-                />
-              </div>
-
-              <p
-                style={{
-                  fontSize: 11,
-                  color: "var(--pm-gray-text)",
-                  fontStyle: "italic",
-                  marginTop: -8,
-                }}
-              >
-                This is your monthly envelope — your hobby money, your rules.
-              </p>
-
-              {error && (
-                <p style={{ fontSize: 13, color: "var(--pm-red-mid)" }}>
-                  {error}
-                </p>
-              )}
-
-              <button
-                type="submit"
-                disabled={loading}
-                style={{
-                  width: "100%",
-                  backgroundColor: "var(--pm-green-mid)",
-                  color: "var(--pm-white)",
-                  border: "none",
-                  borderRadius: 10,
-                  padding: 13,
-                  fontSize: 14,
-                  fontWeight: 500,
-                  cursor: loading ? "not-allowed" : "pointer",
-                  opacity: loading ? 0.6 : 1,
-                  fontFamily: "inherit",
-                  marginTop: 4,
-                }}
-              >
-                {loading ? "Saving..." : "Set my budget"}
-              </button>
-            </form>
-          </>
-        )}
-
-        {/* ── STEP 3 ── */}
-        {step === 3 && (
-          <>
-            <p
-              style={{
-                fontSize: 11,
-                fontWeight: 500,
-                color: "var(--pm-green-mid)",
-                textTransform: "uppercase",
-                letterSpacing: "0.08em",
-                marginBottom: 10,
-              }}
-            >
-              Step 3 of 3
-            </p>
-            <h1
-              style={{
-                fontSize: 22,
-                fontWeight: 500,
-                color: "var(--pm-ink)",
-                marginBottom: 28,
-              }}
-            >
-              Here&apos;s your Pocket Money.
-            </h1>
-
-            <div
-              style={{
-                display: "flex",
-                flexDirection: "column",
-                gap: 10,
-                marginBottom: 28,
-              }}
-            >
-              {[
-                {
-                  title: "Track your spend",
-                  body: "Log every purchase. Know your number.",
-                },
-                {
-                  title: "Work toward your grail",
-                  body: "Set a goal. Every sale gets you closer.",
-                },
-                {
-                  title: "Log your sales",
-                  body: "Flip something? Put it back in the Bag.",
-                },
-              ].map(({ title, body }) => (
-                <div
-                  key={title}
-                  style={{
-                    backgroundColor: "var(--pm-white)",
-                    border: "0.5px solid var(--pm-gray-border)",
-                    borderRadius: 10,
-                    padding: "14px 16px",
-                  }}
-                >
-                  <p
-                    style={{
-                      fontSize: 13,
-                      fontWeight: 500,
-                      color: "var(--pm-ink)",
-                      marginBottom: 3,
-                    }}
-                  >
-                    {title}
-                  </p>
-                  <p style={{ fontSize: 12, color: "var(--pm-gray-text)" }}>
-                    {body}
-                  </p>
-                </div>
-              ))}
-            </div>
-
-            <button
-              onClick={() => window.location.assign("/dashboard")}
-              style={{
-                width: "100%",
-                backgroundColor: "var(--pm-green-mid)",
-                color: "var(--pm-white)",
-                border: "none",
-                borderRadius: 10,
-                padding: 13,
-                fontSize: 14,
-                fontWeight: 500,
-                cursor: "pointer",
-                fontFamily: "inherit",
-              }}
-            >
-              Let&apos;s go
-            </button>
           </>
         )}
       </div>

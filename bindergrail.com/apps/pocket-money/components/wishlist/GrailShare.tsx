@@ -77,7 +77,7 @@ export default function GrailShare({ name, days }: GrailShareProps) {
   const [caption, setCaption] = useState(
     `Caught my grail: ${name}${
       days !== null
-        ? ` — ${days === 0 ? "same day it hit the list" : `${days} ${days === 1 ? "day" : "days"} in the making`}`
+        ? ` (${days === 0 ? "same day it hit the list" : `${days} ${days === 1 ? "day" : "days"} in the making`})`
         : ""
     }. Tracked with Pocket Money.`
   );
@@ -142,7 +142,7 @@ export default function GrailShare({ name, days }: GrailShareProps) {
     const dl = await downloadImage();
     const cp = await copyText(caption);
     if (dl && cp) {
-      flash("Image saved + caption copied — paste it into your post.");
+      flash("Image saved and caption copied. Paste it into your post.");
     } else if (dl) {
       flash("Image saved. Copy the caption manually and paste it in.");
     } else {
@@ -212,7 +212,7 @@ export default function GrailShare({ name, days }: GrailShareProps) {
         onClick={igTikTokSave}
         style={{ ...outlineBtn, flex: "unset", width: "100%", padding: "11px 12px" }}
       >
-        Instagram / TikTok — save image + copy caption
+        Instagram or TikTok: save image, copy caption
       </button>
 
       {/* Universal fallbacks */}

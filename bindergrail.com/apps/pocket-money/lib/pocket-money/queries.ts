@@ -1,5 +1,6 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "@bindergrail/database";
+import type { Occurrence, RecurringRule } from "./spendable";
 
 export interface BudgetRow {
   id: string;
@@ -40,6 +41,8 @@ export interface CustomTagRow {
 
 export interface UserSettingsRow {
   cash_reserve: number;
+  timezone: string | null;
+  onboarded_at: string | null;
 }
 
 export interface HoldRow {
@@ -50,6 +53,11 @@ export interface HoldRow {
   tag: string | null;
   note: string | null;
   bucket_id: string | null;
+}
+
+export interface RecurringRuleRow extends RecurringRule {
+  tag: string | null;
+  note: string | null;
 }
 
 export interface GrailItemRow {
@@ -263,11 +271,11 @@ export async function getUserSettings(
 ): Promise<UserSettingsRow> {
   const { data } = await supabase
     .from("pm_user_settings")
-    .select("cash_reserve")
+    .select("cash_reserve, timezone, onboarded_at")
     .eq("user_id", userId)
     .maybeSingle();
 
-  return (data as UserSettingsRow) ?? { cash_reserve: 0 };
+  return (data as UserSettingsRow) ?? { cash_reserve: 0, timezone: null, onboarded_at: null };
 }
 
 export async function getUserProfile(
@@ -287,4 +295,31 @@ export async function getUserProfile(
       currency: "USD",
     }
   );
+}
+
+export async function getRecurringRules(
+  supabase: SupabaseClient<Database>,
+  userId: string
+): Promise<RecurringRuleRow[]> {
+  const { data } = await supabase
+    .from("pm_recurring")
+    .select(
+      "id, name, amount, tag, note, bucket_id, cadence, anchor_date, active_from, auto_reserve, paused"
+    )
+    .eq("user_id", userId)
+    .order("created_at", { ascending: true });
+
+  return (data ?? []) as RecurringRuleRow[];
+}
+
+export async function getOccurrences(
+  supabase: SupabaseClient<Database>,
+  userId: string
+): Promise<Occurrence[]> {
+  const { data } = await supabase
+    .from("pm_recurring_occurrences")
+    .select("recurring_id, due_date, status, amount, bucket_id")
+    .eq("user_id", userId);
+
+  return (data ?? []) as Occurrence[];
 }
