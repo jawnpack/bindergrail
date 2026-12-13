@@ -1,10 +1,11 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import {
+  lookupBeehiivSubscription,
   subscribeToBeehiiv,
   unsubscribeFromBeehiiv,
-  resubscribeToBeehiiv,
 } from "@/lib/beehiiv";
+import { readJsonObject } from "@/lib/signup-input";
 
 export async function POST(req: Request) {
   const supabase = await createClient();
@@ -16,33 +17,34 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
-  const { subscribed } = await req.json();
+  const subscribed = (await readJsonObject(req))?.subscribed;
+  if (typeof subscribed !== "boolean") {
+    return NextResponse.json({ error: "Invalid request" }, { status: 400 });
+  }
 
-  const { data: profile } = await supabase
-    .from("users")
-    .select("beehiiv_subscriber_id")
-    .eq("id", user.id)
-    .single();
-
-  let beehiivId = profile?.beehiiv_subscriber_id ?? null;
-
-  if (subscribed) {
-    if (beehiivId) {
-      await resubscribeToBeehiiv(beehiivId);
-    } else {
-      // Not linked yet — subscribe fresh and capture the new id
+  // Nothing is saved unless Beehiiv confirms it, so the account page never
+  // says "Not subscribed" while email is still going out.
+  let beehiivId: string | null = null;
+  try {
+    if (subscribed) {
       beehiivId = (await subscribeToBeehiiv(user.email, "account")) ?? null;
+    } else {
+      // By email, not the stored id: they may have signed up another way.
+      const lookup = await lookupBeehiivSubscription(user.email);
+      if (lookup.status === "unknown") throw new Error("Beehiiv lookup failed");
+      if (lookup.status === "found") {
+        await unsubscribeFromBeehiiv(lookup.id);
+        beehiivId = lookup.id;
+      }
     }
-  } else if (beehiivId) {
-    await unsubscribeFromBeehiiv(beehiivId);
+  } catch (err) {
+    console.error("Newsletter toggle:", err instanceof Error ? err.message : "unknown");
+    return NextResponse.json({ error: "Update failed" }, { status: 502 });
   }
 
   await supabase
     .from("users")
-    .update({
-      beehiiv_subscriber_id: beehiivId,
-      newsletter_subscribed: subscribed,
-    })
+    .update({ beehiiv_subscriber_id: beehiivId, newsletter_subscribed: subscribed })
     .eq("id", user.id);
 
   return NextResponse.json({ success: true, subscribed });

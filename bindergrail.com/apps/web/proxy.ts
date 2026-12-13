@@ -49,6 +49,10 @@ export async function proxy(request: NextRequest) {
   if (!user && isProtected) {
     const url = request.nextUrl.clone();
     url.pathname = "/login";
+    // An issue link keeps its id, so sign-in can carry on to the article.
+    url.search = pathname.startsWith("/newsletter/")
+      ? new URLSearchParams({ issue: pathname.split("/")[2] ?? "" }).toString()
+      : "";
     return NextResponse.redirect(url);
   }
 

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { createClient } from "@/lib/supabase/server";
 import { getIssues } from "@/lib/beehiiv";
+import { readSubscription } from "@/lib/subscription";
 import ArchiveView from "@/components/newsletter/ArchiveView";
 
 export const metadata: Metadata = {
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
 
 export const dynamic = "force-dynamic";
 
-// Data only: the issue list and whether the reader is signed in. Layout,
+// Data only: the issue list and what this reader may open. Layout,
 // ledger and gate live in components/newsletter (Ledger template).
 export default async function NewsletterPage() {
   const [supabase, issues] = await Promise.all([
@@ -23,5 +24,11 @@ export default async function NewsletterPage() {
     data: { user },
   } = await supabase.auth.getUser();
 
-  return <ArchiveView issues={issues} isLoggedIn={Boolean(user)} />;
+  const access = !user
+    ? "guest"
+    : (await readSubscription(supabase, user))
+      ? "subscriber"
+      : "reader";
+
+  return <ArchiveView issues={issues} access={access} />;
 }

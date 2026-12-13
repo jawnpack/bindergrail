@@ -3,15 +3,15 @@ import Container from "@/components/ui/Container";
 import type { Issue } from "@/lib/beehiiv";
 import ArchiveEmpty from "./ArchiveEmpty";
 import ArchiveHeader from "./ArchiveHeader";
-import IssueArchive from "./IssueArchive";
+import IssueArchive, { type Access } from "./IssueArchive";
 
 // /newsletter composition (Ledger template). Data comes from the page.
 export default function ArchiveView({
   issues,
-  isLoggedIn,
+  access,
 }: {
   issues: Issue[];
-  isLoggedIn: boolean;
+  access: Access;
 }) {
   return (
     <div className="flex flex-1 flex-col">
@@ -23,7 +23,7 @@ export default function ArchiveView({
           {issues.length === 0 ? (
             <ArchiveEmpty />
           ) : (
-            <IssueArchive issues={issues} isLoggedIn={isLoggedIn} />
+            <IssueArchive issues={issues} access={access} />
           )}
         </Container>
       </Band>
