@@ -36,8 +36,8 @@ export default function ArchiveHeader({
         <Kicker className="mb-4">Common Rare</Kicker>
         <h1 className="text-title-l text-balance text-fg">Catch up in one read.</h1>
         <p className="mt-4 max-w-measure-lead text-lead text-pretty text-fg-muted">
-          Market moves and a plain take on every new Pokémon TCG product. Every issue is free to
-          read with an account.
+          Market moves and a plain take on every new Pokémon TCG product. Free with an account. Subscribers
+          read every issue.
         </p>
         <MetaRow items={meta} className="mt-5" />
         <SubscribeLink variant="primary" className="mt-6" />

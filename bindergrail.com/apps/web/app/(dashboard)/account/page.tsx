@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
+import { readSubscription } from "@/lib/subscription";
 import AccountDetails from "./AccountDetails";
 import NewsletterPreferences from "./NewsletterPreferences";
 import PlanSummary from "./PlanSummary";
@@ -20,20 +21,14 @@ export default async function AccountPage() {
     redirect("/login");
   }
 
-  // newsletter_subscribed reflects a real Beehiiv opt-in (reconciled at
-  // login), so it defaults false when unknown.
-  const { data: profile } = await supabase
-    .from("users")
-    .select("newsletter_subscribed")
-    .eq("id", user.id)
-    .single();
+  const subscribed = await readSubscription(supabase, user);
 
   return (
     <>
       <h1 className="mb-(--space-7) text-title-l text-balance text-fg">Account</h1>
       <div className="flex flex-col gap-(--space-7)">
         <AccountDetails email={user.email} createdAt={user.created_at} />
-        <NewsletterPreferences subscribed={profile?.newsletter_subscribed ?? false} />
+        <NewsletterPreferences subscribed={subscribed} />
         <PlanSummary />
       </div>
       <AccountActions />

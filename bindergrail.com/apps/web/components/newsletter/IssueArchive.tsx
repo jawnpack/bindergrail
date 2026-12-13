@@ -7,6 +7,7 @@ import IssueGate from "./IssueGate";
 import IssueLedger from "./IssueLedger";
 
 // The archive's one island: topic filter state and the gate decision.
+// Signed-in readers without the newsletter see every title, open the newest.
 // Gating is unchanged from the pre-revamp archive: signed-out readers see
 // the first FREE_PREVIEW_COUNT issues of the current filter, then the gate
 // with the locked count and up to three faded teasers. Every issue page is
@@ -16,13 +17,16 @@ type Tag = (typeof TAGS)[number];
 const FREE_PREVIEW_COUNT = 2;
 const TEASER_COUNT = 3;
 
+export type Access = "guest" | "reader" | "subscriber";
+
 export default function IssueArchive({
   issues,
-  isLoggedIn,
+  access,
 }: {
   issues: Issue[];
-  isLoggedIn: boolean;
+  access: Access;
 }) {
+  const isLoggedIn = access !== "guest";
   const [activeTag, setActiveTag] = useState<Tag>("All");
 
   const filtered = activeTag === "All" ? issues : issues.filter((i) => i.tag === activeTag);
@@ -45,7 +49,8 @@ export default function IssueArchive({
         key={activeTag}
         issues={visibleBeforeGate}
         caption="Common Rare issues, newest first"
-        locked={!isLoggedIn}
+        access={access}
+        newestId={issues[0]?.id}
         empty={`No ${activeTag} issues yet.`}
       />
 

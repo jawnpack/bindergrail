@@ -1,6 +1,6 @@
 import { test, mock } from "node:test";
 import assert from "node:assert/strict";
-import { subscribeToBeehiiv, BEEHIIV_TIMEOUT_MS } from "./beehiiv.ts";
+import { subscribeToBeehiiv, unsubscribeFromBeehiiv, BEEHIIV_TIMEOUT_MS } from "./beehiiv.ts";
 
 function stubFetch(response: Response) {
   return mock.method(globalThis, "fetch", async () => response);
@@ -25,4 +25,17 @@ test("subscribeToBeehiiv sends a timeout signal", async () => {
   assert.ok(init.signal instanceof AbortSignal);
   assert.ok(BEEHIIV_TIMEOUT_MS > 0 && BEEHIIV_TIMEOUT_MS <= 10000);
   f.mock.restore();
+});
+
+test("unsubscribeFromBeehiiv sends the field Beehiiv reads, and throws if refused", async () => {
+  const ok = stubFetch(Response.json({ data: {} }));
+  await unsubscribeFromBeehiiv("sub_1");
+  const init = ok.mock.calls[0].arguments[1] as RequestInit;
+  assert.equal(init.method, "PUT");
+  assert.deepEqual(JSON.parse(init.body as string), { unsubscribe: true });
+  ok.mock.restore();
+
+  const bad = stubFetch(Response.json({}, { status: 500 }));
+  await assert.rejects(() => unsubscribeFromBeehiiv("sub_1"), /500/);
+  bad.mock.restore();
 });

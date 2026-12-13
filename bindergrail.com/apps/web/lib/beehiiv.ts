@@ -191,7 +191,9 @@ export async function lookupBeehiivSubscription(email: string): Promise<BeehiivL
     const data = (await res.json()) as { data?: { id?: unknown; status?: unknown } };
     const sub = data.data;
     if (!sub || typeof sub.id !== "string" || !sub.id) return { status: "unknown" };
-    return { status: "found", id: sub.id, active: sub.status === "active" };
+    // "validating" is Beehiiv still checking a brand new address.
+    const active = sub.status === "active" || sub.status === "validating";
+    return { status: "found", id: sub.id, active };
   } catch {
     return { status: "unknown" };
   }
@@ -211,24 +213,18 @@ export async function updateBeehiivTag(
   });
 }
 
+/**
+ * Stop all newsletter email to this subscription. Throws when Beehiiv does not
+ * accept it, so callers never report an opt-out that did not happen.
+ */
 export async function unsubscribeFromBeehiiv(subscriberId: string): Promise<void> {
-  await beehiivFetch(`${BASE}/publications/${PUB}/subscriptions/${subscriberId}`, {
-    method: "PATCH",
+  const res = await beehiivFetch(`${BASE}/publications/${PUB}/subscriptions/${subscriberId}`, {
+    method: "PUT",
     headers: {
       "Content-Type": "application/json",
       Authorization: `Bearer ${KEY}`,
     },
-    body: JSON.stringify({ status: "inactive" }),
+    body: JSON.stringify({ unsubscribe: true }),
   });
-}
-
-export async function resubscribeToBeehiiv(subscriberId: string): Promise<void> {
-  await beehiivFetch(`${BASE}/publications/${PUB}/subscriptions/${subscriberId}`, {
-    method: "PATCH",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${KEY}`,
-    },
-    body: JSON.stringify({ status: "active" }),
-  });
+  if (!res.ok) throw new Error(`Beehiiv unsubscribe failed: ${res.status}`);
 }

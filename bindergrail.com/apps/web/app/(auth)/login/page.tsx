@@ -20,7 +20,7 @@ export default async function LoginPage({
         issue ? (
           <AuthIntro
             title="Log in to see this article"
-            intro={`“${issue.title}” is free with a Binder Grail account. Enter your email and we'll send you a magic link.`}
+            intro={`Enter your email and we'll send you a magic link to read “${issue.title}”.`}
           />
         ) : (
           <AuthIntro title="Sign in" intro="Enter your email and we'll send you a magic link." />

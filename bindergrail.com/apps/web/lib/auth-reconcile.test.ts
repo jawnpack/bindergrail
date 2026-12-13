@@ -1,6 +1,11 @@
 import { test, mock } from "node:test";
 import assert from "node:assert/strict";
-import { newsletterPatchFromLookup, shouldSubscribeNewAccount } from "./auth-reconcile.ts";
+import {
+  canReadIssue,
+  isSubscribed,
+  newsletterPatchFromLookup,
+  shouldSubscribeNewAccount,
+} from "./auth-reconcile.ts";
 import { lookupBeehiivSubscription } from "./beehiiv.ts";
 
 test("unknown lookup writes nothing", () => {
@@ -76,4 +81,16 @@ test("only a first sign-in with no Beehiiv record joins the newsletter", () => {
   assert.equal(shouldSubscribeNewAccount({ status: "not_found" }, {}), false);
   assert.equal(shouldSubscribeNewAccount({ status: "unknown" }, fresh), false);
   assert.equal(shouldSubscribeNewAccount({ status: "found", id: "s", active: false }, fresh), false);
+});
+
+test("subscribers read everything, other accounts only the newest issue", () => {
+  assert.equal(canReadIssue(true, "old", "new"), true);
+  assert.equal(canReadIssue(false, "new", "new"), true);
+  assert.equal(canReadIssue(false, "old", "new"), false);
+});
+
+test("Beehiiv decides who is subscribed, the stored flag covers an outage", () => {
+  assert.equal(isSubscribed({ status: "found", id: "s", active: false }, true), false);
+  assert.equal(isSubscribed({ status: "not_found" }, true), false);
+  assert.equal(isSubscribed({ status: "unknown" }, true), true);
 });

@@ -3,6 +3,9 @@ import { notFound, redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { getIssue, getIssues } from "@/lib/beehiiv";
 import IssueView from "@/components/newsletter/IssueView";
+import SubscribeToRead from "@/components/newsletter/SubscribeToRead";
+import { canReadIssue } from "@/lib/auth-reconcile";
+import { readSubscription } from "@/lib/subscription";
 import { findNeighbors } from "@/components/newsletter/format";
 
 export const dynamic = "force-dynamic";
@@ -21,7 +24,7 @@ export async function generateMetadata({
   };
 }
 
-// Auth gate and data only. The list (cached for an hour in lib/beehiiv)
+// Auth and subscriber gates, and data. The list (cached for an hour in lib/beehiiv)
 // supplies the issue number and the previous/next neighbors.
 export default async function NewsletterIssuePage({
   params,
@@ -41,6 +44,11 @@ export default async function NewsletterIssuePage({
 
   const [issue, issues] = await Promise.all([getIssue(id), getIssues()]);
   if (!issue) notFound();
+
+  const subscribed = await readSubscription(supabase, user);
+  if (!canReadIssue(subscribed, id, issues[0]?.id)) {
+    return <SubscribeToRead title={issue.title} url={issues.find((i) => i.id === id)?.url} />;
+  }
 
   return <IssueView issue={issue} neighbors={findNeighbors(issues, id)} />;
 }

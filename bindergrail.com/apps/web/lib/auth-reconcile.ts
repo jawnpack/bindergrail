@@ -40,3 +40,14 @@ export function shouldSubscribeNewAccount(
   // The first magic link confirms the email as it signs in (links last an hour).
   return Math.abs(signedIn - confirmed) <= 60 * 60 * 1000;
 }
+
+/** Beehiiv's answer wins; the stored flag only covers an outage. */
+export function isSubscribed(lookup: BeehiivLookup, stored: boolean): boolean {
+  if (lookup.status === "unknown") return stored;
+  return lookup.status === "found" && lookup.active;
+}
+
+/** Every account reads the newest issue; subscribers read them all. */
+export function canReadIssue(subscribed: boolean, issueId: string, newestId?: string): boolean {
+  return subscribed || issueId === newestId;
+}

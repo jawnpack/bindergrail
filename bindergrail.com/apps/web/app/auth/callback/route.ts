@@ -2,6 +2,7 @@ import { createClient } from "@/lib/supabase/server";
 import { getIssues, lookupBeehiivSubscription, subscribeToBeehiiv } from "@/lib/beehiiv";
 import {
   ISSUE_COOKIE,
+  canReadIssue,
   newsletterPatchFromLookup,
   shouldSubscribeNewAccount,
 } from "@/lib/auth-reconcile";
@@ -21,6 +22,7 @@ export async function GET(request: Request) {
       const {
         data: { user },
       } = await supabase.auth.getUser();
+      let subscribed = false;
       if (user?.email) {
         try {
           // Only write when Beehiiv positively answers (found or 404). Missing
@@ -31,6 +33,7 @@ export async function GET(request: Request) {
             const id = await subscribeToBeehiiv(user.email, "signup");
             patch = { beehiiv_subscriber_id: id ?? null, newsletter_subscribed: true };
           }
+          subscribed = patch?.newsletter_subscribed ?? false;
           if (patch) {
             await supabase.from("users").update(patch).eq("id", user.id);
           }
@@ -44,9 +47,14 @@ export async function GET(request: Request) {
       const issueId = cookieStore.get(ISSUE_COOKIE)?.value;
       if (issueId) {
         cookieStore.delete(ISSUE_COOKIE);
-        const issue = (await getIssues()).find((i) => i.id === issueId);
+        const issues = await getIssues();
+        const issue = issues.find((i) => i.id === issueId);
         if (issue) {
-          return NextResponse.redirect(issue.url ?? `${origin}/newsletter/${issue.id}`);
+          // A locked issue goes to its own page, which offers to subscribe.
+          const open = canReadIssue(subscribed, issue.id, issues[0]?.id);
+          return NextResponse.redirect(
+            (open && issue.url) || `${origin}/newsletter/${issue.id}`
+          );
         }
       }
       return NextResponse.redirect(`${origin}/account`);
