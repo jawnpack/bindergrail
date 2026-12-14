@@ -27,7 +27,6 @@ const BLOG_REFRESHED_SLUGS = new Set([
   "how-to-make-money-with-pokemon-cards",
   "is-grading-pokemon-cards-worth-it",
   "modern-vs-vintage-pokemon-investing",
-  "three-things-to-beat-pokemon-tcg-scalpers",
   "understanding-pokemon-print-cycles",
   "where-to-find-good-pokemon-card-deals",
 ]);
