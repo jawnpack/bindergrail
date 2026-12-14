@@ -13,6 +13,7 @@ import { relatedPosts } from "@/components/journal/related";
 import { extractOutline, formatDate, readingMinutes } from "@/components/journal/text";
 import type { Metadata } from "next";
 import { ogImagePath } from "@/lib/seo/og";
+import { SITE_NAME, SITE_ORIGIN } from "@/lib/site-config";
 import { buildBreadcrumbJsonLd } from "@/lib/seo/json-ld";
 
 export async function generateStaticParams() {
@@ -31,13 +32,16 @@ export async function generateMetadata({
   if (!post) return {};
   const { meta } = post;
   const ogImage = ogImagePath({ variant: "journal", title: meta.title, tag: meta.tag });
+  const canonical = meta.canonical ?? `${SITE_ORIGIN}/blog/${slug}`;
   return {
     title: meta.title,
     description: meta.description,
-    alternates: {
-      canonical: meta.canonical ?? `https://bindergrail.com/blog/${slug}`,
-    },
+    alternates: { canonical },
+    // A child openGraph replaces the root one wholesale, so repeat url and siteName.
     openGraph: {
+      url: canonical,
+      siteName: SITE_NAME,
+      locale: "en_US",
       title: meta.title,
       description: meta.description,
       type: "article",
