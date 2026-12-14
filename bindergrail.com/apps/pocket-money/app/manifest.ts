@@ -5,8 +5,8 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Pocket Money",
     short_name: "Pocket Money",
-    theme_color: BRAND.ink, // #2C2C2A
-    background_color: BRAND.greenMid, // #639922
+    theme_color: BRAND.surface,
+    background_color: BRAND.bg,
     display: "standalone",
     start_url: "/dashboard",
     icons: [
