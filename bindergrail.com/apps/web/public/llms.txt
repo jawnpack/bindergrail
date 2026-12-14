@@ -78,6 +78,9 @@
 - [Is grading Pokémon cards worth it? The break-even test](https://bindergrail.com/blog/is-grading-pokemon-cards-worth-it):
   A break-even formula for grading Pokémon cards: all-in cost, the wait,
   expected grade, and the label's resale premium, with a dated worked example.
+- [How to tell if Pokémon cards are fake: checks and deadlines](https://bindergrail.com/blog/how-to-tell-if-pokemon-cards-are-fake):
+  Five checks that do not damage the card, what each cannot prove, and US
+  refund deadlines for a suspected fake.
 
 ## Contact
 
