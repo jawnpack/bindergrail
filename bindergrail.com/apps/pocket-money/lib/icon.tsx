@@ -25,7 +25,7 @@ export function pmIcon(size: number, radius: number): ImageResponse {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          backgroundColor: BRAND.greenMid,
+          backgroundColor: BRAND.accent,
           borderRadius: radius,
           // Optical centering: "pm" sits slightly low from the baseline,
           // so nudge up a hair for a centered read.
@@ -39,7 +39,7 @@ export function pmIcon(size: number, radius: number): ImageResponse {
             fontWeight: 500,
             fontSize: size * 0.45,
             lineHeight: 1,
-            color: BRAND.greenLightest,
+            color: BRAND.accentFg,
             letterSpacing: -size * 0.01,
           }}
         >

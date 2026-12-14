@@ -1,5 +1,5 @@
 import PageSkeleton from "@/components/layout/PageSkeleton";
 
 export default function Loading() {
-  return <PageSkeleton blocks={3} />;
+  return <PageSkeleton active="wishlist" blocks={3} />;
 }
