@@ -5,10 +5,10 @@ import Button from "@/components/ui/Button";
 import { fieldClass, fieldLabelClass, fieldErrorClass, fieldSuccessClass } from "@/components/ui/field";
 
 // Newsletter signup leaf (Common Rare, via Beehiiv). Posts
-// { email, utmSource: "site" } to /api/subscribe (contract: backend audit
+// { email, utmSource } ("site" unless a caller tags it) to /api/subscribe (contract: backend audit
 // section 1). It creates no account. Strings are copy slots
 // (spec 2026-12-11-revamp-c2-blog, section 5).
-export default function SignUpForm() {
+export default function SignUpForm({ utmSource = "site" }: { utmSource?: string }) {
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
 
@@ -20,7 +20,7 @@ export default function SignUpForm() {
       const res = await fetch("/api/subscribe", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, utmSource: "site" }),
+        body: JSON.stringify({ email, utmSource }),
       });
       if (res.ok) {
         setStatus("success");

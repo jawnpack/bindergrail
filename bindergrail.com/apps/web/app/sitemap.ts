@@ -44,6 +44,7 @@ const PAGE_MODIFIED = {
   pocketMoney: REVAMP,
   arcade: REVAMP,
   tableTalk: REVAMP,
+  legitCheck: "2026-12-15",
   cardboardFlip: "2026-11-10",
 } as const;
 
@@ -52,6 +53,7 @@ const PAGE_MODIFIED = {
 const GAME_MODIFIED: Record<string, string> = {
   "cardboard-flip": PAGE_MODIFIED.cardboardFlip,
   "table-talk": PAGE_MODIFIED.tableTalk,
+  "legit-check": PAGE_MODIFIED.legitCheck,
 };
 
 export default function sitemap(): MetadataRoute.Sitemap {

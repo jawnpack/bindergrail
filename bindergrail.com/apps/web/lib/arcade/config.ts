@@ -70,6 +70,17 @@ export const CABINETS: Cabinet[] = [
     accent: "cyan",
     playsLabel: "ENDLESS VENDORS",
   },
+  {
+    id: "legit-check",
+    launched: true,
+    title: "LEGIT CHECK",
+    type: "daily",
+    status: "new",
+    blurb: "Read the listing, ask two questions, and make the call.",
+    href: "/arcade/legit-check",
+    accent: "gold",
+    playsLabel: "1 CASE A DAY",
+  },
 ];
 
 export function isLaunched(id: string): boolean {
