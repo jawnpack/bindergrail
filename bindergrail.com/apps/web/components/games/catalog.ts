@@ -32,6 +32,10 @@ const COPY: Record<string, { name: string; oneLiner: string }> = {
     name: "Gut Check",
     oneLiner: "Five graded cards a day, shown raw. Call the grade.",
   },
+  "legit-check": {
+    name: "Legit Check",
+    oneLiner: "One listing a day. Buy it, call it fake, or walk from a scam.",
+  },
   "comp-check": {
     name: "Comp Check",
     oneLiner: "Did the next card sell for more or less? Build the longest streak.",

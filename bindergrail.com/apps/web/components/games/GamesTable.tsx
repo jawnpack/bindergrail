@@ -33,6 +33,8 @@ function TodayCell({ game, number, dateET }: { game: Game; number: number; dateE
   if (!game.launched) return <span className="text-fg-muted">{L.notOpen}</span>;
   if (game.type !== "daily") return <span className="text-fg">{L.unlimited}</span>;
   const open = `Daily ${puzzleLabel(number)}`;
+  // Legit Check numbers its cases from its own launch day.
+  if (game.id === "legit-check") return <span className="text-fg">Daily</span>;
   return game.id === "gut-check" ? (
     <DailyPlayed dateET={dateET} openLabel={open} playedLabel={L.played} />
   ) : (
